@@ -3,234 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenSource Hub — read the source</title>
-<meta name="description" content="OpenSource Hub — a Discord for people who read the source. Releases, source drops, security research and setup help.">
-<meta property="og:title" content="OpenSource Hub — read the source">
-<meta property="og:description" content="Releases, source drops, security research and setup help.">
+<title>OpenSource Hub — the Discord for people who ship</title>
+<meta name="description" content="OpenSource Hub — a Discord community for developers. Releases, source drops, setup help and security research. Free to join, no application.">
+<meta property="og:title" content="OpenSource Hub">
+<meta property="og:description" content="Releases, source drops, setup help and security research. Free to join, no application.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e7e2d8">
+<meta name="theme-color" content="#08090c">
 <meta name="robots" content="index,follow">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231d2634'/><text x='50' y='74' font-size='62' font-family='Georgia,serif' font-weight='bold' fill='%23e7e2d8' text-anchor='middle'>O</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d12'/><circle cx='50' cy='50' r='17' fill='none' stroke='%237de2c3' stroke-width='7'/><circle cx='50' cy='50' r='5' fill='%237de2c3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* =========================================================
+     OPENSORCE HUB — dark cinematic, single accent, glass panels
+     ========================================================= */
   :root{
-    /* ONE dominant hue: deep, muted navy with a grey undertone */
-    --navy:#1d2634;        /* deep muted navy — dominant */
-    --navy-2:#2a3547;      /* navy lifted, same hue */
-    --navy-ink:#131a24;    /* deepest navy, for text on light */
-    /* ONE accent: muted gold */
-    --gold:#b08d57;        /* muted gold — accent only */
-    --gold-soft:#c9ab7d;
-    /* ONE neutral: warm greige */
-    --greige:#e7e2d8;      /* warm greige — page ground */
-    --greige-2:#dcd5c7;    /* greige, one step down */
-    --greige-3:#cfc7b6;    /* greige, two steps down */
-    /* text + rules derived from the navy, never pure black */
-    --ink:#1d2634;
-    --ink-2:#4b5566;       /* muted navy-grey body text */
-    --ink-3:#8b8778;       /* warm greige-grey labels */
-    --paper:var(--greige);
-    --paper-2:var(--greige-2);
-    --acid:var(--gold);
-    --acid-ink:#1d2634;
-    --red:#9a5b3f;         /* terracotta, muted — the only other high-chroma, used sparingly */
-    --line:var(--navy);
-    --line-soft:rgba(29,38,52,.18);
-    --maxw:1240px;
+    --bg:#08090c;
+    --bg-2:#0b0d12;
+    --panel:rgba(255,255,255,.035);
+    --panel-2:rgba(255,255,255,.06);
+    --edge:rgba(255,255,255,.09);
+    --edge-2:rgba(255,255,255,.16);
+    --fg:#f2f4f8;
+    --fg-2:#9aa3b2;
+    --fg-3:#5f6775;
+    --mint:#7de2c3;
+    --mint-deep:#1e6b57;
+    --maxw:1200px;
+    --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  ::selection{background:var(--gold-soft);color:var(--navy-ink)}
-  h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.98;margin:0}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16.5px;line-height:1.6;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--mint);color:#04120e}
+  h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.02}
   p{margin:0}
   a{color:inherit;text-decoration:none}
-  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
-  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px}
 
-  .topbar{position:sticky;top:0;z-index:60;background:rgba(231,226,216,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;letter-spacing:-.02em}
-  .logo-mark{width:30px;height:30px;display:grid;place-items:center;background:var(--navy);color:var(--greige);font-family:'DM Serif Display',serif;font-size:19px;line-height:1}
-  .nav{display:flex;gap:26px;align-items:center}
-  .nav a{font-size:14.5px;font-weight:500;position:relative;padding:4px 0}
-  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-  .nav a:hover::after{transform:scaleX(1)}
-  .topbar .cta{display:flex;align-items:center;gap:14px}
-  .status{display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
-  .status i{width:7px;height:7px;background:var(--gold);border:1px solid var(--ink);border-radius:50%;display:block;animation:blip 2s infinite}
-  @keyframes blip{50%{opacity:.35}}
-  @media(max-width:1000px){.nav{display:none}}
-  @media(max-width:600px){.status{display:none}}
+  /* ambient background */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-fx .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .blob-a{width:60vw;height:60vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(125,226,195,.22),transparent 68%)}
+  .blob-b{width:52vw;height:52vw;right:-16vw;top:12vh;background:radial-gradient(circle,rgba(70,120,255,.14),transparent 70%)}
+  .blob-c{width:66vw;height:50vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,rgba(125,226,195,.10),transparent 72%)}
+  .grid-fx{
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+  }
+  main,header,footer{position:relative;z-index:2}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;position:relative;transition:transform .12s ease,background .18s,color .18s,box-shadow .18s}
-  .btn svg{width:16px;height:16px;fill:currentColor;flex:none}
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
-  .btn:active{transform:none;box-shadow:none}
-  .btn-solid{background:var(--navy);color:var(--greige);border-color:var(--navy)}
-  .btn-solid:hover{background:var(--gold);color:#fff;box-shadow:4px 4px 0 var(--navy)}
-  .btn-acid{background:var(--gold);color:#fff;border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
-  .btn-acid:hover{box-shadow:6px 6px 0 var(--navy);background:var(--gold-soft)}
-  .btn-sm{padding:9px 15px;font-size:12px}
+  /* nav */
+  .nav{position:sticky;top:0;z-index:80;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:rgba(8,9,12,.6);border-bottom:1px solid var(--edge)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
+  .brand .mark{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--mint);position:relative;display:grid;place-items:center}
+  .brand .mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+  .links{display:flex;gap:28px;align-items:center}
+  .links a{font-size:14px;color:var(--fg-2);transition:color .18s;position:relative}
+  .links a:hover{color:var(--fg)}
+  .links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--mint);transition:width .25s var(--ease)}
+  .links a:hover::after{width:100%}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  @media(max-width:940px){.links{display:none}}
 
-  .hero{border-bottom:1px solid var(--line)}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr}
-  .hero-left{padding:clamp(36px,5vw,72px) clamp(24px,3vw,48px) clamp(36px,5vw,64px) 0;border-right:1px solid var(--line)}
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);border:1px solid var(--line);padding:6px 11px;margin-bottom:26px;background:var(--paper-2)}
-  .kicker b{background:var(--gold);border:1px solid var(--navy);padding:1px 6px;color:#fff;font-weight:600;letter-spacing:.1em}
-  .hero h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.035em}
-  .hero h1 em{font-style:italic;position:relative;display:inline-block}
-  .hero h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.12em;z-index:-1;background:var(--gold-soft);opacity:.65}
-  .hero-sub{margin-top:26px;max-width:520px;font-size:17.5px;color:var(--ink-2);line-height:1.6}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .hero-notes{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
-  .hero-notes span{display:inline-flex;align-items:center;gap:6px}
-  .hero-notes span::before{content:"\2731";color:var(--ink);font-size:12px}
+  /* buttons */
+  .b{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.01em;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,box-shadow .3s,color .2s;white-space:nowrap}
+  .b svg{width:16px;height:16px;fill:currentColor;flex:none}
+  .b:hover{transform:translateY(-2px)}
+  .b-primary{background:var(--mint);color:#04120e;box-shadow:0 0 0 1px rgba(125,226,195,.4),0 10px 34px -12px rgba(125,226,195,.7)}
+  .b-primary:hover{box-shadow:0 0 0 1px rgba(125,226,195,.6),0 16px 44px -12px rgba(125,226,195,.9)}
+  .b-ghost{background:var(--panel);color:var(--fg);border-color:var(--edge-2)}
+  .b-ghost:hover{background:var(--panel-2)}
+  .b-sm{padding:8px 15px;font-size:13px}
 
-  .hero-right{padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;background:var(--paper-2)}
-  .spec-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
-  .spec-row:first-child{padding-top:0}
-  .spec-row:last-of-type{border-bottom:0}
-  .spec-k{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
-  .spec-v{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;text-align:right}
-  .ticket{margin-top:auto;border:1px dashed var(--line);padding:16px;background:var(--paper);position:relative}
-  .ticket::before,.ticket::after{content:"";position:absolute;width:14px;height:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:50%;top:50%;transform:translateY(-50%)}
-  .ticket::before{left:-8px}.ticket::after{right:-8px}
-  .ticket .t-k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3)}
-  .ticket .t-v{font-family:'DM Serif Display',serif;font-size:26px;margin-top:4px;letter-spacing:-.02em}
-  .ticket .t-b{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-2);margin-top:10px;border-top:1px dashed var(--line-soft);padding-top:10px}
-  @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-left{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.hero-right{padding:28px 0}}
+  /* hero */
+  .hero{padding:clamp(64px,9vw,124px) 0 clamp(48px,6vw,80px);text-align:center;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-size:12.5px;color:var(--fg-2);margin-bottom:30px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(125,226,195,.14);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(125,226,195,0)}}
+  .badge b{color:var(--fg);font-weight:600}
+  .hero h1{font-size:clamp(44px,7.6vw,92px);letter-spacing:-.045em;line-height:.95;max-width:16ch;margin:0 auto}
+  .hero h1 .serif{font-size:1.06em;color:var(--mint);font-style:italic;letter-spacing:-.02em}
+  .hero p.lede{margin:26px auto 0;max-width:56ch;font-size:clamp(16px,1.7vw,18.5px);color:var(--fg-2);line-height:1.65}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:12.5px;color:var(--fg-3);font-family:'JetBrains Mono',monospace}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);opacity:.7}
 
-  .ticker{border-bottom:1px solid var(--navy);background:var(--navy);color:var(--greige);overflow:hidden;padding:11px 0}
-  .ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
-  .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker-track span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;padding:0 24px;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
-  .ticker-track span::after{content:"/";color:var(--gold-soft);font-weight:700}
-  @keyframes tick{to{transform:translateX(-50%)}}
+  /* app window mock */
+  .window{margin:clamp(48px,6vw,76px) auto 0;max-width:1020px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;backdrop-filter:blur(20px)}
+  .win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--edge);background:rgba(255,255,255,.02)}
+  .win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.13);display:block}
+  .win-bar .addr{margin-left:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3);background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:6px;padding:3px 10px}
+  .win-body{display:grid;grid-template-columns:196px 1fr;min-height:290px}
+  .win-side{border-right:1px solid var(--edge);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+  .win-side .srv{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;font-size:13px;color:var(--fg-2)}
+  .win-side .srv.active{background:rgba(125,226,195,.1);color:var(--fg)}
+  .win-side .srv .h{color:var(--fg-3);font-family:'JetBrains Mono',monospace;font-size:12px}
+  .win-side .srv.active .h{color:var(--mint)}
+  .win-main{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+  .msg{display:flex;gap:11px;align-items:flex-start}
+  .msg .av{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradient(140deg,rgba(125,226,195,.55),rgba(70,120,255,.4));display:grid;place-items:center;font-size:12px;font-weight:700;color:#04120e}
+  .msg .who{font-size:13.5px;font-weight:600;color:var(--fg)}
+  .msg .when{font-size:11px;color:var(--fg-3);margin-left:7px;font-family:'JetBrains Mono',monospace}
+  .msg .txt{font-size:13.5px;color:var(--fg-2);line-height:1.55;margin-top:2px}
+  .msg .txt code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(125,226,195,.12);color:var(--mint);padding:1px 5px;border-radius:4px}
+  .msg .att{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;border:1px solid var(--edge);background:rgba(0,0,0,.25);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-2)}
+  .msg .att b{color:var(--mint);font-weight:500}
+  @media(max-width:820px){.win-body{grid-template-columns:1fr}.win-side{display:none}}
 
-  section{padding:clamp(52px,6.5vw,96px) 0}
-  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:4px solid var(--line);margin-bottom:clamp(30px,4vw,52px);flex-wrap:wrap}
-  .sec-top .num{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);display:block;margin-bottom:12px}
-  .sec-top h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.03em}
-  .sec-top .aside{font-size:15px;color:var(--ink-2);max-width:340px;line-height:1.55}
+  /* section shell */
+  section{padding:clamp(64px,8vw,120px) 0}
+  .sec-head{max-width:640px;margin-bottom:clamp(34px,4vw,56px)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--mint);opacity:.6}
+  .sec-head h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:-.035em;line-height:1.04}
+  .sec-head h2 .serif{font-style:italic;color:var(--fg-2)}
+  .sec-head p{margin-top:16px;color:var(--fg-2);font-size:16px;max-width:52ch}
 
-  .ledger{border-top:1px solid var(--line)}
-  .entry{display:grid;grid-template-columns:70px 1.1fr 1.5fr;gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line-soft);align-items:start;transition:background .18s,padding-left .2s}
-  .entry:hover{background:var(--paper-2);padding-left:10px}
-  .entry .idx{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);padding-top:6px}
-  .entry:hover .idx{color:var(--ink)}
-  .entry h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1}
-  .entry p{font-size:15.5px;color:var(--ink-2);line-height:1.6;max-width:56ch}
-  @media(max-width:820px){.entry{grid-template-columns:44px 1fr;gap:8px 14px}.entry p{grid-column:2}}
+  /* feature cards */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .feat{padding:26px 24px 24px;border-radius:16px;border:1px solid var(--edge);background:var(--panel);position:relative;overflow:hidden;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+  .feat::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(125,226,195,.10),transparent 62%);opacity:0;transition:opacity .3s}
+  .feat:hover{border-color:rgba(125,226,195,.32);transform:translateY(-3px)}
+  .feat:hover::before{opacity:1}
+  .feat .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(125,226,195,.25);background:rgba(125,226,195,.09);margin-bottom:16px}
+  .feat .ico svg{width:18px;height:18px;fill:none;stroke:var(--mint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
+  .feat p{font-size:14px;color:var(--fg-2);line-height:1.6}
+  @media(max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.feats{grid-template-columns:1fr}}
 
-  .projects{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
-  .pcard{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;background:var(--paper);transition:background .18s}
-  .pcard:last-child{border-right:0}
-  .pcard:hover{background:var(--gold-soft)}
-  .pcard .p-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .pcard .p-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px}
-  .pcard .p-ver{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);border:1px solid var(--line-soft);padding:2px 7px}
-  .pcard:hover .p-ver{border-color:var(--ink);color:var(--ink)}
-  .pcard p{font-size:14.5px;color:var(--ink-2);line-height:1.55;flex:1}
-  .pcard:hover p{color:var(--ink)}
-  .pcard .p-tags{display:flex;gap:6px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft)}
-  .pcard:hover .p-tags{border-color:rgba(29,38,52,.35)}
-  .pcard .p-tags span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line-soft);padding:2px 7px;color:var(--ink-2)}
-  .pcard:hover .p-tags span{border-color:var(--ink);color:var(--ink)}
-  @media(max-width:900px){.projects{grid-template-columns:1fr}.pcard{border-right:0;border-bottom:1px solid var(--line)}.pcard:last-child{border-bottom:0}}
+  /* projects */
+  .proj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pj{border-radius:16px;border:1px solid var(--edge);background:var(--panel);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .3s var(--ease),background .25s}
+  .pj:hover{border-color:var(--edge-2);transform:translateY(-3px);background:var(--panel-2)}
+  .pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pj-name{font-weight:600;font-size:15px;letter-spacing:-.02em}
+  .pj-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(125,226,195,.28);color:var(--mint);background:rgba(125,226,195,.07)}
+  .pj p{font-size:13.5px;color:var(--fg-2);line-height:1.6;flex:1}
+  .pj-foot{display:flex;align-items:center;gap:14px;padding-top:12px;border-top:1px solid var(--edge);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3)}
+  .pj-foot span{display:inline-flex;align-items:center;gap:5px}
+  .pj-foot svg{width:12px;height:12px;fill:var(--fg-3)}
+  @media(max-width:900px){.proj{grid-template-columns:1fr}}
 
-  .chan-list{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
-  .chan{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-soft);font-family:'IBM Plex Mono',monospace;font-size:14px;transition:background .16s,color .16s}
-  .chan:nth-child(odd){border-right:1px solid var(--line-soft)}
-  .chan:hover{background:var(--navy);color:var(--greige)}
-  .chan .h{color:var(--ink-3)}
-  .chan:hover .h{color:var(--gold-soft)}
-  .chan .badge{margin-left:auto;font-size:10px;text-transform:uppercase;letter-spacing:.1em;border:1px solid currentColor;padding:1px 6px}
-  @media(max-width:640px){.chan-list{grid-template-columns:1fr}.chan:nth-child(odd){border-right:0}}
+  /* channels strip */
+  .chans{display:flex;flex-wrap:wrap;gap:9px}
+  .ch{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--fg-2);transition:all .2s var(--ease)}
+  .ch .h{color:var(--fg-3)}
+  .ch:hover{border-color:rgba(125,226,195,.4);color:var(--fg);background:rgba(125,226,195,.08);transform:translateY(-2px)}
+  .ch:hover .h{color:var(--mint)}
 
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
-  .step{padding:28px;border-right:1px solid var(--line);position:relative;transition:background .18s}
-  .step:last-child{border-right:0}
-  .step:hover{background:var(--paper)}
-  .step .big{font-family:'DM Serif Display',serif;font-size:clamp(46px,6vw,74px);line-height:1;color:var(--ink);opacity:.16;position:absolute;top:12px;right:18px}
-  .step h3{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
-  .step p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
-  @media(max-width:800px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .st{padding:28px 26px;border-right:1px solid var(--edge);position:relative;transition:background .25s}
+  .st:last-child{border-right:0}
+  .st:hover{background:var(--panel-2)}
+  .st .n{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mint);letter-spacing:.1em;margin-bottom:14px}
+  .st h3{font-size:18px;font-weight:600;margin-bottom:7px;letter-spacing:-.02em}
+  .st p{font-size:14px;color:var(--fg-2);line-height:1.6}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--edge)}.st:last-child{border-bottom:0}}
 
-  .rules-wrap{max-width:980px}
-  .rules-intro{font-size:17px;color:var(--ink-2);max-width:62ch;margin-bottom:30px}
-  .rules-list{display:grid;border-top:1px solid var(--line)}
-  .rule{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft);transition:background .16s,padding-left .2s}
-  .rule:hover{background:var(--paper-2);padding-left:10px}
-  .rule .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);padding-top:5px}
-  .rule h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin:0 0 5px;letter-spacing:-.01em}
-  .rule p{font-size:14.8px;color:var(--ink-2);line-height:1.6;max-width:74ch}
-  .rule.strict .num{color:var(--red);font-weight:600}
-  .rule.strict h3::after{content:"MUST";font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;background:var(--red);color:#fff;padding:2px 5px;margin-left:9px;vertical-align:2px}
-  @media(max-width:560px){.rule{grid-template-columns:40px 1fr;gap:10px}}
+  /* rules */
+  .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rule{border:1px solid var(--edge);border-radius:14px;background:var(--panel);padding:20px 22px;transition:border-color .22s,background .22s}
+  .rule:hover{border-color:var(--edge-2);background:var(--panel-2)}
+  .rule .rh{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
+  .rule .rn{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3);flex:none;padding-top:2px}
+  .rule h3{font-size:15px;font-weight:600;letter-spacing:-.015em}
+  .rule p{font-size:13.5px;color:var(--fg-2);line-height:1.6;padding-left:26px}
+  .rule.strict{border-color:rgba(125,226,195,.3);background:rgba(125,226,195,.045)}
+  .rule.strict .rn{color:var(--mint)}
+  .rule.strict h3::after{content:"MUST";font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:#04120e;background:var(--mint);padding:2px 5px;border-radius:4px;margin-left:8px;vertical-align:1px;font-weight:600}
+  @media(max-width:820px){.rules-grid{grid-template-columns:1fr}}
 
-  .faq{max-width:900px;border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line-soft)}
-  details summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:18px;transition:padding-left .18s}
+  /* faq */
+  .faq{max-width:820px;margin:0 auto}
+  details{border-bottom:1px solid var(--edge)}
+  details summary{list-style:none;cursor:pointer;padding:22px 0;font-size:17px;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:color .2s}
   details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--ink-3)}
-  details[open] summary::after{content:"\2013"}
-  details summary:hover{padding-left:8px}
-  details p{padding:0 0 22px;font-size:15.5px;color:var(--ink-2);max-width:72ch;line-height:1.6}
+  details summary::after{content:"+";font-family:'JetBrains Mono',monospace;color:var(--fg-3);font-size:20px;transition:color .2s,transform .25s var(--ease)}
+  details[open] summary::after{content:"\2212";color:var(--mint)}
+  details summary:hover{color:var(--mint)}
+  details p{padding:0 0 24px;font-size:15px;color:var(--fg-2);line-height:1.65;max-width:66ch}
 
-  .cta-band{background:var(--navy);color:var(--greige);padding:clamp(56px,7vw,100px) 0}
-  .cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,64px);align-items:center}
-  .cta-band h2{font-size:clamp(38px,5.6vw,76px);letter-spacing:-.035em;line-height:.96}
-  .cta-band h2 em{font-style:italic;color:var(--gold-soft)}
-  .cta-band p{color:rgba(231,226,216,.72);font-size:17px;margin-top:20px;max-width:44ch}
-  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .cta-band .btn{border-color:var(--paper);color:var(--paper)}
-  .cta-band .btn-solid{background:var(--gold);color:#fff;border-color:var(--gold)}
-  .cta-band .btn:hover{box-shadow:5px 5px 0 rgba(231,226,216,.45)}
-  .cta-band .btn-solid:hover{box-shadow:5px 5px 0 var(--greige)}
-  .copy-line{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(231,226,216,.55)}
-  .copy-line code{color:var(--paper)}
-  .cta-side{border:1px solid rgba(231,226,216,.28);padding:22px;background:rgba(231,226,216,.05)}
-  .cta-side .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(231,226,216,.14);font-family:'IBM Plex Mono',monospace;font-size:12px}
-  .cta-side .row:last-child{border-bottom:0}
-  .cta-side .k{color:rgba(231,226,216,.55);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
-  @media(max-width:820px){.cta-grid{grid-template-columns:1fr}}
+  /* final cta */
+  .final{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--edge);padding:clamp(44px,6vw,84px) clamp(26px,5vw,64px);text-align:center;background:linear-gradient(180deg,rgba(125,226,195,.10),rgba(255,255,255,.02) 60%);margin:0 0 clamp(60px,8vw,100px)}
+  .final::before{content:"";position:absolute;width:70vw;height:70vw;left:50%;top:-40%;transform:translateX(-50%);background:radial-gradient(circle,rgba(125,226,195,.20),transparent 62%);pointer-events:none}
+  .final h2{position:relative;font-size:clamp(32px,5.4vw,66px);letter-spacing:-.04em;line-height:1.02}
+  .final h2 .serif{font-style:italic;color:var(--mint)}
+  .final p{position:relative;margin:18px auto 0;max-width:46ch;color:var(--fg-2);font-size:16.5px}
+  .final .b{margin-top:30px;position:relative}
+  .final .code{position:relative;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-3)}
+  .final .code code{color:var(--fg-2)}
 
-  footer{background:var(--paper);border-top:1px solid var(--line);padding:44px 0 30px}
-  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:32px}
-  .foot-brand{max-width:320px}
-  .foot-brand p{font-size:14px;color:var(--ink-2);margin-top:12px}
-  .foot-cols{display:flex;gap:clamp(36px,7vw,90px);flex-wrap:wrap}
-  .foot-col h5{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);margin:0 0 12px}
-  .foot-col a{display:block;font-size:14px;padding:4px 0;transition:padding-left .16s,color .16s}
-  .foot-col a:hover{padding-left:5px;color:var(--ink)}
-  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+  /* footer */
+  footer{border-top:1px solid var(--edge);padding:44px 0 34px}
+  .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot p{font-size:13.5px;color:var(--fg-3);max-width:34ch;margin-top:12px;line-height:1.6}
+  .foot-cols{display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap}
+  .fcol h5{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);margin:0 0 12px;font-weight:500}
+  .fcol a{display:block;font-size:13.5px;color:var(--fg-2);padding:4px 0;transition:color .18s,transform .18s}
+  .fcol a:hover{color:var(--mint);transform:translateX(3px)}
+  .foot-bot{margin-top:36px;padding-top:20px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-3)}
 
-  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:var(--gold);transition:width .1s linear}
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  /* fx */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--mint),rgba(125,226,195,.2))}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
-  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:2px solid var(--ink);animation:beatOut .6s cubic-bezier(.16,.84,.3,1) forwards}
-  @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--gold-soft);animation:beatCore .42s ease-out forwards}
-  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
-  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(29,38,52,.45);animation:ringOut .7s ease-out forwards}
-  @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-  .cursor-glow,.cursor-core{display:none}
-  .trail-dot{position:fixed;width:6px;height:6px;pointer-events:none;z-index:0;background:var(--gold-soft);border:1px solid var(--ink);animation:trailFade .8s ease-out forwards}
-  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(.2);opacity:0}}
-  .click-spark{position:fixed;width:5px;height:5px;pointer-events:none;z-index:9999;background:var(--navy);animation:sparkOut .6s ease-out forwards}
+  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:1.5px solid var(--mint);animation:beatOut .65s var(--ease) forwards}
+  @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--mint);animation:beatCore .45s ease-out forwards}
+  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.85}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(125,226,195,.4);animation:ringOut .8s ease-out forwards}
+  @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.7}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .cursor-glow{display:none}
+  .cursor-core{display:none}
+  .trail-dot{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:0;background:var(--mint);animation:trailFade .85s ease-out forwards}
+  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.55}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
+  .click-spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9999;animation:sparkOut .65s ease-out forwards}
   @keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
-  .sound-toggle{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s,background .18s}
-  .sound-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy);background:var(--greige-2)}
-  .sound-toggle svg{width:14px;height:14px;fill:currentColor}
+  .sound-toggle{position:fixed;right:20px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);background:rgba(11,13,18,.8);border:1px solid var(--edge);backdrop-filter:blur(12px);transition:color .2s,border-color .2s,transform .2s var(--ease)}
+  .sound-toggle:hover{color:var(--mint);border-color:rgba(125,226,195,.4);transform:translateY(-2px)}
+  .sound-toggle svg{width:13px;height:13px;fill:currentColor}
   .sound-toggle .off{display:none}
   .sound-toggle[data-on="false"] .on{display:none}
   .sound-toggle[data-on="false"] .off{display:inline}
-  .to-top{position:fixed;right:20px;bottom:64px;z-index:60;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);box-shadow:3px 3px 0 var(--line);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+  .to-top{position:fixed;right:20px;bottom:62px;z-index:90;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(11,13,18,.8);border:1px solid var(--edge);color:var(--fg-2);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease),color .2s}
   .to-top.show{opacity:1;pointer-events:auto;transform:none}
-  .to-top svg{width:15px;height:15px;fill:currentColor}
+  .to-top:hover{color:var(--mint)}
+  .to-top svg{width:14px;height:14px;fill:currentColor}
   @media (hover:none){.trail-dot{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}}
   @media(max-width:520px){.sound-toggle{right:12px;bottom:12px}.to-top{right:12px;bottom:56px}}
@@ -239,6 +253,12 @@
 <body>
 
 <div class="progress" id="progress"></div>
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid-fx"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+</div>
 <div class="cursor-glow" id="glow"></div>
 <div class="cursor-core" id="core"></div>
 
@@ -251,19 +271,21 @@
   <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
 </button>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="logo" href="#top"><span class="logo-mark">O</span> opensource&nbsp;hub</a>
-    <nav class="nav">
-      <a href="#features">What's inside</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark"></span> OpenSource Hub</a>
+    <nav class="links">
+      <a href="#features">Features</a>
       <a href="#projects">Projects</a>
       <a href="#channels">Channels</a>
       <a href="#rules">Rules</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="cta">
-      <span class="status"><i></i> online</span>
-      <a class="btn btn-solid btn-sm" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Join</a>
+    <div class="nav-right">
+      <a class="b b-primary b-sm" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+        Join server
+      </a>
     </div>
   </div>
 </header>
@@ -272,83 +294,122 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <span class="kicker"><b>OSS</b> a discord for people who read the source</span>
-        <h1>Read the<br>source.<br><em>Ship it.</em></h1>
-        <p class="hero-sub">OpenSource Hub is where developers post repositories, break each other's builds, argue about licenses and push fixes back upstream. Releases, source drops, security research and real support &mdash; no paywalls, no gatekeeping.</p>
-        <div class="hero-actions">
-          <a class="btn btn-acid" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-            Join the server
-          </a>
-          <a class="btn" href="#rules">Read the rules</a>
-        </div>
-        <div class="hero-notes"><span>no application</span><span>free to join</span><span>source available</span></div>
-      </div>
+    <span class="badge"><span class="dot"></span> <b>Open invites</b> &middot; no application required</span>
+    <h1>The Discord for people<br>who <span class="serif">actually ship</span></h1>
+    <p class="lede">Releases the moment they land. Source you can read, fork and fix. Setup help from people who hit the same wall. All of it free, all of it open.</p>
+    <div class="hero-cta">
+      <a class="b b-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+        Join OpenSource Hub
+      </a>
+      <a class="b b-ghost" href="#rules">Read the rules first</a>
+    </div>
+    <div class="hero-meta"><span>12 rules, enforced</span><span>free forever</span><span>weekly releases</span></div>
 
-      <aside class="hero-right">
-        <div class="spec-row"><span class="spec-k">Platform</span><span class="spec-v">Discord</span></div>
-        <div class="spec-row"><span class="spec-k">Access</span><span class="spec-v">Open invite</span></div>
-        <div class="spec-row"><span class="spec-k">Releases</span><span class="spec-v">Weekly</span></div>
-        <div class="spec-row"><span class="spec-k">Support</span><span class="spec-v">24 / 7</span></div>
-        <div class="spec-row"><span class="spec-k">Paywalls</span><span class="spec-v">None</span></div>
-        <div class="spec-row"><span class="spec-k">Rules</span><span class="spec-v">12 &middot; enforced</span></div>
-        <div class="ticket">
-          <div class="t-k">Invite code</div>
-          <div class="t-v">7fnZtvxn6j</div>
-          <div class="t-b">discord.gg/7fnZtvxn6j</div>
+    <div class="window reveal">
+      <div class="win-bar"><i></i><i></i><i></i><span class="addr">discord.gg/7fnZtvxn6j</span></div>
+      <div class="win-body">
+        <div class="win-side">
+          <div class="srv active"><span class="h">#</span> releases</div>
+          <div class="srv"><span class="h">#</span> source-drops</div>
+          <div class="srv"><span class="h">#</span> support</div>
+          <div class="srv"><span class="h">#</span> dev-talk</div>
+          <div class="srv"><span class="h">#</span> security</div>
+          <div class="srv"><span class="h">#</span> off-topic</div>
         </div>
-      </aside>
+        <div class="win-main">
+          <div class="msg">
+            <div class="av">H</div>
+            <div>
+              <span class="who">hub-cli</span><span class="when">today at 14:02</span>
+              <div class="txt"><b>v2.4.1</b> is out &mdash; faster index rebuilds, and the <code>--no-cache</code> flag finally behaves.</div>
+              <div class="att"><b>&#8595;</b> hub-cli-2.4.1.tar.gz &middot; 4.2 MB</div>
+            </div>
+          </div>
+          <div class="msg">
+            <div class="av">M</div>
+            <div>
+              <span class="who">mara</span><span class="when">today at 14:09</span>
+              <div class="txt">Built from source on ARM and it compiled clean first try. Dropped the patch in <code>#source-drops</code>.</div>
+            </div>
+          </div>
+          <div class="msg">
+            <div class="av">D</div>
+            <div>
+              <span class="who">devon</span><span class="when">today at 14:11</span>
+              <div class="txt">Anyone got a working config for the sandbox? Mine keeps timing out on large samples.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>read the source</span><span>pull requests welcome</span><span>security research</span><span>licenses respected</span><span>no paywalls</span><span>fork it</span><span>releases every week</span><span>open by default</span>
-    <span>read the source</span><span>pull requests welcome</span><span>security research</span><span>licenses respected</span><span>no paywalls</span><span>fork it</span><span>releases every week</span><span>open by default</span>
-  </div>
-</div>
 
 <section id="features">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">01 / what's inside</span><h2>Everything the repo<br>can't give you</h2></div>
-      <p class="aside">Source lives on GitHub. The Discord is where it gets tested, broken, fixed and discussed.</p>
+    <div class="sec-head reveal">
+      <span class="eyebrow">What's inside</span>
+      <h2>Everything the repo <span class="serif">can't give you</span></h2>
+      <p>Source lives on GitHub. This is where it gets tested, broken, fixed and argued about.</p>
     </div>
-    <div class="ledger reveal">
-      <div class="entry"><span class="idx">01</span><h3>Releases &amp; source drops</h3><p>New builds posted the moment they land, with the changelog and the source right beside them &mdash; no hunting through old threads.</p></div>
-      <div class="entry"><span class="idx">02</span><h3>Setup &amp; support</h3><p>Stuck on a build, a dependency or a config? Post it in #support and someone who hit the same wall answers.</p></div>
-      <div class="entry"><span class="idx">03</span><h3>Security research</h3><p>Malware analysis and reverse engineering are welcome &mdash; samples stay clearly labelled and inside isolated environments.</p></div>
-      <div class="entry"><span class="idx">04</span><h3>Open source, for real</h3><p>Every project is readable and forkable. Pull requests, issues and ideas from the community are the whole point.</p></div>
-      <div class="entry"><span class="idx">05</span><h3>Moderated, not gatekept</h3><p>Clear rules and active mods. Ask questions, share fixes, disagree about code &mdash; just don't be a problem.</p></div>
-      <div class="entry"><span class="idx">06</span><h3>Early and building</h3><p>A young hub with momentum. Get in early and help decide what gets built and released next.</p></div>
+    <div class="feats reveal">
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+        <h3>Releases &amp; source drops</h3>
+        <p>New builds posted the moment they land, with the changelog and the source beside them. No hunting old threads.</p>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 18h.01M9 13a4 4 0 1 1 6 0c-.7.6-1 1.2-1 2M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></div>
+        <h3>Setup &amp; support</h3>
+        <p>Stuck on a build, a dependency or a config? Post it in #support and someone who hit the same wall answers.</p>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Security research</h3>
+        <p>Malware analysis and reverse engineering are welcome &mdash; samples clearly labelled and kept in isolated environments.</p>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div>
+        <h3>Open source, for real</h3>
+        <p>Every project readable and forkable. Pull requests, issues and ideas from the community are the whole point.</p>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7l-8-4Z"/><path d="M12 8v4m0 4h.01"/></svg></div>
+        <h3>Moderated, not gatekept</h3>
+        <p>Clear rules, active mods. Ask questions, share fixes, disagree about code &mdash; just don't be a problem.</p>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <h3>Early and building</h3>
+        <p>A young hub with momentum. Get in early and help decide what gets built and released next.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="projects" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="projects">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">02 / projects</span><h2>What people<br>are shipping</h2></div>
-      <p class="aside">A sample of the repositories that pass through the hub. Add yours in #source-drops.</p>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Projects</span>
+      <h2>What people <span class="serif">are shipping</span></h2>
+      <p>A sample of the repositories that pass through the hub. Add yours in #source-drops.</p>
     </div>
-    <div class="projects reveal">
-      <article class="pcard">
-        <div class="p-head"><span class="p-name">hub-cli</span><span class="p-ver">v2.4.1</span></div>
+    <div class="proj reveal">
+      <article class="pj">
+        <div class="pj-top"><span class="pj-name">hub-cli</span><span class="pj-tag">v2.4.1</span></div>
         <p>Command-line companion for browsing releases and pulling source drops without opening a browser.</p>
-        <div class="p-tags"><span>Rust</span><span>CLI</span><span>MIT</span></div>
+        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Rust</span><span>MIT</span></div>
       </article>
-      <article class="pcard">
-        <div class="p-head"><span class="p-name">glass-ui</span><span class="p-ver">v1.8.0</span></div>
+      <article class="pj">
+        <div class="pj-top"><span class="pj-name">glass-ui</span><span class="pj-tag">v1.8.0</span></div>
         <p>Blurred glass interface toolkit &mdash; widgets, panels and a theme engine you can drop into any client.</p>
-        <div class="p-tags"><span>Java</span><span>UI</span><span>GPL-3.0</span></div>
+        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Java</span><span>GPL-3.0</span></div>
       </article>
-      <article class="pcard">
-        <div class="p-head"><span class="p-name">sample-scan</span><span class="p-ver">v0.9.3</span></div>
-        <p>Static analyser that flags suspicious binaries in a sandbox and prints a readable report.</p>
-        <div class="p-tags"><span>Python</span><span>Security</span><span>Apache-2.0</span></div>
+      <article class="pj">
+        <div class="pj-top"><span class="pj-name">sample-scan</span><span class="pj-tag">v0.9.3</span></div>
+        <p>Static analyser that flags suspicious binaries inside a sandbox and prints a readable report.</p>
+        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Python</span><span>Apache-2.0</span></div>
       </article>
     </div>
   </div>
@@ -356,47 +417,48 @@
 
 <section id="channels">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">03 / channels</span><h2>Built around<br>the projects</h2></div>
-      <p class="aside">Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Channels</span>
+      <h2>Built around <span class="serif">the projects</span></h2>
+      <p>Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
     </div>
-    <div class="chan-list reveal">
-      <div class="chan"><span class="h">#</span> general</div>
-      <div class="chan"><span class="h">#</span> releases <span class="badge">feed</span></div>
-      <div class="chan"><span class="h">#</span> source-drops <span class="badge">new</span></div>
-      <div class="chan"><span class="h">#</span> support</div>
-      <div class="chan"><span class="h">#</span> requests</div>
-      <div class="chan"><span class="h">#</span> dev-talk</div>
-      <div class="chan"><span class="h">#</span> security</div>
-      <div class="chan"><span class="h">#</span> off-topic</div>
+    <div class="chans reveal">
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> general</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> releases</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> source-drops</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> support</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> requests</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> dev-talk</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> security</a>
+      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> off-topic</a>
     </div>
   </div>
 </section>
 
-<section id="start" style="border-top:1px solid var(--line);background:var(--paper-2)">
+<section id="start">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">04 / get started</span><h2>In, in three steps</h2></div>
-      <p class="aside">No application, no interview, no waitlist.</p>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Get started</span>
+      <h2>In, in <span class="serif">three steps</span></h2>
+      <p>No application, no interview, no waitlist.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><span class="big">1</span><h3>Click the invite</h3><p>One click, a free Discord account, and you're inside the server.</p></div>
-      <div class="step"><span class="big">2</span><h3>Pick your channels</h3><p>Follow releases and source drops, mute everything you don't need.</p></div>
-      <div class="step"><span class="big">3</span><h3>Say hello</h3><p>Ask in #support or drop your repository in #source-drops.</p></div>
+      <div class="st"><div class="n">STEP 01</div><h3>Click the invite</h3><p>One click, a free Discord account, and you're inside the server.</p></div>
+      <div class="st"><div class="n">STEP 02</div><h3>Pick your channels</h3><p>Follow releases and source drops, mute everything you don't need.</p></div>
+      <div class="st"><div class="n">STEP 03</div><h3>Say hello</h3><p>Ask in #support or drop your repository in #source-drops.</p></div>
     </div>
   </div>
 </section>
 
 <section id="rules">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">05 / rules</span><h2>Read these<br>before you post</h2></div>
-      <p class="aside">Keeping OpenSource Hub professional, safe and friendly for everyone.</p>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Rules</span>
+      <h2>Read these <span class="serif">before you post</span></h2>
+      <p>Welcome to OpenSource Hub. Follow all rules to keep this community professional, safe and friendly.</p>
     </div>
-    <div class="rules-wrap">
-      <p class="rules-intro">Welcome to OpenSource Hub! Please read and follow all rules to keep this community professional, safe and friendly.</p>
-      <div class="rules-list reveal">
-        <article class="rule">
+    <div class="rules-grid reveal">
+              <article class="rule">
           <span class="num">01</span>
           <div>
             <h3>Respect Everyone</h3>
@@ -491,15 +553,15 @@
             <p>Help others, share knowledge, improve projects and contribute to the open-source community.</p>
           </div>
         </article>
-      </div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="border-top:1px solid var(--line)">
+<section id="faq">
   <div class="wrap">
-    <div class="sec-top reveal">
-      <div><span class="num">06 / faq</span><h2>Questions,<br>answered</h2></div>
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">FAQ</span>
+      <h2>Questions, <span class="serif">answered</span></h2>
     </div>
     <div class="faq reveal">
       <details open><summary>Do I need an account to join?</summary><p>Yes &mdash; a free Discord account is all you need. No application, no interview, no waitlist. Click the invite and you're in.</p></details>
@@ -511,27 +573,16 @@
   </div>
 </section>
 
-<section class="cta-band">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="cta-grid">
-      <div>
-        <h2>Grab the source.<br><em>Join the hub.</em></h2>
-        <p>One click and you're in. Releases, source and support all live behind this invite.</p>
-        <div class="cta-actions">
-          <a class="btn btn-solid" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-            Join OpenSource Hub
-          </a>
-          <button class="btn" id="copy" type="button">Copy invite</button>
-        </div>
-        <div class="copy-line">or paste <code id="link">discord.gg/7fnZtvxn6j</code></div>
-      </div>
-      <div class="cta-side">
-        <div class="row"><span class="k">Invite</span><span>7fnZtvxn6j</span></div>
-        <div class="row"><span class="k">Platform</span><span>Discord</span></div>
-        <div class="row"><span class="k">Cost</span><span>Free</span></div>
-        <div class="row"><span class="k">Rules</span><span>12</span></div>
-      </div>
+    <div class="final reveal">
+      <h2>Grab the source.<br><span class="serif">Join the hub.</span></h2>
+      <p>One click and you're in. Releases, source and support all live behind this invite.</p>
+      <a class="b b-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+        Join OpenSource Hub
+      </a>
+      <div class="code">or paste <code id="link">discord.gg/7fnZtvxn6j</code></div>
     </div>
   </div>
 </section>
@@ -540,35 +591,36 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="logo" href="#top"><span class="logo-mark">O</span> opensource&nbsp;hub</a>
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="mark"></span> OpenSource Hub</a>
         <p>An open source community Discord for developers and tinkerers. Source drops, releases and support, built by members.</p>
       </div>
       <div class="foot-cols">
-        <div class="foot-col">
+        <div class="fcol">
           <h5>Server</h5>
-          <a href="#features">What's inside</a>
+          <a href="#features">Features</a>
           <a href="#projects">Projects</a>
           <a href="#channels">Channels</a>
           <a href="#rules">Rules</a>
           <a href="#faq">FAQ</a>
         </div>
-        <div class="foot-col">
+        <div class="fcol">
           <h5>Join</h5>
           <a href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Discord invite</a>
           <a href="https://github.com/ScarySne487453/opensource-hub" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         </div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>&copy; <span id="year"></span> OpenSource Hub &mdash; not affiliated with Discord Inc.</span>
+    <div class="foot-bot">
+      <span>&copy; <span id="year"></span> OpenSource Hub &middot; not affiliated with Discord Inc.</span>
       <span>open source, open doors</span>
     </div>
   </div>
 </footer>
 
 <script>
+
 
 
 (() => {
@@ -581,7 +633,7 @@
   const LINK = 'https://discord.gg/7fnZtvxn6j';
   const btn = document.getElementById('copy');
   const label = document.getElementById('link');
-  btn.addEventListener('click', async () => {
+  if (btn) btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(LINK); }
     catch {
       const t = document.createElement('textarea');
@@ -590,8 +642,8 @@
     }
     const old = btn.textContent;
     btn.textContent = '✓ Copied!';
-    label.textContent = LINK.replace('https://','');
-    setTimeout(() => { btn.textContent = old; label.textContent = 'discord.gg/7fnZtvxn6j'; }, 1800);
+    if (label) label.textContent = LINK.replace('https://','');
+    setTimeout(() => { btn.textContent = old; if (label) label.textContent = 'discord.gg/7fnZtvxn6j'; }, 1800);
   });
 
   /* ---------- cursor spotlight ---------- */
@@ -611,7 +663,7 @@
   }
 
   /* ---------- magnetic tilt + glare for cards ---------- */
-  const tiltables = document.querySelectorAll('.card, .preview, .panel-visual');
+  const tiltables = document.querySelectorAll('.feat, .pj, .window');
   if (fine && !reduce) {
     tiltables.forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -620,7 +672,7 @@
         const py = (e.clientY - r.top) / r.height;
         el.style.setProperty('--mx', (px * 100) + '%');
         el.style.setProperty('--my', (py * 100) + '%');
-        const max = el.classList.contains('card') ? 7 : 4;
+        const max = el.classList.contains('feat') ? 7 : 4;
         const rx = (0.5 - py) * max;
         const ry = (px - 0.5) * max;
         el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
@@ -634,7 +686,7 @@
   }
 
   /* ---------- click ripple on buttons + click sparkles ---------- */
-  document.querySelectorAll('.btn').forEach(b => {
+  document.querySelectorAll('.b').forEach(b => {
     b.addEventListener('click', e => {
       if (reduce) return;
       const r = b.getBoundingClientRect();
@@ -739,108 +791,14 @@
   }
 
 
-  /* ---------- terminal typing ---------- */
-  const term = document.getElementById('termBody');
-  if (term && !reduce) {
-    const lines = Array.from(term.querySelectorAll('.l'));
-    lines.forEach(l => { l.dataset.html = l.innerHTML; l.innerHTML = ''; });
-    let i = 0;
-    const typeLine = () => {
-      if (i >= lines.length) return;
-      const l = lines[i++];
-      const html = l.dataset.html;
-      // reveal character by character by rebuilding progressively
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      const text = tmp.textContent;
-      let n = 0;
-      const tick = () => {
-        n += 1;
-        if (n >= text.length) { l.innerHTML = html; setTimeout(typeLine, 220); return; }
-        l.textContent = text.slice(0, n);
-        setTimeout(tick, 14 + Math.random() * 18);
-      };
-      tick();
-    };
-    setTimeout(typeLine, 420);
-  }
-
-  /* ---------- living background: starfield + parallax + colour shift ---------- */
-  const core = document.getElementById('core');
-  const gridEl = document.getElementById('bgGrid');
-  const canvas = document.getElementById('stars');
-
-  if (fine && !reduce && canvas) {
-    const ctx = canvas.getContext('2d');
-    let W, H, stars = [], mx = 0, my = 0, tx = 0, ty = 0, hue = 0;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.width = innerWidth * dpr;
-      H = canvas.height = innerHeight * dpr;
-      canvas.style.width = innerWidth + 'px';
-      canvas.style.height = innerHeight + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(150, Math.round((innerWidth * innerHeight) / 14000));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * innerWidth,
-        y: Math.random() * innerHeight,
-        z: Math.random() * 0.8 + 0.2,
-        r: Math.random() * 1.4 + 0.3,
-        tw: Math.random() * Math.PI * 2
-      }));
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    window.addEventListener('pointermove', e => {
-      tx = (e.clientX / innerWidth - 0.5) * -18;
-      ty = (e.clientY / innerHeight - 0.5) * -18;
-      if (gridEl) {
-        gridEl.style.setProperty('--px', tx + 'px');
-        gridEl.style.setProperty('--py', ty + 'px');
-      }
-      // hue shift as the pointer travels down the page
-      const p = e.clientY / innerHeight;
-      const h = 232 + p * 90;               // blurple -> pink-ish
-      glow.style.background = `radial-gradient(circle, hsla(${h},85%,66%,.20), hsla(${h + 30},80%,60%,.09) 42%, transparent 70%)`;
-      core.style.background = `radial-gradient(circle, hsla(${h},100%,80%,.14), transparent 65%)`;
-    }, { passive: true });
-
-    const paint = (t) => {
-      mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const st of stars) {
-        st.tw += 0.02;
-        const twinkle = 0.45 + Math.sin(st.tw) * 0.35;
-        const px = st.x + mx * st.z * 2.2;
-        const py = st.y + my * st.z * 2.2;
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${170 + st.z * 60},${180 + st.z * 40},255,${twinkle * st.z})`;
-        ctx.arc(px, py, st.r * st.z * 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(paint);
-    };
-    requestAnimationFrame(paint);
-  }
-
-  /* ---------- core glow follows the cursor tightly ---------- */
-  if (fine && !reduce) {
-    window.addEventListener('pointermove', e => {
-      core.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
-    }, { passive: true });
-  }
-
   /* ---------- hover rings on interactive things ---------- */
   if (fine && !reduce) {
-    const targets = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .msg, .stat, .foot-col a');
+    const targets = document.querySelectorAll('.b, .feat, .pj, .links a, .ch, details, .fcol a');
     targets.forEach(el => {
       el.addEventListener('pointerenter', e => {
         const r = document.createElement('span');
         r.className = 'hover-ring';
-        const size = el.classList.contains('card') ? 90 : 46;
+        const size = el.classList.contains('feat') ? 90 : 46;
         r.style.width = r.style.height = size + 'px';
         r.style.left = e.clientX + 'px';
         r.style.top = e.clientY + 'px';
@@ -975,7 +933,7 @@
   {
     // hover blips on interactive things (throttled so it never machine-guns)
     let lastHover = 0;
-    const hoverables = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .stat, .foot-col a, .brand, .sound-toggle');
+    const hoverables = document.querySelectorAll('.b, .feat, .pj, .links a, .ch, details, .fcol a, .brand, .sound-toggle, .st, .rule');
     hoverables.forEach(el => {
       el.addEventListener('pointerenter', () => {
         const now = performance.now();
@@ -986,7 +944,7 @@
     });
 
     // clicks
-    document.querySelectorAll('.btn').forEach(b => b.addEventListener('pointerdown', () => Sound.click()));
+    document.querySelectorAll('.b').forEach(b => b.addEventListener('pointerdown', () => Sound.click()));
     document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => Sound.open()));
 
     // copy button gets its own little chime
@@ -994,7 +952,7 @@
     if (copyBtn) copyBtn.addEventListener('click', () => setTimeout(() => Sound.copy(), 60));
 
     // channel rows: soft tick
-    document.querySelectorAll('.chan').forEach(c => c.addEventListener('pointerdown', () => Sound.pop()));
+    document.querySelectorAll('.ch').forEach(c => c.addEventListener('pointerdown', () => Sound.pop()));
 
     // a soft rise when a section scrolls into view
     if ('IntersectionObserver' in window) {
@@ -1005,33 +963,8 @@
     }
   }
 
-  /* ---------- count-up stats ---------- */
-  document.querySelectorAll('.stat b').forEach(el => {
-    const raw = el.textContent.trim();
-    const m = raw.match(/^([\d.,]+)(.*)$/);
-    if (!m || reduce) return;
-    const target = parseFloat(m[1].replace(/,/g, ''));
-    const suffix = m[2];
-    const decimals = (m[1].split('.')[1] || '').length;
-    let done = false;
-    const run = () => {
-      if (done) return; done = true;
-      const t0 = performance.now(), dur = 1100;
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        const eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = (target * eased).toFixed(decimals) + suffix;
-        if (k < 1) requestAnimationFrame(step);
-        else el.textContent = raw;
-      };
-      requestAnimationFrame(step);
-    };
-    if ('IntersectionObserver' in window) {
-      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(); io2.disconnect(); } }), { threshold: .6 });
-      io2.observe(el);
-    } else run();
-  });
 })();
+
 
 
 </script>
