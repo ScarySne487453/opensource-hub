@@ -395,16 +395,9 @@
     0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}
     100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}
   }
-  /* the whole page gives a tiny pulse, like a heartbeat */
-  .page-beat{animation:pageBeat .32s ease-out}
-  @keyframes pageBeat{
-    0%{filter:brightness(1)}
-    35%{filter:brightness(1.06) saturate(1.08)}
-    100%{filter:brightness(1)}
-  }
+  /* no page-wide filter pulse: it repaints the entire page on every click */
   @media (prefers-reduced-motion:reduce){
     .beat-ring,.beat-core{display:none}
-    .page-beat{animation:none}
   }
 </style>
 </head>
@@ -680,7 +673,7 @@
         <div class="foot-col">
           <h5>Join</h5>
           <a href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Discord invite</a>
-          <a href="https://github.com/Biohazard-Client/discord-invite" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+          <a href="https://github.com/ScarySne487453/opensource-hub" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         </div>
       </div>
     </div>
@@ -815,11 +808,6 @@
       document.body.appendChild(core);
       setTimeout(() => core.remove(), 500);
 
-      // tiny page pulse
-      document.body.classList.remove('page-beat');
-      void document.body.offsetWidth;
-      document.body.classList.add('page-beat');
-      setTimeout(() => document.body.classList.remove('page-beat'), 340);
     };
 
     document.addEventListener('pointerdown', e => fireBeat(e.clientX, e.clientY), { passive: true });
