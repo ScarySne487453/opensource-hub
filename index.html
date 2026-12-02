@@ -3,261 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenSource Hub — the Discord for people who ship</title>
-<meta name="description" content="OpenSource Hub — a Discord community for developers. Releases, source drops, setup help and security research. Free to join, no application.">
-<meta property="og:title" content="OpenSource Hub">
-<meta property="og:description" content="Releases, source drops, setup help and security research. Free to join, no application.">
+<title>OpenSource Hub — Open Source Projects &amp; Builds</title>
+<meta name="description" content="OpenSource Hub is a community Discord server for open source projects — releases, source drops, setup help and discussion.">
+<meta property="og:title" content="OpenSource Hub — Open Source Projects &amp; Builds">
+<meta property="og:description" content="Open source projects, releases and support. Join us on Discord.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#0b0c12">
 <meta name="robots" content="index,follow">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d12'/><circle cx='50' cy='50' r='17' fill='none' stroke='%237de2c3' stroke-width='7'/><circle cx='50' cy='50' r='5' fill='%237de2c3'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235865f2'/><text x='50' y='72' font-size='58' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>O</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* =========================================================
-     OPENSORCE HUB — dark cinematic, single accent, glass panels
-     ========================================================= */
+  /* ==========================================================
+     OPENSORCE HUB — same DNA as v1, rebuilt: centred hero,
+     deep-space ground, violet-cyan aurora, glass panels
+     ========================================================== */
   :root{
-    --bg:#08090c;
-    --bg-2:#0b0d12;
-    --panel:rgba(255,255,255,.035);
-    --panel-2:rgba(255,255,255,.06);
-    --edge:rgba(255,255,255,.09);
-    --edge-2:rgba(255,255,255,.16);
-    --fg:#f2f4f8;
-    --fg-2:#9aa3b2;
-    --fg-3:#5f6775;
-    --mint:#7de2c3;
-    --mint-deep:#1e6b57;
-    --maxw:1200px;
+    --bg:#0b0c12;
+    --bg-2:#101219;
+    --panel:#151823;
+    --panel-2:#1b1f2c;
+    --line:#262b3b;
+    --line-soft:#1e2230;
+    --ink:#eef0f7;
+    --ink-2:#a7adc2;
+    --ink-3:#6e758c;
+    --brand:#5865f2;
+    --brand-2:#7c5cf5;
+    --violet:#a855f7;
+    --cyan:#22d3ee;
+    --pink:#eb459e;
+    --green:#43b581;
+    --radius:18px;
+    --maxw:1160px;
     --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--fg);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    font-size:16.5px;line-height:1.6;letter-spacing:-.011em;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+    line-height:1.6;overflow-x:hidden;
   }
-  ::selection{background:var(--mint);color:#04120e}
-  h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.02}
+  ::selection{background:rgba(124,92,245,.45);color:#fff}
+  h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
   p{margin:0}
   a{color:inherit;text-decoration:none}
-  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
-  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-  /* ambient background */
-  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .bg-fx .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-  .blob-a{width:60vw;height:60vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(125,226,195,.22),transparent 68%)}
-  .blob-b{width:52vw;height:52vw;right:-16vw;top:12vh;background:radial-gradient(circle,rgba(70,120,255,.14),transparent 70%)}
-  .blob-c{width:66vw;height:50vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,rgba(125,226,195,.10),transparent 72%)}
-  .grid-fx{
-    position:absolute;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 78%);
+  /* ---- buttons ---- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;white-space:nowrap;
+    transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .25s ease;
   }
-  main,header,footer{position:relative;z-index:2}
+  .btn svg{width:17px;height:17px;fill:currentColor;flex:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 28px -12px rgba(88,101,242,.95)}
+  .btn-primary:hover{box-shadow:0 16px 40px -12px rgba(124,92,245,1)}
+  .btn-ghost{background:rgba(255,255,255,.045);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#39405a}
+  .btn-lg{padding:16px 28px;font-size:15.5px}
+  .btn-sm{padding:10px 16px;font-size:13.5px;border-radius:10px}
 
-  /* nav */
-  .nav{position:sticky;top:0;z-index:80;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);background:rgba(8,9,12,.6);border-bottom:1px solid var(--edge)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
-  .brand .mark{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--mint);position:relative;display:grid;place-items:center}
-  .brand .mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-  .links{display:flex;gap:28px;align-items:center}
-  .links a{font-size:14px;color:var(--fg-2);transition:color .18s;position:relative}
-  .links a:hover{color:var(--fg)}
-  .links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--mint);transition:width .25s var(--ease)}
-  .links a:hover::after{width:100%}
-  .nav-right{display:flex;align-items:center;gap:12px}
-  @media(max-width:940px){.links{display:none}}
+  /* ---- nav ---- */
+  header.nav{
+    position:sticky;top:0;z-index:80;border-bottom:1px solid var(--line-soft);
+    background:rgba(11,12,18,.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16.5px;letter-spacing:-.02em}
+  .brand-mark{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),var(--violet));color:#fff;
+    font-weight:800;font-size:16px;box-shadow:0 6px 18px -8px rgba(88,101,242,.9);
+  }
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14.5px;color:var(--ink-2);transition:color .18s;position:relative}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--brand),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .online{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-3)}
+  .online .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(67,181,129,.16);animation:livePulse 2.6s infinite}
+  @keyframes livePulse{50%{box-shadow:0 0 0 8px rgba(67,181,129,0)}}
+  @media(max-width:980px){.nav-links{display:none}}
+  @media(max-width:620px){.online{display:none}}
 
-  /* buttons */
-  .b{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.01em;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,box-shadow .3s,color .2s;white-space:nowrap}
-  .b svg{width:16px;height:16px;fill:currentColor;flex:none}
-  .b:hover{transform:translateY(-2px)}
-  .b-primary{background:var(--mint);color:#04120e;box-shadow:0 0 0 1px rgba(125,226,195,.4),0 10px 34px -12px rgba(125,226,195,.7)}
-  .b-primary:hover{box-shadow:0 0 0 1px rgba(125,226,195,.6),0 16px 44px -12px rgba(125,226,195,.9)}
-  .b-ghost{background:var(--panel);color:var(--fg);border-color:var(--edge-2)}
-  .b-ghost:hover{background:var(--panel-2)}
-  .b-sm{padding:8px 15px;font-size:13px}
-
-  /* hero */
-  .hero{padding:clamp(64px,9vw,124px) 0 clamp(48px,6vw,80px);text-align:center;position:relative}
-  .badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-size:12.5px;color:var(--fg-2);margin-bottom:30px}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(125,226,195,.14);animation:pulse 2.4s infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(125,226,195,0)}}
-  .badge b{color:var(--fg);font-weight:600}
-  .hero h1{font-size:clamp(44px,7.6vw,92px);letter-spacing:-.045em;line-height:.95;max-width:16ch;margin:0 auto}
-  .hero h1 .serif{font-size:1.06em;color:var(--mint);font-style:italic;letter-spacing:-.02em}
-  .hero p.lede{margin:26px auto 0;max-width:56ch;font-size:clamp(16px,1.7vw,18.5px);color:var(--fg-2);line-height:1.65}
-  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:12.5px;color:var(--fg-3);font-family:'JetBrains Mono',monospace}
+  /* ---- hero: centred, wide, stacked ---- */
+  .hero{position:relative;padding:clamp(60px,9vw,118px) 0 clamp(52px,7vw,92px);text-align:center;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 50% -10%,rgba(88,101,242,.26),transparent 70%),
+      radial-gradient(700px 420px at 12% 18%,rgba(168,85,247,.16),transparent 72%),
+      radial-gradient(700px 420px at 88% 12%,rgba(34,211,238,.12),transparent 72%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--ink-2);
+    background:rgba(88,101,242,.10);border:1px solid rgba(88,101,242,.34);
+    padding:7px 15px 7px 10px;border-radius:999px;margin-bottom:28px;
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .pill b{color:var(--ink);font-weight:600}
+  .hero h1{font-size:clamp(38px,6.4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.02;max-width:19ch;margin:0 auto}
+  .hero h1 .grad{
+    display:block;
+    background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 38%,var(--violet) 62%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{margin:24px auto 0;max-width:60ch;font-size:clamp(16px,1.8vw,18.5px);color:var(--ink-2);line-height:1.65}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:var(--ink-3)}
   .hero-meta span{display:inline-flex;align-items:center;gap:7px}
-  .hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);opacity:.7}
+  .hero-meta svg{width:14px;height:14px;fill:var(--green)}
 
-  /* app window mock */
-  .window{margin:clamp(48px,6vw,76px) auto 0;max-width:1020px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;backdrop-filter:blur(20px)}
-  .win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--edge);background:rgba(255,255,255,.02)}
-  .win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.13);display:block}
-  .win-bar .addr{margin-left:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3);background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:6px;padding:3px 10px}
-  .win-body{display:grid;grid-template-columns:196px 1fr;min-height:290px}
-  .win-side{border-right:1px solid var(--edge);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
-  .win-side .srv{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;font-size:13px;color:var(--fg-2)}
-  .win-side .srv.active{background:rgba(125,226,195,.1);color:var(--fg)}
-  .win-side .srv .h{color:var(--fg-3);font-family:'JetBrains Mono',monospace;font-size:12px}
-  .win-side .srv.active .h{color:var(--mint)}
-  .win-main{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
-  .msg{display:flex;gap:11px;align-items:flex-start}
-  .msg .av{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradient(140deg,rgba(125,226,195,.55),rgba(70,120,255,.4));display:grid;place-items:center;font-size:12px;font-weight:700;color:#04120e}
-  .msg .who{font-size:13.5px;font-weight:600;color:var(--fg)}
-  .msg .when{font-size:11px;color:var(--fg-3);margin-left:7px;font-family:'JetBrains Mono',monospace}
-  .msg .txt{font-size:13.5px;color:var(--fg-2);line-height:1.55;margin-top:2px}
-  .msg .txt code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(125,226,195,.12);color:var(--mint);padding:1px 5px;border-radius:4px}
-  .msg .att{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;border:1px solid var(--edge);background:rgba(0,0,0,.25);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-2)}
-  .msg .att b{color:var(--mint);font-weight:500}
-  @media(max-width:820px){.win-body{grid-template-columns:1fr}.win-side{display:none}}
+  /* ---- hero visual: floating glass console ---- */
+  .console{
+    position:relative;z-index:1;margin:clamp(46px,6vw,76px) auto 0;max-width:940px;
+    border-radius:20px;border:1px solid var(--line);overflow:hidden;
+    background:linear-gradient(180deg,rgba(27,31,44,.92),rgba(16,18,25,.96));
+    box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset,0 0 90px -40px rgba(124,92,245,.5);
+    text-align:left;
+  }
+  .con-bar{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+  .con-bar i{width:10px;height:10px;border-radius:50%;display:block;background:#2a3042}
+  .con-bar i:nth-child(1){background:#ff5f57}.con-bar i:nth-child(2){background:#febc2e}.con-bar i:nth-child(3){background:#28c840}
+  .con-bar .addr{margin-left:10px;font-size:11.5px;color:var(--ink-3);background:rgba(0,0,0,.32);border:1px solid var(--line-soft);border-radius:7px;padding:4px 11px;font-family:ui-monospace,'SF Mono',Menlo,monospace}
+  .con-bar .live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+  .con-bar .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);animation:livePulse 2.4s infinite}
+  .con-body{display:grid;grid-template-columns:200px 1fr;min-height:300px}
+  .con-side{border-right:1px solid var(--line-soft);padding:16px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.16)}
+  .con-side .srv{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:13.5px;color:var(--ink-2);transition:background .18s,color .18s}
+  .con-side .srv .hash{color:var(--ink-3);font-size:15px}
+  .con-side .srv.active{background:rgba(88,101,242,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(88,101,242,.3)}
+  .con-side .srv.active .hash{color:var(--cyan)}
+  .con-main{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+  .cmsg{display:flex;gap:12px;align-items:flex-start}
+  .cmsg .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+  .av-1{background:linear-gradient(140deg,var(--brand),var(--violet))}
+  .av-2{background:linear-gradient(140deg,var(--cyan),var(--brand))}
+  .av-3{background:linear-gradient(140deg,var(--pink),var(--brand-2))}
+  .cmsg .who{font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmsg .who em{font-style:normal;font-size:11px;color:var(--ink-3);font-weight:400}
+  .cmsg .who .tag{font-size:9.5px;letter-spacing:.08em;background:linear-gradient(135deg,var(--brand),var(--violet));padding:1px 6px;border-radius:5px;color:#fff;font-weight:700}
+  .cmsg .txt{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-top:3px}
+  .cmsg .txt code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;background:rgba(124,92,245,.16);color:#c4b5fd;padding:1px 5px;border-radius:5px}
+  .cmsg .file{margin-top:9px;display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);font-size:11.5px;color:var(--ink-2);font-family:ui-monospace,'SF Mono',Menlo,monospace}
+  .cmsg .file b{color:var(--cyan);font-weight:500}
+  .con-input{margin:0 22px 20px;border-top:1px solid var(--line-soft);padding-top:14px;display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:13px}
+  .con-input .caret{width:1.5px;height:15px;background:var(--cyan);animation:caret 1.1s steps(2) infinite}
+  @keyframes caret{50%{opacity:0}}
+  @media(max-width:820px){.con-body{grid-template-columns:1fr}.con-side{display:none}}
 
-  /* section shell */
-  section{padding:clamp(64px,8vw,120px) 0}
-  .sec-head{max-width:640px;margin-bottom:clamp(34px,4vw,56px)}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:16px;display:flex;align-items:center;gap:10px}
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--mint);opacity:.6}
-  .sec-head h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:-.035em;line-height:1.04}
-  .sec-head h2 .serif{font-style:italic;color:var(--fg-2)}
-  .sec-head p{margin-top:16px;color:var(--fg-2);font-size:16px;max-width:52ch}
+  /* ---- strip ---- */
+  .strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(16,18,25,.4);padding:18px 0}
+  .strip-inner{display:flex;align-items:center;gap:clamp(16px,3vw,34px);flex-wrap:wrap;justify-content:center}
+  .strip p{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-3);white-space:nowrap}
+  .strip-items{display:flex;gap:clamp(14px,3vw,30px);flex-wrap:wrap;align-items:center}
+  .strip-items span{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--ink-2);position:relative;transition:color .2s}
+  .strip-items span:hover{color:#fff}
+  .strip-items span::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,var(--brand),var(--cyan));opacity:0;transition:opacity .2s}
+  .strip-items span:hover::after{opacity:1}
 
-  /* feature cards */
-  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .feat{padding:26px 24px 24px;border-radius:16px;border:1px solid var(--edge);background:var(--panel);position:relative;overflow:hidden;transition:border-color .25s,background .25s,transform .3s var(--ease)}
-  .feat::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(125,226,195,.10),transparent 62%);opacity:0;transition:opacity .3s}
-  .feat:hover{border-color:rgba(125,226,195,.32);transform:translateY(-3px)}
-  .feat:hover::before{opacity:1}
-  .feat .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(125,226,195,.25);background:rgba(125,226,195,.09);margin-bottom:16px}
-  .feat .ico svg{width:18px;height:18px;fill:none;stroke:var(--mint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .feat h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
-  .feat p{font-size:14px;color:var(--fg-2);line-height:1.6}
-  @media(max-width:900px){.feats{grid-template-columns:1fr 1fr}}
-  @media(max-width:620px){.feats{grid-template-columns:1fr}}
+  /* ---- sections ---- */
+  section{padding:clamp(64px,8vw,110px) 0;position:relative}
+  .sec-head{max-width:660px;margin:0 auto clamp(36px,4.5vw,58px);text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);margin-bottom:16px}
+  .eyebrow::before,.eyebrow::after{content:"";width:20px;height:1px;background:linear-gradient(90deg,transparent,var(--brand-2))}
+  .eyebrow::after{background:linear-gradient(90deg,var(--brand-2),transparent)}
+  .sec-head h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.035em}
+  .sec-head p{margin-top:16px;color:var(--ink-2);font-size:16px}
 
-  /* projects */
-  .proj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .pj{border-radius:16px;border:1px solid var(--edge);background:var(--panel);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .3s var(--ease),background .25s}
-  .pj:hover{border-color:var(--edge-2);transform:translateY(-3px);background:var(--panel-2)}
-  .pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .pj-name{font-weight:600;font-size:15px;letter-spacing:-.02em}
-  .pj-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(125,226,195,.28);color:var(--mint);background:rgba(125,226,195,.07)}
-  .pj p{font-size:13.5px;color:var(--fg-2);line-height:1.6;flex:1}
-  .pj-foot{display:flex;align-items:center;gap:14px;padding-top:12px;border-top:1px solid var(--edge);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3)}
-  .pj-foot span{display:inline-flex;align-items:center;gap:5px}
-  .pj-foot svg{width:12px;height:12px;fill:var(--fg-3)}
-  @media(max-width:900px){.proj{grid-template-columns:1fr}}
+  /* ---- cards ---- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    position:relative;overflow:hidden;border-radius:var(--radius);padding:26px;
+    background:linear-gradient(180deg,rgba(27,31,44,.9),rgba(21,24,35,.9));
+    border:1px solid var(--line-soft);
+    transition:transform .25s var(--ease),border-color .25s,background .25s;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(124,92,245,.16),transparent 62%);
+  }
+  .card:hover{transform:translateY(-5px);border-color:#343c58;background:linear-gradient(180deg,rgba(31,36,52,.95),rgba(24,28,40,.95))}
+  .card:hover::before{opacity:1}
+  .card .ico{
+    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+    background:linear-gradient(140deg,rgba(88,101,242,.28),rgba(168,85,247,.2));
+    border:1px solid rgba(124,92,245,.32);box-shadow:0 8px 24px -14px rgba(124,92,245,.9);
+    transition:transform .3s var(--ease);
+  }
+  .card:hover .ico{transform:translateY(-2px) scale(1.05)}
+  .card .ico svg{width:21px;height:21px;fill:#c7c9ff}
+  .card h3{font-size:17.5px;font-weight:600;margin-bottom:9px;letter-spacing:-.02em}
+  .card p{font-size:14.5px;color:var(--ink-2);line-height:1.62}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
 
-  /* channels strip */
-  .chans{display:flex;flex-wrap:wrap;gap:9px}
-  .ch{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--fg-2);transition:all .2s var(--ease)}
-  .ch .h{color:var(--fg-3)}
-  .ch:hover{border-color:rgba(125,226,195,.4);color:var(--fg);background:rgba(125,226,195,.08);transform:translateY(-2px)}
-  .ch:hover .h{color:var(--mint)}
+  /* ---- stats band ---- */
+  .stats-band{background:rgba(16,18,25,.4);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(36px,5vw,56px) 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.8vw,42px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(120deg,#fff 10%,#a9b0ff 60%,#7de2c3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3)}
+  @media(max-width:640px){.stats{grid-template-columns:1fr 1fr;gap:28px}}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--panel)}
-  .st{padding:28px 26px;border-right:1px solid var(--edge);position:relative;transition:background .25s}
-  .st:last-child{border-right:0}
-  .st:hover{background:var(--panel-2)}
-  .st .n{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mint);letter-spacing:.1em;margin-bottom:14px}
-  .st h3{font-size:18px;font-weight:600;margin-bottom:7px;letter-spacing:-.02em}
-  .st p{font-size:14px;color:var(--fg-2);line-height:1.6}
-  @media(max-width:820px){.steps{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--edge)}.st:last-child{border-bottom:0}}
+  /* ---- split / channels ---- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .split h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;margin-bottom:16px}
+  .split p{color:var(--ink-2);font-size:16px;margin-bottom:26px;max-width:46ch}
+  .panel-visual{
+    border-radius:20px;border:1px solid var(--line);overflow:hidden;
+    background:linear-gradient(160deg,#1a1f2e,#101219);
+    box-shadow:0 40px 90px -46px rgba(0,0,0,.95),0 0 70px -50px rgba(124,92,245,.7);
+  }
+  .panel-visual .head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+  .panel-visual .head h4{font-size:14.5px;font-weight:600}
+  .panel-visual .head span{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+  .chan{display:flex;align-items:center;gap:12px;padding:13px 22px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line-soft);transition:background .18s,color .18s,padding-left .2s}
+  .chan:last-child{border-bottom:0}
+  .chan:hover{background:rgba(88,101,242,.12);color:#fff;padding-left:26px}
+  .chan .hash{color:var(--ink-3);font-size:15px}
+  .chan:hover .hash{color:var(--cyan)}
+  .chan b{margin-left:auto;font-size:9.5px;letter-spacing:.1em;background:linear-gradient(135deg,var(--pink),var(--brand-2));padding:2px 7px;border-radius:6px;color:#fff;font-weight:700}
+  .chan.active{background:rgba(88,101,242,.14);color:#fff}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
 
-  /* rules */
-  .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .rule{border:1px solid var(--edge);border-radius:14px;background:var(--panel);padding:20px 22px;transition:border-color .22s,background .22s}
-  .rule:hover{border-color:var(--edge-2);background:var(--panel-2)}
-  .rule .rh{display:flex;align-items:baseline;gap:10px;margin-bottom:7px}
-  .rule .rn{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-3);flex:none;padding-top:2px}
-  .rule h3{font-size:15px;font-weight:600;letter-spacing:-.015em}
-  .rule p{font-size:13.5px;color:var(--fg-2);line-height:1.6;padding-left:26px}
-  .rule.strict{border-color:rgba(125,226,195,.3);background:rgba(125,226,195,.045)}
-  .rule.strict .rn{color:var(--mint)}
-  .rule.strict h3::after{content:"MUST";font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:#04120e;background:var(--mint);padding:2px 5px;border-radius:4px;margin-left:8px;vertical-align:1px;font-weight:600}
-  @media(max-width:820px){.rules-grid{grid-template-columns:1fr}}
+  /* ---- rules ---- */
+  .rules-wrap{max-width:1000px;margin:0 auto}
+  .rules-intro{text-align:center;color:var(--ink-2);font-size:16px;margin-bottom:32px}
+  .rules-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rule{
+    display:flex;gap:16px;padding:20px 22px;border-radius:14px;
+    background:rgba(255,255,255,.028);border:1px solid var(--line-soft);
+    transition:border-color .22s,background .22s,transform .22s var(--ease);
+  }
+  .rule:hover{border-color:#343c58;background:rgba(255,255,255,.05);transform:translateY(-2px)}
+  .rule .num{font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--ink-3);flex:none;padding-top:2px;letter-spacing:.04em}
+  .rule h3{font-size:15.5px;font-weight:600;margin-bottom:6px;letter-spacing:-.015em}
+  .rule p{font-size:13.8px;color:var(--ink-2);line-height:1.6}
+  .rule.strict{border-color:rgba(235,69,158,.28);background:rgba(235,69,158,.055)}
+  .rule.strict .num{color:var(--pink)}
+  .rule.strict h3::after{content:"MUST";font-size:9px;letter-spacing:.12em;color:#fff;background:linear-gradient(135deg,var(--pink),var(--brand-2));padding:2px 6px;border-radius:5px;margin-left:8px;vertical-align:1px;font-weight:700}
+  @media(max-width:860px){.rules-list{grid-template-columns:1fr}}
 
-  /* faq */
-  .faq{max-width:820px;margin:0 auto}
-  details{border-bottom:1px solid var(--edge)}
-  details summary{list-style:none;cursor:pointer;padding:22px 0;font-size:17px;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:color .2s}
+  /* ---- faq ---- */
+  .faq{max-width:840px;margin:0 auto;display:grid;gap:10px}
+  details{border:1px solid var(--line-soft);border-radius:13px;background:rgba(255,255,255,.026);transition:border-color .2s,background .2s;overflow:hidden}
+  details:hover{border-color:#343c58}
+  details[open]{background:rgba(255,255,255,.045);border-color:#343c58}
+  details summary{list-style:none;cursor:pointer;padding:19px 22px;font-size:16px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:color .2s}
   details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";font-family:'JetBrains Mono',monospace;color:var(--fg-3);font-size:20px;transition:color .2s,transform .25s var(--ease)}
-  details[open] summary::after{content:"\2212";color:var(--mint)}
-  details summary:hover{color:var(--mint)}
-  details p{padding:0 0 24px;font-size:15px;color:var(--fg-2);line-height:1.65;max-width:66ch}
+  details summary::after{content:"+";font-size:22px;font-weight:400;color:var(--ink-3);line-height:1;transition:color .2s,transform .3s var(--ease)}
+  details[open] summary::after{content:"\2212";color:var(--cyan);transform:rotate(180deg)}
+  details summary:hover{color:#fff}
+  details p{padding:0 22px 20px;font-size:14.8px;color:var(--ink-2);line-height:1.68;max-width:70ch}
 
-  /* final cta */
-  .final{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--edge);padding:clamp(44px,6vw,84px) clamp(26px,5vw,64px);text-align:center;background:linear-gradient(180deg,rgba(125,226,195,.10),rgba(255,255,255,.02) 60%);margin:0 0 clamp(60px,8vw,100px)}
-  .final::before{content:"";position:absolute;width:70vw;height:70vw;left:50%;top:-40%;transform:translateX(-50%);background:radial-gradient(circle,rgba(125,226,195,.20),transparent 62%);pointer-events:none}
-  .final h2{position:relative;font-size:clamp(32px,5.4vw,66px);letter-spacing:-.04em;line-height:1.02}
-  .final h2 .serif{font-style:italic;color:var(--mint)}
-  .final p{position:relative;margin:18px auto 0;max-width:46ch;color:var(--fg-2);font-size:16.5px}
-  .final .b{margin-top:30px;position:relative}
-  .final .code{position:relative;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-3)}
-  .final .code code{color:var(--fg-2)}
+  /* ---- final cta ---- */
+  .cta-band{position:relative;overflow:hidden;padding:clamp(56px,7vw,100px) 0}
+  .cta-card{
+    position:relative;z-index:1;text-align:center;overflow:hidden;
+    background:linear-gradient(160deg,rgba(88,101,242,.22),rgba(124,92,245,.10) 48%,rgba(34,211,238,.10));
+    border:1px solid rgba(255,255,255,.12);border-radius:26px;
+    padding:clamp(40px,5.5vw,72px) clamp(24px,4vw,56px);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 50px 120px -60px rgba(124,92,245,.9);
+  }
+  .cta-card::before{content:"";position:absolute;width:70%;height:220px;left:15%;top:-120px;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 70%);filter:blur(50px);pointer-events:none}
+  .cta-card h2{position:relative;font-size:clamp(30px,5vw,58px);letter-spacing:-.04em;line-height:1.04}
+  .cta-card h2 .grad{background:linear-gradient(100deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cta-card p{position:relative;margin:18px auto 0;max-width:48ch;color:var(--ink-2);font-size:16.5px}
+  .cta-actions{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .linkline{position:relative;margin-top:18px;font-size:12.5px;color:var(--ink-3)}
+  .linkline code{color:var(--cyan);font-family:ui-monospace,'SF Mono',Menlo,monospace}
 
-  /* footer */
-  footer{border-top:1px solid var(--edge);padding:44px 0 34px}
-  .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
-  .foot p{font-size:13.5px;color:var(--fg-3);max-width:34ch;margin-top:12px;line-height:1.6}
-  .foot-cols{display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap}
-  .fcol h5{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);margin:0 0 12px;font-weight:500}
-  .fcol a{display:block;font-size:13.5px;color:var(--fg-2);padding:4px 0;transition:color .18s,transform .18s}
-  .fcol a:hover{color:var(--mint);transform:translateX(3px)}
-  .foot-bot{margin-top:36px;padding-top:20px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-3)}
+  /* ---- footer ---- */
+  footer{border-top:1px solid var(--line-soft);padding:48px 0 34px;background:rgba(11,12,18,.6)}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .foot-brand{max-width:330px}
+  .foot-brand p{font-size:14px;color:var(--ink-3);margin-top:14px;line-height:1.65}
+  .foot-cols{display:flex;gap:clamp(34px,6vw,80px);flex-wrap:wrap}
+  .foot-col h5{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);margin:0 0 14px;font-weight:600}
+  .foot-col a{display:block;font-size:14px;color:var(--ink-2);padding:5px 0;transition:color .18s,transform .18s}
+  .foot-col a:hover{color:#fff;transform:translateX(3px)}
+  .foot-bottom{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
 
-  /* fx */
-  .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--mint),rgba(125,226,195,.2))}
+  /* ---- ambient background ---- */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora{position:absolute;inset:-25%;filter:blur(110px);opacity:.62}
+  .aurora i{position:absolute;display:block;border-radius:50%}
+  .aurora .a1{width:52vw;height:52vw;left:-12vw;top:-14vw;background:radial-gradient(circle,rgba(88,101,242,.42),transparent 66%);animation:drift1 26s ease-in-out infinite}
+  .aurora .a2{width:44vw;height:44vw;right:-10vw;top:6vh;background:radial-gradient(circle,rgba(235,69,158,.22),transparent 68%);animation:drift2 32s ease-in-out infinite}
+  .aurora .a3{width:60vw;height:40vw;left:26vw;bottom:-18vw;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 70%);animation:drift3 38s ease-in-out infinite}
+  @keyframes drift1{50%{transform:translate3d(5vw,4vh,0) scale(1.08)}}
+  @keyframes drift2{50%{transform:translate3d(-5vw,5vh,0) scale(1.12)}}
+  @keyframes drift3{50%{transform:translate3d(4vw,-4vh,0) scale(1.06)}}
+  .bg-grid{
+    position:absolute;inset:-15%;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:96px 96px;
+    mask-image:radial-gradient(ellipse 95% 90% at 50% 35%,#000 32%,transparent 86%);
+    -webkit-mask-image:radial-gradient(ellipse 95% 90% at 50% 35%,#000 32%,transparent 86%);
+    transform:translate3d(var(--px,0px),var(--py,0px),0);
+    transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .bg-bloom{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(58% 44% at 8% 4%,rgba(96,110,255,.26),transparent 72%),
+      radial-gradient(52% 44% at 94% 14%,rgba(232,90,190,.17),transparent 74%),
+      radial-gradient(64% 48% at 50% 104%,rgba(34,211,238,.11),transparent 76%);
+  }
+  .bg-sheen{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,12,18,.65) 100%)}
+  #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  header.nav,main,footer{position:relative;z-index:2}
+
+  /* ---- fx ---- */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--brand),var(--violet),var(--cyan))}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
-  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:1.5px solid var(--mint);animation:beatOut .65s var(--ease) forwards}
+  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:1.5px solid rgba(196,181,253,.85);animation:beatOut .65s var(--ease) forwards}
   @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--mint);animation:beatCore .45s ease-out forwards}
-  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.85}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
-  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(125,226,195,.4);animation:ringOut .8s ease-out forwards}
+  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--cyan);animation:beatCore .45s ease-out forwards}
+  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(124,92,245,.55);animation:ringOut .8s ease-out forwards}
   @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.7}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-  .cursor-glow{display:none}
-  .cursor-core{display:none}
-  .trail-dot{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:0;background:var(--mint);animation:trailFade .85s ease-out forwards}
-  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.55}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
+  .cursor-glow{
+    position:fixed;width:520px;height:520px;left:0;top:0;z-index:1;pointer-events:none;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,92,245,.13),rgba(34,211,238,.05) 45%,transparent 68%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;filter:blur(10px);
+  }
+  body.has-pointer .cursor-glow{opacity:1}
+  .cursor-core{position:fixed;width:7px;height:7px;left:0;top:0;z-index:9997;pointer-events:none;border-radius:50%;background:#fff;box-shadow:0 0 14px rgba(196,181,253,.95);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+  body.has-pointer .cursor-core{opacity:.9}
+  .trail-dot{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:1;animation:trailFade .85s ease-out forwards}
+  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.7}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
   .click-spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9999;animation:sparkOut .65s ease-out forwards}
   @keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
-  .sound-toggle{position:fixed;right:20px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);background:rgba(11,13,18,.8);border:1px solid var(--edge);backdrop-filter:blur(12px);transition:color .2s,border-color .2s,transform .2s var(--ease)}
-  .sound-toggle:hover{color:var(--mint);border-color:rgba(125,226,195,.4);transform:translateY(-2px)}
-  .sound-toggle svg{width:13px;height:13px;fill:currentColor}
+  .sound-toggle{
+    position:fixed;right:22px;bottom:22px;z-index:90;display:inline-flex;align-items:center;gap:8px;
+    padding:10px 15px;border-radius:999px;cursor:pointer;font-size:11px;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);
+    background:rgba(21,24,35,.82);border:1px solid var(--line);backdrop-filter:blur(14px);
+    transition:color .2s,border-color .2s,transform .2s var(--ease),background .2s;
+  }
+  .sound-toggle:hover{color:#fff;border-color:rgba(124,92,245,.55);transform:translateY(-2px);background:rgba(27,31,44,.92)}
+  .sound-toggle svg{width:14px;height:14px;fill:currentColor}
   .sound-toggle .off{display:none}
   .sound-toggle[data-on="false"] .on{display:none}
   .sound-toggle[data-on="false"] .off{display:inline}
-  .to-top{position:fixed;right:20px;bottom:62px;z-index:90;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(11,13,18,.8);border:1px solid var(--edge);color:var(--fg-2);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease),color .2s}
-  .to-top.show{opacity:1;pointer-events:auto;transform:none}
-  .to-top:hover{color:var(--mint)}
-  .to-top svg{width:14px;height:14px;fill:currentColor}
-  @media (hover:none){.trail-dot{display:none}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}}
-  @media(max-width:520px){.sound-toggle{right:12px;bottom:12px}.to-top{right:12px;bottom:56px}}
+  @media(max-width:520px){.sound-toggle{right:12px;bottom:12px}}
+  @media (hover:none){.trail-dot,.cursor-glow,.cursor-core{display:none}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}
+  }
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
 <div class="bg-fx" aria-hidden="true">
-  <div class="grid-fx"></div>
-  <div class="blob blob-a"></div>
-  <div class="blob blob-b"></div>
-  <div class="blob blob-c"></div>
+  <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <canvas id="stars"></canvas>
+  <div class="bg-grid" id="bgGrid"></div>
+  <div class="bg-bloom"></div>
+  <div class="bg-sheen"></div>
 </div>
 <div class="cursor-glow" id="glow"></div>
 <div class="cursor-core" id="core"></div>
@@ -265,26 +381,24 @@
 <button class="sound-toggle" id="soundToggle" type="button" data-on="false" aria-pressed="false" aria-label="Toggle sound effects">
   <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12Zm0-9.4v2.06a7 7 0 0 1 0 13.68v2.06a9 9 0 0 0 0-17.8Z"/></svg>
   <svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm18.4 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4L21.4 12Z"/></svg>
-  <span id="soundLabel">sound off</span>
-</button>
-<button class="to-top" id="toTop" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+  <span id="soundLabel">Sound off</span>
 </button>
 
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="mark"></span> OpenSource Hub</a>
-    <nav class="links">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">O</span> OpenSource Hub</a>
+    <nav class="nav-links">
       <a href="#features">Features</a>
+      <a href="#community">Community</a>
       <a href="#projects">Projects</a>
-      <a href="#channels">Channels</a>
       <a href="#rules">Rules</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-right">
-      <a class="b b-primary b-sm" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+    <div class="nav-cta">
+      <span class="online"><span class="dot"></span> Online now</span>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-        Join server
+        Join Server
       </a>
     </div>
   </div>
@@ -294,93 +408,105 @@
 
 <section class="hero">
   <div class="wrap">
-    <span class="badge"><span class="dot"></span> <b>Open invites</b> &middot; no application required</span>
-    <h1>The Discord for people<br>who <span class="serif">actually ship</span></h1>
-    <p class="lede">Releases the moment they land. Source you can read, fork and fix. Setup help from people who hit the same wall. All of it free, all of it open.</p>
-    <div class="hero-cta">
-      <a class="b b-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+    <span class="pill"><span class="dot"></span> <b>Open source</b> &middot; free &middot; community built</span>
+    <h1>Open source projects,<span class="grad">built in the open.</span></h1>
+    <p class="lead">OpenSource Hub is a Discord for open source software &mdash; source drops, releases, setup help and people who actually answer when you're stuck on a build.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
         Join OpenSource Hub
       </a>
-      <a class="b b-ghost" href="#rules">Read the rules first</a>
+      <a class="btn btn-ghost btn-lg" href="#features">See what's inside</a>
     </div>
-    <div class="hero-meta"><span>12 rules, enforced</span><span>free forever</span><span>weekly releases</span></div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> No application needed</span>
+      <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Source available</span>
+      <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Free to join</span>
+    </div>
 
-    <div class="window reveal">
-      <div class="win-bar"><i></i><i></i><i></i><span class="addr">discord.gg/7fnZtvxn6j</span></div>
-      <div class="win-body">
-        <div class="win-side">
-          <div class="srv active"><span class="h">#</span> releases</div>
-          <div class="srv"><span class="h">#</span> source-drops</div>
-          <div class="srv"><span class="h">#</span> support</div>
-          <div class="srv"><span class="h">#</span> dev-talk</div>
-          <div class="srv"><span class="h">#</span> security</div>
-          <div class="srv"><span class="h">#</span> off-topic</div>
+    <div class="console" aria-hidden="true">
+      <div class="con-bar"><i></i><i></i><i></i><span class="addr">discord.gg/7fnZtvxn6j</span><span class="live">live</span></div>
+      <div class="con-body">
+        <div class="con-side">
+          <div class="srv active"><span class="hash">#</span> general</div>
+          <div class="srv"><span class="hash">#</span> releases</div>
+          <div class="srv"><span class="hash">#</span> source-drops</div>
+          <div class="srv"><span class="hash">#</span> support</div>
+          <div class="srv"><span class="hash">#</span> dev-talk</div>
+          <div class="srv"><span class="hash">#</span> off-topic</div>
         </div>
-        <div class="win-main">
-          <div class="msg">
-            <div class="av">H</div>
+        <div class="con-main">
+          <div class="cmsg">
+            <div class="av av-1">A</div>
             <div>
-              <span class="who">hub-cli</span><span class="when">today at 14:02</span>
-              <div class="txt"><b>v2.4.1</b> is out &mdash; faster index rebuilds, and the <code>--no-cache</code> flag finally behaves.</div>
-              <div class="att"><b>&#8595;</b> hub-cli-2.4.1.tar.gz &middot; 4.2 MB</div>
+              <div class="who">alex <span class="tag">ADMIN</span> <em>today at 14:02</em></div>
+              <div class="txt">new release is up in <code>#releases</code> &mdash; changelog and source in the thread</div>
+              <div class="file"><b>&#8595;</b> hub-cli-2.4.1.tar.gz &middot; 4.2 MB</div>
             </div>
           </div>
-          <div class="msg">
-            <div class="av">M</div>
+          <div class="cmsg">
+            <div class="av av-2">M</div>
             <div>
-              <span class="who">mara</span><span class="when">today at 14:09</span>
-              <div class="txt">Built from source on ARM and it compiled clean first try. Dropped the patch in <code>#source-drops</code>.</div>
+              <div class="who">mira <em>today at 14:05</em></div>
+              <div class="txt">anyone got the build working on the latest update? posted my config in <code>#support</code></div>
             </div>
           </div>
-          <div class="msg">
-            <div class="av">D</div>
+          <div class="cmsg">
+            <div class="av av-3">J</div>
             <div>
-              <span class="who">devon</span><span class="when">today at 14:11</span>
-              <div class="txt">Anyone got a working config for the sandbox? Mine keeps timing out on large samples.</div>
+              <div class="who">jonas <em>today at 14:07</em></div>
+              <div class="txt">pushed a fix for the crash on startup &mdash; pull the latest from <code>#source-drops</code></div>
             </div>
           </div>
         </div>
       </div>
+      <div class="con-input">Message #general&hellip; <span class="caret"></span></div>
     </div>
   </div>
 </section>
 
+<div class="strip">
+  <div class="wrap strip-inner">
+    <p>For people who</p>
+    <div class="strip-items"><span>Read</span><span>Build</span><span>Fork</span><span>Contribute</span><span>Ship</span></div>
+  </div>
+</div>
+
 <section id="features">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">What's inside</span>
-      <h2>Everything the repo <span class="serif">can't give you</span></h2>
-      <p>Source lives on GitHub. This is where it gets tested, broken, fixed and argued about.</p>
+      <div class="eyebrow">What's inside</div>
+      <h2>Everything the repo can't give you</h2>
+      <p>Source is on GitHub &mdash; the Discord is where it gets tested, fixed and discussed.</p>
     </div>
-    <div class="feats reveal">
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+    <div class="cards reveal">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg></div>
         <h3>Releases &amp; source drops</h3>
-        <p>New builds posted the moment they land, with the changelog and the source beside them. No hunting old threads.</p>
+        <p>New builds posted the moment they land, with the changelog and the source right beside them.</p>
       </article>
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 18h.01M9 13a4 4 0 1 1 6 0c-.7.6-1 1.2-1 2M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 9L2 16l10 5 10-5-10-5Z"/></svg></div>
         <h3>Setup &amp; support</h3>
-        <p>Stuck on a build, a dependency or a config? Post it in #support and someone who hit the same wall answers.</p>
+        <p>Stuck on a build, a dependency or a config? Post it in #support and someone who has hit the same wall answers.</p>
       </article>
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>Security research</h3>
-        <p>Malware analysis and reverse engineering are welcome &mdash; samples clearly labelled and kept in isolated environments.</p>
-      </article>
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9H1l11-9 11 9h-3Zm-4 7v-6H8v6h8Z"/></svg></div>
         <h3>Open source, for real</h3>
-        <p>Every project readable and forkable. Pull requests, issues and ideas from the community are the whole point.</p>
+        <p>Every project is readable and forkable. Pull requests, issues and ideas from the community are welcome.</p>
       </article>
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7l-8-4Z"/><path d="M12 8v4m0 4h.01"/></svg></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></div>
         <h3>Moderated, not gatekept</h3>
-        <p>Clear rules, active mods. Ask questions, share fixes, disagree about code &mdash; just don't be a problem.</p>
+        <p>Clear rules and active mods. Ask questions, share fixes, disagree about code &mdash; just don't be a problem.</p>
       </article>
-      <article class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v12h14V9h-2V6a5 5 0 0 0-5-5Zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3Z"/></svg></div>
+        <h3>Pick your pings</h3>
+        <p>Role up for the projects you follow so you only get pinged for releases you actually care about.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Zm1 5v4.59l3.2 3.2 1.42-1.42L14 10.6V8h-1Z"/></svg></div>
         <h3>Early and building</h3>
         <p>A young hub with momentum. Get in early and help decide what gets built and released next.</p>
       </article>
@@ -388,77 +514,74 @@
   </div>
 </section>
 
+<div class="stats-band">
+  <div class="wrap stats">
+    <div class="stat"><b>Open</b><span>Source</span></div>
+    <div class="stat"><b>Free</b><span>To join</span></div>
+    <div class="stat"><b>24/7</b><span>Support</span></div>
+    <div class="stat"><b>0</b><span>Paywalls</span></div>
+  </div>
+</div>
+
+<section id="community">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Inside the server</div>
+      <h2>Channels built around the projects</h2>
+      <p>Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
+      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Take a look inside</a>
+    </div>
+    <div class="panel-visual reveal">
+      <div class="head"><h4>OpenSource Hub</h4><span>Projects</span></div>
+      <div class="chan active"><span class="hash">#</span> general</div>
+      <div class="chan"><span class="hash">#</span> releases</div>
+      <div class="chan"><span class="hash">#</span> source-drops <b>NEW</b></div>
+      <div class="chan"><span class="hash">#</span> support</div>
+      <div class="chan"><span class="hash">#</span> requests</div>
+      <div class="chan"><span class="hash">#</span> dev-talk</div>
+      <div class="chan"><span class="hash">#</span> off-topic</div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Projects</span>
-      <h2>What people <span class="serif">are shipping</span></h2>
+      <div class="eyebrow">Projects</div>
+      <h2>What people are shipping</h2>
       <p>A sample of the repositories that pass through the hub. Add yours in #source-drops.</p>
     </div>
-    <div class="proj reveal">
-      <article class="pj">
-        <div class="pj-top"><span class="pj-name">hub-cli</span><span class="pj-tag">v2.4.1</span></div>
-        <p>Command-line companion for browsing releases and pulling source drops without opening a browser.</p>
-        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Rust</span><span>MIT</span></div>
+    <div class="cards reveal">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div>
+        <h3>hub-cli</h3>
+        <p>Command-line companion for browsing releases and pulling source drops without opening a browser. <b style="color:var(--cyan)">v2.4.1 &middot; Rust &middot; MIT</b></p>
       </article>
-      <article class="pj">
-        <div class="pj-top"><span class="pj-name">glass-ui</span><span class="pj-tag">v1.8.0</span></div>
-        <p>Blurred glass interface toolkit &mdash; widgets, panels and a theme engine you can drop into any client.</p>
-        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Java</span><span>GPL-3.0</span></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></div>
+        <h3>glass-ui</h3>
+        <p>Blurred glass interface toolkit &mdash; widgets, panels and a theme engine you can drop into any client. <b style="color:var(--cyan)">v1.8.0 &middot; Java &middot; GPL-3.0</b></p>
       </article>
-      <article class="pj">
-        <div class="pj-top"><span class="pj-name">sample-scan</span><span class="pj-tag">v0.9.3</span></div>
-        <p>Static analyser that flags suspicious binaries inside a sandbox and prints a readable report.</p>
-        <div class="pj-foot"><span><svg viewBox="0 0 24 24"><path d="M12 2 9.9 6.3 5 5l1.3 4.9L2 12l4.3 2.1L5 19l4.9-1.3L12 22l2.1-4.3L19 19l-1.3-4.9L22 12l-4.3-2.1L19 5l-4.9 1.3Z"/></svg>Python</span><span>Apache-2.0</span></div>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/></svg></div>
+        <h3>sample-scan</h3>
+        <p>Static analyser that flags suspicious binaries inside a sandbox and prints a readable report. <b style="color:var(--cyan)">v0.9.3 &middot; Python &middot; Apache-2.0</b></p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="channels">
+<section id="rules" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Channels</span>
-      <h2>Built around <span class="serif">the projects</span></h2>
-      <p>Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
+      <div class="eyebrow">Server rules</div>
+      <h2>Read these before you post</h2>
+      <p>Keeping OpenSource Hub professional, safe and friendly for everyone.</p>
     </div>
-    <div class="chans reveal">
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> general</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> releases</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> source-drops</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> support</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> requests</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> dev-talk</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> security</a>
-      <a class="ch" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer"><span class="h">#</span> off-topic</a>
-    </div>
-  </div>
-</section>
-
-<section id="start">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Get started</span>
-      <h2>In, in <span class="serif">three steps</span></h2>
-      <p>No application, no interview, no waitlist.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="st"><div class="n">STEP 01</div><h3>Click the invite</h3><p>One click, a free Discord account, and you're inside the server.</p></div>
-      <div class="st"><div class="n">STEP 02</div><h3>Pick your channels</h3><p>Follow releases and source drops, mute everything you don't need.</p></div>
-      <div class="st"><div class="n">STEP 03</div><h3>Say hello</h3><p>Ask in #support or drop your repository in #source-drops.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="rules">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Rules</span>
-      <h2>Read these <span class="serif">before you post</span></h2>
-      <p>Welcome to OpenSource Hub. Follow all rules to keep this community professional, safe and friendly.</p>
-    </div>
-    <div class="rules-grid reveal">
-              <article class="rule">
+    <div class="rules-wrap">
+      <p class="rules-intro">Welcome to OpenSource Hub! Please read and follow all rules to keep this community professional, safe and friendly.</p>
+      <div class="rules-list reveal">
+                <article class="rule">
           <span class="num">01</span>
           <div>
             <h3>Respect Everyone</h3>
@@ -553,15 +676,16 @@
             <p>Help others, share knowledge, improve projects and contribute to the open-source community.</p>
           </div>
         </article>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-      <span class="eyebrow" style="justify-content:center">FAQ</span>
-      <h2>Questions, <span class="serif">answered</span></h2>
+    <div class="sec-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered</h2>
     </div>
     <div class="faq reveal">
       <details open><summary>Do I need an account to join?</summary><p>Yes &mdash; a free Discord account is all you need. No application, no interview, no waitlist. Click the invite and you're in.</p></details>
@@ -573,16 +697,19 @@
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="cta-band">
   <div class="wrap">
-    <div class="final reveal">
-      <h2>Grab the source.<br><span class="serif">Join the hub.</span></h2>
+    <div class="cta-card reveal">
+      <h2>Grab the source. <span class="grad">Join the hub.</span></h2>
       <p>One click and you're in. Releases, source and support all live behind this invite.</p>
-      <a class="b b-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-        Join OpenSource Hub
-      </a>
-      <div class="code">or paste <code id="link">discord.gg/7fnZtvxn6j</code></div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+          Join OpenSource Hub
+        </a>
+        <button class="btn btn-ghost btn-lg" id="copy" type="button">Copy invite link</button>
+      </div>
+      <div class="linkline">or paste <code id="link">discord.gg/7fnZtvxn6j</code> in your browser</div>
     </div>
   </div>
 </section>
@@ -591,37 +718,35 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#top"><span class="mark"></span> OpenSource Hub</a>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="brand-mark">O</span> OpenSource Hub</a>
         <p>An open source community Discord for developers and tinkerers. Source drops, releases and support, built by members.</p>
       </div>
       <div class="foot-cols">
-        <div class="fcol">
+        <div class="foot-col">
           <h5>Server</h5>
           <a href="#features">Features</a>
+          <a href="#community">Channels</a>
           <a href="#projects">Projects</a>
-          <a href="#channels">Channels</a>
           <a href="#rules">Rules</a>
           <a href="#faq">FAQ</a>
         </div>
-        <div class="fcol">
+        <div class="foot-col">
           <h5>Join</h5>
           <a href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Discord invite</a>
           <a href="https://github.com/ScarySne487453/opensource-hub" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         </div>
       </div>
     </div>
-    <div class="foot-bot">
-      <span>&copy; <span id="year"></span> OpenSource Hub &middot; not affiliated with Discord Inc.</span>
-      <span>open source, open doors</span>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> OpenSource Hub. Not affiliated with Discord Inc.</span>
+      <span>Open source, open doors.</span>
     </div>
   </div>
 </footer>
 
 <script>
-
-
 
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -663,7 +788,7 @@
   }
 
   /* ---------- magnetic tilt + glare for cards ---------- */
-  const tiltables = document.querySelectorAll('.feat, .pj, .window');
+  const tiltables = document.querySelectorAll('.card, .panel-visual');
   if (fine && !reduce) {
     tiltables.forEach(el => {
       el.addEventListener('pointermove', e => {
@@ -672,7 +797,7 @@
         const py = (e.clientY - r.top) / r.height;
         el.style.setProperty('--mx', (px * 100) + '%');
         el.style.setProperty('--my', (py * 100) + '%');
-        const max = el.classList.contains('feat') ? 7 : 4;
+        const max = el.classList.contains('card') ? 5 : 3;
         const rx = (0.5 - py) * max;
         const ry = (px - 0.5) * max;
         el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
@@ -686,7 +811,7 @@
   }
 
   /* ---------- click ripple on buttons + click sparkles ---------- */
-  document.querySelectorAll('.b').forEach(b => {
+  document.querySelectorAll('.btn').forEach(b => {
     b.addEventListener('click', e => {
       if (reduce) return;
       const r = b.getBoundingClientRect();
@@ -702,7 +827,7 @@
   });
 
   if (fine && !reduce) {
-    const colors = ['#b08d57', '#c9ab7d', '#1d2634', '#9a5b3f'];
+    const colors = ['#5865f2', '#7c5cf5', '#eb459e', '#43b581', '#ffffff'];
     document.addEventListener('pointerdown', e => {
       for (let i = 0; i < 8; i++) {
         const sp = document.createElement('i');
@@ -767,16 +892,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-
-  /* ---------- back to top ---------- */
-  const toTop = document.getElementById('toTop');
-  if (toTop) {
-    const toggleTop = () => toTop.classList.toggle('show', window.scrollY > 600);
-    window.addEventListener('scroll', toggleTop, { passive: true });
-    toggleTop();
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-  }
-
   /* ---------- reveal on scroll ---------- */
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
@@ -790,15 +905,82 @@
     items.forEach(el => el.classList.add('in'));
   }
 
+  /* ---------- living background: starfield + parallax + colour shift ---------- */
+  const core = document.getElementById('core');
+  const gridEl = document.getElementById('bgGrid');
+  const canvas = document.getElementById('stars');
+
+  if (fine && !reduce && canvas) {
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], mx = 0, my = 0, tx = 0, ty = 0, hue = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = innerWidth * dpr;
+      H = canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(150, Math.round((innerWidth * innerHeight) / 14000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        z: Math.random() * 0.8 + 0.2,
+        r: Math.random() * 1.4 + 0.3,
+        tw: Math.random() * Math.PI * 2
+      }));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    window.addEventListener('pointermove', e => {
+      tx = (e.clientX / innerWidth - 0.5) * -18;
+      ty = (e.clientY / innerHeight - 0.5) * -18;
+      if (gridEl) {
+        gridEl.style.setProperty('--px', tx + 'px');
+        gridEl.style.setProperty('--py', ty + 'px');
+      }
+      // hue shift as the pointer travels down the page
+      const p = e.clientY / innerHeight;
+      const h = 232 + p * 90;               // blurple -> pink-ish
+      glow.style.background = `radial-gradient(circle, hsla(${h},85%,66%,.20), hsla(${h + 30},80%,60%,.09) 42%, transparent 70%)`;
+      core.style.background = `radial-gradient(circle, hsla(${h},100%,80%,.14), transparent 65%)`;
+    }, { passive: true });
+
+    const paint = (t) => {
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const st of stars) {
+        st.tw += 0.02;
+        const twinkle = 0.45 + Math.sin(st.tw) * 0.35;
+        const px = st.x + mx * st.z * 2.2;
+        const py = st.y + my * st.z * 2.2;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${170 + st.z * 60},${180 + st.z * 40},255,${twinkle * st.z})`;
+        ctx.arc(px, py, st.r * st.z * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(paint);
+    };
+    requestAnimationFrame(paint);
+  }
+
+  /* ---------- core glow follows the cursor tightly ---------- */
+  if (fine && !reduce) {
+    window.addEventListener('pointermove', e => {
+      core.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
+    }, { passive: true });
+  }
 
   /* ---------- hover rings on interactive things ---------- */
   if (fine && !reduce) {
-    const targets = document.querySelectorAll('.b, .feat, .pj, .links a, .ch, details, .fcol a');
+    const targets = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .stat, .foot-col a, .strip-items span, .pill');
     targets.forEach(el => {
       el.addEventListener('pointerenter', e => {
         const r = document.createElement('span');
         r.className = 'hover-ring';
-        const size = el.classList.contains('feat') ? 90 : 46;
+        const size = el.classList.contains('card') ? 90 : 46;
         r.style.width = r.style.height = size + 'px';
         r.style.left = e.clientX + 'px';
         r.style.top = e.clientY + 'px';
@@ -933,7 +1115,7 @@
   {
     // hover blips on interactive things (throttled so it never machine-guns)
     let lastHover = 0;
-    const hoverables = document.querySelectorAll('.b, .feat, .pj, .links a, .ch, details, .fcol a, .brand, .sound-toggle, .st, .rule');
+    const hoverables = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .stat, .foot-col a, .brand, .sound-toggle, .strip-items span');
     hoverables.forEach(el => {
       el.addEventListener('pointerenter', () => {
         const now = performance.now();
@@ -944,7 +1126,7 @@
     });
 
     // clicks
-    document.querySelectorAll('.b').forEach(b => b.addEventListener('pointerdown', () => Sound.click()));
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('pointerdown', () => Sound.click()));
     document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => Sound.open()));
 
     // copy button gets its own little chime
@@ -952,7 +1134,7 @@
     if (copyBtn) copyBtn.addEventListener('click', () => setTimeout(() => Sound.copy(), 60));
 
     // channel rows: soft tick
-    document.querySelectorAll('.ch').forEach(c => c.addEventListener('pointerdown', () => Sound.pop()));
+    document.querySelectorAll('.chan').forEach(c => c.addEventListener('pointerdown', () => Sound.pop()));
 
     // a soft rise when a section scrolls into view
     if ('IntersectionObserver' in window) {
@@ -963,9 +1145,33 @@
     }
   }
 
+  /* ---------- count-up stats ---------- */
+  document.querySelectorAll('.stat b').forEach(el => {
+    const raw = el.textContent.trim();
+    const m = raw.match(/^([\d.,]+)(.*)$/);
+    if (!m || reduce) return;
+    const target = parseFloat(m[1].replace(/,/g, ''));
+    const suffix = m[2];
+    const decimals = (m[1].split('.')[1] || '').length;
+    let done = false;
+    const run = () => {
+      if (done) return; done = true;
+      const t0 = performance.now(), dur = 1100;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = raw;
+      };
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(); io2.disconnect(); } }), { threshold: .6 });
+      io2.observe(el);
+    } else run();
+  });
 })();
-
-
 
 </script>
 </body>
