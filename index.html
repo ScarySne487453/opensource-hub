@@ -3,785 +3,375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenSource Hub — Open Source Projects &amp; Builds</title>
-<meta name="description" content="OpenSource Hub is a community Discord server for open source projects — releases, source drops, setup help and discussion.">
-<meta property="og:title" content="OpenSource Hub — Open Source Projects &amp; Builds">
-<meta property="og:description" content="Open source projects, releases and support. Join us on Discord.">
+<title>OpenSource Hub — read the source</title>
+<meta name="description" content="OpenSource Hub — a Discord for people who read the source. Releases, source drops, security research and setup help.">
+<meta property="og:title" content="OpenSource Hub — read the source">
+<meta property="og:description" content="Releases, source drops, security research and setup help.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0d0e15">
+<meta name="theme-color" content="#f3efe6">
 <meta name="robots" content="index,follow">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235865f2'/><text x='50' y='72' font-size='58' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>O</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314110f'/><text x='50' y='74' font-size='62' font-family='Georgia,serif' font-weight='bold' fill='%23f3efe6' text-anchor='middle'>O</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#080910;
-    --bg-2:#0d0f17;
-    --panel:#12141e;
-    --panel-2:#181c29;
-    --line:#242a3b;
-    --line-soft:#1b2030;
-    --ink:#f2f3fa;
-    --ink-2:#a9afc4;
-    --ink-3:#6d748c;
-    --brand:#5865f2;
-    --brand-2:#8b5cf6;
-    --pink:#eb459e;
-    --cyan:#22d3ee;
-    --green:#43b581;
-    --radius:18px;
-    --maxw:1180px;
+    --paper:#f3efe6;--paper-2:#e9e3d6;--ink:#14110f;--ink-2:#4a443d;--ink-3:#8a8177;
+    --acid:#d8ff3e;--acid-ink:#1b1f00;--red:#e5442a;--line:#14110f;--line-soft:rgba(20,17,15,.16);
+    --maxw:1240px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.025em;line-height:1.08;margin:0}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--acid);color:var(--acid-ink)}
+  h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:.98;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
-  /* ============ BUTTONS ============ */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    padding:14px 24px;border-radius:13px;font-weight:600;font-size:15px;
-    text-decoration:none;border:1px solid transparent;cursor:pointer;
-    transition:transform .16s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .25s;
-    white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;
-  }
-  .btn svg{width:19px;height:19px;fill:currentColor;flex:none}
-  .btn::after{
-    content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;z-index:-1;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
-    transform:skewX(-20deg);
-  }
-  .btn:hover::after{animation:btnSweep .75s ease}
-  @keyframes btnSweep{to{left:150%}}
-  .btn-primary{
-    background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,#a855f7);
-    color:#fff;box-shadow:0 12px 32px -14px rgba(88,101,242,1),inset 0 1px 0 rgba(255,255,255,.25);
-  }
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -14px rgba(139,92,246,1),inset 0 1px 0 rgba(255,255,255,.35)}
-  .btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border-color:var(--line)}
-  .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:#3a4160;transform:translateY(-3px)}
-  .btn:active{transform:scale(.975)}
-  .btn-lg{padding:17px 30px;font-size:16px;border-radius:14px}
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(243,239,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:'DM Serif Display',serif;font-size:19px;line-height:1}
+  .nav{display:flex;gap:26px;align-items:center}
+  .nav a{font-size:14.5px;font-weight:500;position:relative;padding:4px 0}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .topbar .cta{display:flex;align-items:center;gap:14px}
+  .status{display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+  .status i{width:7px;height:7px;background:var(--acid);border:1px solid var(--ink);border-radius:50%;display:block;animation:blip 2s infinite}
+  @keyframes blip{50%{opacity:.35}}
+  @media(max-width:1000px){.nav{display:none}}
+  @media(max-width:600px){.status{display:none}}
 
-  /* ============ NAV ============ */
-  header.nav{
-    position:sticky;top:0;z-index:50;
-    background:linear-gradient(180deg,rgba(8,9,16,.85),rgba(8,9,16,.45));
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border-bottom:1px solid rgba(36,42,59,.6);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17.5px}
-  .brand-mark{
-    width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;
-    background:linear-gradient(140deg,var(--brand),var(--brand-2) 55%,var(--pink));
-    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px -10px rgba(139,92,246,.95);
-    transition:transform .35s cubic-bezier(.2,.8,.2,1);
-  }
-  .brand:hover .brand-mark{transform:rotate(-10deg) scale(1.08)}
-  .nav-links{display:flex;align-items:center;gap:2px}
-  .nav-links a{
-    text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500;
-    padding:9px 13px;border-radius:9px;position:relative;transition:color .15s,background .15s;
-  }
-  .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-  .nav-links a::after{
-    content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1.5px;
-    background:linear-gradient(90deg,var(--brand),var(--pink));
-    transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1);
-  }
-  .nav-links a:hover::after{transform:scaleX(1)}
-  .nav-cta{display:flex;align-items:center;gap:10px}
-  .nav-cta .btn{padding:10px 18px;font-size:14px;border-radius:11px}
-  .online{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2)}
-  .online .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(67,181,129,.7);animation:pulse 2.2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(67,181,129,0)}100%{box-shadow:0 0 0 0 rgba(67,181,129,0)}}
-  @media(max-width:960px){.nav-links{display:none}}
-  @media(max-width:560px){.online{display:none}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;position:relative;transition:transform .12s ease,background .18s,color .18s,box-shadow .18s}
+  .btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
+  .btn:active{transform:none;box-shadow:none}
+  .btn-solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-solid:hover{background:var(--acid);color:var(--acid-ink);box-shadow:4px 4px 0 var(--ink)}
+  .btn-acid{background:var(--acid);color:var(--acid-ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .btn-acid:hover{box-shadow:6px 6px 0 var(--ink)}
+  .btn-sm{padding:9px 15px;font-size:12px}
 
-  /* ============ BACKGROUND ============ */
-  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .aurora{position:absolute;inset:-25%;filter:blur(100px);opacity:.75}
-  .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:blobDrift 28s ease-in-out infinite}
-  .aurora .a1{width:52vmax;height:52vmax;top:-12%;left:-8%;background:radial-gradient(circle at 40% 40%,rgba(88,101,242,.6),transparent 68%)}
-  .aurora .a2{width:46vmax;height:46vmax;bottom:-18%;right:-10%;background:radial-gradient(circle at 60% 40%,rgba(235,69,158,.4),transparent 68%);animation-delay:-9s}
-  .aurora .a3{width:38vmax;height:38vmax;top:28%;left:52%;background:radial-gradient(circle at 50% 50%,rgba(34,211,238,.26),transparent 68%);animation-delay:-17s}
-  @keyframes blobDrift{
-    0%,100%{transform:translate3d(0,0,0) scale(1)}
-    33%{transform:translate3d(5vw,-4vh,0) scale(1.14)}
-    66%{transform:translate3d(-4vw,4vh,0) scale(.92)}
-  }
-  #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
-  .bg-grid{
-    position:absolute;inset:-15%;
-    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
-    background-size:96px 96px;
-    mask-image:radial-gradient(ellipse 95% 90% at 50% 40%,#000 35%,transparent 88%);
-    -webkit-mask-image:radial-gradient(ellipse 95% 90% at 50% 40%,#000 35%,transparent 88%);
-    transform:translate3d(var(--px,0px),var(--py,0px),0);
-    transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform;
-  }
-  .bg-bloom{
-    position:absolute;inset:0;
-    background:
-      radial-gradient(55% 45% at 12% 8%,rgba(96,110,255,.32),transparent 72%),
-      radial-gradient(50% 45% at 92% 18%,rgba(232,90,190,.22),transparent 74%),
-      radial-gradient(60% 50% at 50% 105%,rgba(88,101,242,.18),transparent 76%);
-  }
-  .bg-sheen{
-    position:absolute;inset:0;
-    background:linear-gradient(115deg,transparent 40%,rgba(124,92,245,.08) 50%,transparent 60%);
-    background-size:300% 300%;animation:sheenMove 16s linear infinite;
-  }
-  @keyframes sheenMove{to{background-position:300% 0}}
-  .cursor-glow{
-    position:fixed;top:0;left:0;width:560px;height:560px;z-index:0;pointer-events:none;border-radius:50%;
-    background:radial-gradient(circle,rgba(88,101,242,.2),rgba(124,92,245,.09) 42%,transparent 70%);
-    transform:translate3d(-50%,-50%,0);opacity:0;transition:opacity .45s ease;will-change:transform;mix-blend-mode:screen;
-  }
-  body.has-pointer .cursor-glow{opacity:1}
-  .cursor-core{
-    position:fixed;top:0;left:0;width:120px;height:120px;z-index:0;pointer-events:none;border-radius:50%;
-    opacity:0;transition:opacity .4s ease;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 65%);
-    mix-blend-mode:screen;will-change:transform;
-  }
-  body.has-pointer .cursor-core{opacity:1}
-  .progress{
-    position:fixed;top:0;left:0;height:2px;width:0;z-index:100;
-    background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--pink));
-    box-shadow:0 0 14px rgba(139,92,246,1);transition:width .1s linear;
-  }
-  header.nav,main,footer{position:relative;z-index:2}
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr}
+  .hero-left{padding:clamp(36px,5vw,72px) clamp(24px,3vw,48px) clamp(36px,5vw,64px) 0;border-right:1px solid var(--line)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-2);border:1px solid var(--line);padding:6px 11px;margin-bottom:26px;background:var(--paper-2)}
+  .kicker b{background:var(--acid);border:1px solid var(--ink);padding:1px 6px;color:var(--acid-ink);font-weight:600}
+  .hero h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.035em}
+  .hero h1 em{font-style:italic;position:relative;display:inline-block}
+  .hero h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.16em;z-index:-1;background:var(--acid)}
+  .hero-sub{margin-top:26px;max-width:520px;font-size:17.5px;color:var(--ink-2);line-height:1.6}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-notes{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+  .hero-notes span{display:inline-flex;align-items:center;gap:6px}
+  .hero-notes span::before{content:"\2731";color:var(--ink);font-size:12px}
 
-  /* ============ HERO ============ */
-  .hero{position:relative;padding:clamp(52px,7vw,92px) 0 clamp(48px,6vw,80px)}
-  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,68px);align-items:center}
-  .pill{
-    display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--ink-2);
-    background:rgba(88,101,242,.1);border:1px solid rgba(88,101,242,.32);
-    padding:6px 13px 6px 9px;border-radius:999px;margin-bottom:24px;
-  }
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-  .pill b{color:var(--ink);font-weight:600}
-  .hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:700;margin-bottom:20px;letter-spacing:-.035em}
-  .hero h1 .grad{background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 42%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(16px,1.85vw,18.5px);color:var(--ink-2);max-width:530px;margin:0 0 32px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13.5px;color:var(--ink-3)}
-  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
-  .hero-meta svg{width:15px;height:15px;fill:var(--green);flex:none}
+  .hero-right{padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;background:var(--paper-2)}
+  .spec-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .spec-row:first-child{padding-top:0}
+  .spec-row:last-of-type{border-bottom:0}
+  .spec-k{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
+  .spec-v{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;text-align:right}
+  .ticket{margin-top:auto;border:1px dashed var(--line);padding:16px;background:var(--paper);position:relative}
+  .ticket::before,.ticket::after{content:"";position:absolute;width:14px;height:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:50%;top:50%;transform:translateY(-50%)}
+  .ticket::before{left:-8px}.ticket::after{right:-8px}
+  .ticket .t-k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3)}
+  .ticket .t-v{font-family:'DM Serif Display',serif;font-size:26px;margin-top:4px;letter-spacing:-.02em}
+  .ticket .t-b{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-2);margin-top:10px;border-top:1px dashed var(--line-soft);padding-top:10px}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-left{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.hero-right{padding:28px 0}}
 
-  /* terminal */
-  .term{
-    background:linear-gradient(180deg,#101320,#0b0d16);
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    box-shadow:0 44px 90px -46px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.02) inset;
-  }
-  .term-top{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line-soft);background:#0e111b}
-  .term-dots{display:flex;gap:6px}
-  .term-dots i{width:9px;height:9px;border-radius:50%;display:block;background:#2c3143}
-  .term-dots i:nth-child(1){background:#ff5f57}.term-dots i:nth-child(2){background:#febc2e}.term-dots i:nth-child(3){background:#28c840}
-  .term-title{font-size:11.5px;color:var(--ink-3);font-family:'JetBrains Mono',monospace}
-  .term-body{padding:18px 18px 6px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85}
-  .term-body .l{display:block;white-space:pre-wrap;word-break:break-word}
-  .term-body .p{color:var(--brand-2)}
-  .term-body .c{color:var(--ink)}
-  .term-body .m{color:var(--ink-3)}
-  .term-body .ok{color:var(--green)}
-  .term-body .k{color:var(--pink)}
-  .term-body .ty{color:var(--cyan)}
-  .term-cursor{display:inline-block;width:8px;height:15px;background:var(--brand-2);vertical-align:-2px;animation:blink 1.05s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .term-foot{padding:10px 16px;border-top:1px solid var(--line-soft);display:flex;gap:14px;font-size:11px;color:var(--ink-3);font-family:'JetBrains Mono',monospace}
-  .term-foot b{color:var(--green);font-weight:600}
-  @media(max-width:960px){
-    .hero-inner{grid-template-columns:1fr}
-    .term{order:-1;max-width:560px;margin:0 auto;width:100%}
-    .hero p.lead{max-width:none}
-  }
+  .ticker{border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper);overflow:hidden;padding:11px 0}
+  .ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;padding:0 24px;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
+  .ticker-track span::after{content:"/";color:var(--acid);font-weight:700}
+  @keyframes tick{to{transform:translateX(-50%)}}
 
-  /* ============ SECTIONS ============ */
-  section{padding:clamp(56px,7vw,100px) 0}
-  .sec-head{max-width:640px;margin:0 auto clamp(38px,4vw,54px);text-align:center}
-  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
-  .sec-head h2{font-size:clamp(28px,3.8vw,42px);font-weight:700;margin-bottom:14px}
-  .sec-head p{margin:0;color:var(--ink-2);font-size:16.5px}
+  section{padding:clamp(52px,6.5vw,96px) 0}
+  .sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:4px solid var(--line);margin-bottom:clamp(30px,4vw,52px);flex-wrap:wrap}
+  .sec-top .num{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);display:block;margin-bottom:12px}
+  .sec-top h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.03em}
+  .sec-top .aside{font-size:15px;color:var(--ink-2);max-width:340px;line-height:1.55}
 
-  /* features */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{
-    background:linear-gradient(180deg,rgba(24,28,41,.9),rgba(18,20,30,.9));
-    border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px;position:relative;
-    transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,background .18s,box-shadow .25s;
-    transform-style:preserve-3d;will-change:transform;overflow:hidden;
-  }
-  .card:hover{border-color:#3a4160;box-shadow:0 24px 54px -28px rgba(88,101,242,.85)}
-  .card::before{
-    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-    background:linear-gradient(130deg,var(--brand),var(--brand-2),var(--pink),var(--brand));
-    background-size:300% 300%;
-    -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-    opacity:0;transition:opacity .3s;
-  }
-  .card:hover::before{opacity:1;animation:borderFlow 3s linear infinite}
-  @keyframes borderFlow{to{background-position:300% 0}}
-  .glare{
-    position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.1),transparent 60%);
-    transition:opacity .25s;
-  }
-  .card:hover .glare,.preview:hover .glare,.panel-visual:hover .glare{opacity:1}
-  .card .ico{
-    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
-    background:rgba(88,101,242,.13);border:1px solid rgba(88,101,242,.28);
-    transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .3s;
-  }
-  .card .ico svg{width:22px;height:22px;fill:var(--brand);transition:fill .3s}
-  .card:hover .ico{transform:translateY(-3px) scale(1.08) rotate(-4deg);background:rgba(88,101,242,.24);border-color:rgba(139,92,246,.65);box-shadow:0 10px 26px -12px rgba(88,101,242,.95)}
-  .card:hover .ico svg{fill:#b3b8ff}
-  .card h3{font-size:18px;font-weight:600;margin-bottom:8px}
-  .card p{margin:0;color:var(--ink-2);font-size:14.5px}
-  @media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
-  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .ledger{border-top:1px solid var(--line)}
+  .entry{display:grid;grid-template-columns:70px 1.1fr 1.5fr;gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line-soft);align-items:start;transition:background .18s,padding-left .2s}
+  .entry:hover{background:var(--paper-2);padding-left:10px}
+  .entry .idx{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);padding-top:6px}
+  .entry:hover .idx{color:var(--ink)}
+  .entry h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1}
+  .entry p{font-size:15.5px;color:var(--ink-2);line-height:1.6;max-width:56ch}
+  @media(max-width:820px){.entry{grid-template-columns:44px 1fr;gap:8px 14px}.entry p{grid-column:2}}
 
-  /* stats */
-  .stats-band{background:rgba(13,15,23,.5);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(40px,5vw,60px) 0;backdrop-filter:blur(3px)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
-  .stat{transition:transform .25s}
-  .stat:hover{transform:translateY(-4px)}
-  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,#b9bdf5);-webkit-background-clip:text;background-clip:text;color:transparent;transition:filter .25s}
-  .stat:hover b{filter:drop-shadow(0 0 16px rgba(139,92,246,.8))}
-  .stat span{font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
-  @media(max-width:700px){.stats{grid-template-columns:1fr 1fr;gap:30px 20px}}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+  .pcard{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;background:var(--paper);transition:background .18s}
+  .pcard:last-child{border-right:0}
+  .pcard:hover{background:var(--acid)}
+  .pcard .p-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pcard .p-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px}
+  .pcard .p-ver{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);border:1px solid var(--line-soft);padding:2px 7px}
+  .pcard:hover .p-ver{border-color:var(--ink);color:var(--ink)}
+  .pcard p{font-size:14.5px;color:var(--ink-2);line-height:1.55;flex:1}
+  .pcard:hover p{color:var(--ink)}
+  .pcard .p-tags{display:flex;gap:6px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .pcard:hover .p-tags{border-color:rgba(20,17,15,.35)}
+  .pcard .p-tags span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line-soft);padding:2px 7px;color:var(--ink-2)}
+  .pcard:hover .p-tags span{border-color:var(--ink);color:var(--ink)}
+  @media(max-width:900px){.projects{grid-template-columns:1fr}.pcard{border-right:0;border-bottom:1px solid var(--line)}.pcard:last-child{border-bottom:0}}
 
-  /* split panels */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
-  .split h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:16px}
-  .split p.lead{color:var(--ink-2);font-size:16px;margin:0 0 22px}
-  .panel-visual{
-    border-radius:18px;border:1px solid var(--line);overflow:hidden;position:relative;
-    background:linear-gradient(160deg,#151a27,#0d0f17);
-    box-shadow:0 34px 76px -44px rgba(0,0,0,1);transform-style:preserve-3d;will-change:transform;
-  }
-  .panel-visual .head{padding:16px 20px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between}
-  .panel-visual .head h4{font-size:14.5px;font-weight:600}
-  .panel-visual .head span{font-size:11.5px;color:var(--ink-3)}
-  .chan{display:flex;align-items:center;gap:12px;padding:12px 20px;font-size:13.8px;color:var(--ink-2);border-bottom:1px solid var(--line-soft);transition:background .18s,color .18s,padding-left .2s}
-  .chan:last-child{border-bottom:0}
-  .chan:hover{background:rgba(88,101,242,.09);color:var(--ink);padding-left:24px}
-  .chan .hash{color:var(--ink-3);font-weight:700;font-family:'JetBrains Mono',monospace}
-  .chan b{margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(88,101,242,.16);color:#aab0ff;letter-spacing:.04em}
-  .chan b.new{background:rgba(67,181,129,.16);color:#7ef0b0}
-  .chan.active{background:rgba(88,101,242,.07);color:var(--ink)}
-  .msg{display:flex;gap:11px;padding:6px;margin:-6px;border-radius:10px;transition:transform .2s,background .2s}
-  .msg:hover{transform:translateX(3px);background:rgba(255,255,255,.035)}
-  .avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif}
-  .a1{background:linear-gradient(140deg,#5865f2,#8b5cf6)}
-  .a2{background:linear-gradient(140deg,#eb459e,#f58a5c)}
-  .a3{background:linear-gradient(140deg,#22d3ee,#43b581)}
-  .msg .who{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
-  .msg .who b{font-size:13.5px;font-weight:600}
-  .msg .who em{font-size:10.5px;color:var(--ink-3);font-style:normal}
-  .msg p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-  .msg .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--brand);color:#fff}
-  .pv-body{padding:18px 16px 8px;display:flex;flex-direction:column;gap:14px}
-  .pv-input{margin:6px 16px 16px;padding:11px 14px;border-radius:10px;background:#0a0c13;border:1px solid var(--line-soft);color:var(--ink-3);font-size:13px}
-  @media(max-width:880px){.split{grid-template-columns:1fr}}
+  .chan-list{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+  .chan{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-soft);font-family:'IBM Plex Mono',monospace;font-size:14px;transition:background .16s,color .16s}
+  .chan:nth-child(odd){border-right:1px solid var(--line-soft)}
+  .chan:hover{background:var(--ink);color:var(--paper)}
+  .chan .h{color:var(--ink-3)}
+  .chan:hover .h{color:var(--acid)}
+  .chan .badge{margin-left:auto;font-size:10px;text-transform:uppercase;letter-spacing:.1em;border:1px solid currentColor;padding:1px 6px}
+  @media(max-width:640px){.chan-list{grid-template-columns:1fr}.chan:nth-child(odd){border-right:0}}
 
-  /* ============ RULES (kept, restyled) ============ */
-  .rules-wrap{max-width:920px;margin:0 auto}
-  .rules-intro{text-align:center;color:var(--ink-2);font-size:16px;max-width:640px;margin:0 auto 34px}
-  .rules-list{display:grid;gap:12px;counter-reset:rule}
-  .rule{
-    display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
-    background:rgba(18,20,30,.78);border:1px solid var(--line-soft);border-radius:15px;
-    padding:18px 20px;position:relative;overflow:hidden;
-    transition:border-color .2s,background .2s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s;
-  }
-  .rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--brand),var(--brand-2),var(--pink));opacity:0;transition:opacity .25s}
-  .rule:hover{border-color:#3a4160;background:rgba(24,28,41,.9);transform:translateX(4px);box-shadow:0 18px 40px -28px rgba(88,101,242,.9)}
-  .rule:hover::before{opacity:1}
-  .rule .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 13.5px/1 'Space Grotesk',sans-serif;color:#c3c8ff;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.3);transition:background .2s,border-color .2s,color .2s,transform .25s}
-  .rule:hover .num{background:rgba(88,101,242,.28);border-color:rgba(139,92,246,.65);color:#fff;transform:scale(1.06)}
-  .rule h3{font-size:15.5px;font-weight:600;margin:0 0 5px}
-  .rule p{margin:0;font-size:14.3px;color:var(--ink-2);line-height:1.55}
-  .rule.strict{border-color:rgba(235,69,158,.22)}
-  .rule.strict .num{background:rgba(235,69,158,.14);border-color:rgba(235,69,158,.32);color:#ffb3d8}
-  .rule.strict::before{background:linear-gradient(180deg,var(--pink),#ff8a5c)}
-  @media(max-width:560px){.rule{grid-template-columns:1fr;gap:10px;padding:16px}.rule .num{width:30px;height:30px;font-size:12.5px}}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+  .step{padding:28px;border-right:1px solid var(--line);position:relative;transition:background .18s}
+  .step:last-child{border-right:0}
+  .step:hover{background:var(--paper)}
+  .step .big{font-family:'DM Serif Display',serif;font-size:clamp(46px,6vw,74px);line-height:1;color:var(--ink);opacity:.16;position:absolute;top:12px;right:18px}
+  .step h3{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+  .step p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
 
-  /* ============ FAQ ============ */
-  .faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
-  details{background:rgba(18,20,30,.78);border:1px solid var(--line-soft);border-radius:14px;padding:0 20px;transition:border-color .18s,background .18s,transform .18s,box-shadow .2s}
-  details[open]{background:rgba(24,28,41,.9);border-color:#3a4160}
-  details:hover{border-color:#333a52;transform:translateX(2px)}
-  details summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .rules-wrap{max-width:980px}
+  .rules-intro{font-size:17px;color:var(--ink-2);max-width:62ch;margin-bottom:30px}
+  .rules-list{display:grid;border-top:1px solid var(--line)}
+  .rule{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft);transition:background .16s,padding-left .2s}
+  .rule:hover{background:var(--paper-2);padding-left:10px}
+  .rule .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-3);padding-top:5px}
+  .rule h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin:0 0 5px;letter-spacing:-.01em}
+  .rule p{font-size:14.8px;color:var(--ink-2);line-height:1.6;max-width:74ch}
+  .rule.strict .num{color:var(--red);font-weight:600}
+  .rule.strict h3::after{content:"MUST";font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;background:var(--red);color:#fff;padding:2px 5px;margin-left:9px;vertical-align:2px}
+  @media(max-width:560px){.rule{grid-template-columns:40px 1fr;gap:10px}}
+
+  .faq{max-width:900px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line-soft)}
+  details summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:18px;transition:padding-left .18s}
   details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";font-size:20px;color:var(--ink-3);font-weight:400;transition:transform .2s}
-  details[open] summary::after{content:"–"}
-  details p{margin:0;padding:0 0 20px;color:var(--ink-2);font-size:14.8px;max-width:94%}
+  details summary::after{content:"+";font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--ink-3)}
+  details[open] summary::after{content:"\2013"}
+  details summary:hover{padding-left:8px}
+  details p{padding:0 0 22px;font-size:15.5px;color:var(--ink-2);max-width:72ch;line-height:1.6}
 
-  /* ============ CTA ============ */
-  .cta-band{position:relative;padding:clamp(56px,7vw,100px) 0}
-  .cta-card{
-    position:relative;z-index:1;text-align:center;
-    background:linear-gradient(160deg,rgba(88,101,242,.16),rgba(139,92,246,.07) 50%,rgba(235,69,158,.1));
-    border:1px solid rgba(255,255,255,.1);border-radius:24px;
-    padding:clamp(36px,5vw,68px) clamp(24px,4vw,56px);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;
-  }
-  .cta-card h2{font-size:clamp(28px,4vw,46px);font-weight:700;margin-bottom:14px}
-  .cta-card p{color:var(--ink-2);font-size:16.5px;margin:0 auto 30px;max-width:520px}
-  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .linkline{margin-top:22px;font-size:13px;color:var(--ink-3)}
-  .linkline code{font-family:'JetBrains Mono',monospace;color:var(--ink-2);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:6px}
+  .cta-band{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,100px) 0}
+  .cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .cta-band h2{font-size:clamp(38px,5.6vw,76px);letter-spacing:-.035em;line-height:.96}
+  .cta-band h2 em{font-style:italic;color:var(--acid)}
+  .cta-band p{color:rgba(243,239,230,.72);font-size:17px;margin-top:20px;max-width:44ch}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .cta-band .btn{border-color:var(--paper);color:var(--paper)}
+  .cta-band .btn-solid{background:var(--acid);color:var(--acid-ink);border-color:var(--acid)}
+  .cta-band .btn:hover{box-shadow:5px 5px 0 rgba(243,239,230,.5)}
+  .cta-band .btn-solid:hover{box-shadow:5px 5px 0 var(--paper)}
+  .copy-line{margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(243,239,230,.55)}
+  .copy-line code{color:var(--paper)}
+  .cta-side{border:1px solid rgba(243,239,230,.28);padding:22px;background:rgba(243,239,230,.04)}
+  .cta-side .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(243,239,230,.14);font-family:'IBM Plex Mono',monospace;font-size:12px}
+  .cta-side .row:last-child{border-bottom:0}
+  .cta-side .k{color:rgba(243,239,230,.55);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+  @media(max-width:820px){.cta-grid{grid-template-columns:1fr}}
 
-  /* ============ FOOTER ============ */
-  footer{border-top:1px solid var(--line-soft);background:rgba(13,15,23,.55);padding:48px 0 32px;backdrop-filter:blur(3px)}
-  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
-  .foot-brand{max-width:310px}
-  .foot-brand p{color:var(--ink-3);font-size:14px;margin:14px 0 0}
-  .foot-cols{display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap}
-  .foot-col h5{margin:0 0 14px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
-  .foot-col a{display:block;text-decoration:none;color:var(--ink-2);font-size:14px;padding:5px 0;transition:color .15s,transform .2s}
-  .foot-col a:hover{color:var(--ink);transform:translateX(3px)}
-  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  footer{background:var(--paper);border-top:1px solid var(--line);padding:44px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:32px}
+  .foot-brand{max-width:320px}
+  .foot-brand p{font-size:14px;color:var(--ink-2);margin-top:12px}
+  .foot-cols{display:flex;gap:clamp(36px,7vw,90px);flex-wrap:wrap}
+  .foot-col h5{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);margin:0 0 12px}
+  .foot-col a{display:block;font-size:14px;padding:4px 0;transition:padding-left .16s,color .16s}
+  .foot-col a:hover{padding-left:5px;color:var(--ink)}
+  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
 
-  /* ============ EFFECTS ============ */
-  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:2px solid rgba(139,145,255,.9);box-shadow:0 0 22px rgba(124,92,245,.75),inset 0 0 18px rgba(124,92,245,.35);animation:beatOut .65s cubic-bezier(.16,.84,.3,1) forwards}
-  @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:1;border-width:3px}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0;border-width:.5px}}
-  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(139,145,255,.55) 40%,transparent 70%);animation:beatCore .45s ease-out forwards}
-  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
-  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(139,145,255,.55);animation:ringOut .8s cubic-bezier(.2,.8,.2,1) forwards}
-  @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-  .trail-dot{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:0;mix-blend-mode:screen;animation:trailFade .9s ease-out forwards}
-  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.75}100%{transform:translate(-50%,-50%) scale(.1);opacity:0}}
-  .click-spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9999;animation:sparkOut .7s ease-out forwards}
-  @keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:var(--acid);transition:width .1s linear}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
   .reveal.in{opacity:1;transform:none}
-
-
-  /* ============ PROJECTS ============ */
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .proj{
-    display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,rgba(22,26,38,.92),rgba(15,17,26,.92));
-    border:1px solid var(--line-soft);border-radius:16px;padding:20px;
-    transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;
-  }
-  .proj:hover{transform:translateY(-4px);border-color:#3a4160;box-shadow:0 26px 54px -30px rgba(88,101,242,.9)}
-  .proj-top{display:flex;align-items:center;gap:10px}
-  .proj-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
-  .proj-name{font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:600;color:var(--ink)}
-  .proj p{margin:0;font-size:13.8px;color:var(--ink-2);flex:1}
-  .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-  .proj-tags span{font-size:11px;font-weight:600;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(88,101,242,.13);border:1px solid rgba(88,101,242,.25);color:#b3b8ff}
-  .proj-foot{display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--ink-3);font-family:'JetBrains Mono',monospace;border-top:1px solid var(--line-soft);padding-top:12px}
-  .proj-foot i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
-  .proj-foot svg{width:12px;height:12px;fill:currentColor}
-  @media(max-width:960px){.proj-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
-
-  /* ============ MARQUEE ============ */
-  .marquee{overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(13,15,23,.5);padding:14px 0;position:relative}
-  .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
-  .marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-  .marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
-  .marquee-track{display:flex;gap:0;width:max-content;animation:marqueeScroll 32s linear infinite}
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee-track span{
-    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-3);
-    padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;
-  }
-  .marquee-track span::after{content:"◆";font-size:7px;color:var(--brand-2);opacity:.8}
-  @keyframes marqueeScroll{to{transform:translateX(-50%)}}
-
-  /* ============ GET STARTED ============ */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
-  .steps::before{
-    content:"";position:absolute;top:34px;left:12%;right:12%;height:1px;z-index:0;
-    background:linear-gradient(90deg,transparent,rgba(139,92,246,.5),rgba(235,69,158,.4),transparent);
-  }
-  .step{position:relative;z-index:1;text-align:center;padding:0 12px}
-  .step .n{
-    width:46px;height:46px;border-radius:14px;margin:0 auto 16px;display:grid;place-items:center;
-    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#fff;
-    background:linear-gradient(140deg,var(--brand),var(--brand-2));
-    border:1px solid rgba(255,255,255,.16);
-    box-shadow:0 14px 30px -14px rgba(139,92,246,1),inset 0 1px 0 rgba(255,255,255,.3);
-    transition:transform .25s cubic-bezier(.2,.8,.2,1);
-  }
-  .step:hover .n{transform:translateY(-4px) scale(1.07)}
-  .step h3{font-size:17px;font-weight:600;margin-bottom:8px}
-  .step p{margin:0;font-size:14.3px;color:var(--ink-2)}
-  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}}
-
-  /* ============ BANNER ============ */
-  .banner{
-    position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.09);
-    padding:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
-    background:linear-gradient(120deg,rgba(88,101,242,.20),rgba(139,92,246,.10) 45%,rgba(235,69,158,.14));
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  }
-  .banner h3{font-size:clamp(20px,2.6vw,28px);font-weight:700;margin-bottom:8px}
-  .banner p{margin:0;color:var(--ink-2);font-size:15px;max-width:520px}
-  .banner .btn{flex:none}
-
-  /* back to top */
-  .to-top{
-    position:fixed;right:20px;bottom:74px;z-index:60;width:42px;height:42px;border-radius:12px;
-    display:grid;place-items:center;cursor:pointer;
-    background:rgba(18,20,30,.9);border:1px solid var(--line);color:var(--ink-2);
-    backdrop-filter:blur(12px);box-shadow:0 14px 34px -18px rgba(0,0,0,1);
-    opacity:0;pointer-events:none;transform:translateY(8px);
-    transition:opacity .25s,transform .25s,color .2s,border-color .2s;
-  }
-  .to-top.show{opacity:1;pointer-events:auto;transform:none}
-  .to-top:hover{color:#fff;border-color:#3a4160}
-  .to-top svg{width:18px;height:18px;fill:currentColor}
-  @media(max-width:520px){.to-top{right:12px;bottom:66px}}
-
-  /* sound toggle */
-  .sound-toggle{
-    position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:9px;
-    padding:11px 16px;border-radius:999px;cursor:pointer;font:600 13px/1 'Inter',sans-serif;color:var(--ink-2);
-    background:rgba(18,20,30,.9);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    box-shadow:0 14px 34px -18px rgba(0,0,0,1);transition:color .2s,border-color .2s,background .2s,transform .18s;
-  }
-  .sound-toggle:hover{color:#fff;border-color:#3a4160;background:rgba(24,28,41,.98);transform:translateY(-2px)}
-  .sound-toggle svg{width:17px;height:17px;fill:currentColor}
+  .beat-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;border:2px solid var(--ink);animation:beatOut .6s cubic-bezier(.16,.84,.3,1) forwards}
+  @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--acid);animation:beatCore .42s ease-out forwards}
+  @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+  .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(20,17,15,.45);animation:ringOut .7s ease-out forwards}
+  @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .cursor-glow,.cursor-core{display:none}
+  .trail-dot{position:fixed;width:6px;height:6px;pointer-events:none;z-index:0;background:var(--acid);border:1px solid var(--ink);animation:trailFade .8s ease-out forwards}
+  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+  .click-spark{position:fixed;width:5px;height:5px;pointer-events:none;z-index:9999;background:var(--ink);animation:sparkOut .6s ease-out forwards}
+  @keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+  .sound-toggle{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s,background .18s}
+  .sound-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line);background:var(--acid)}
+  .sound-toggle svg{width:14px;height:14px;fill:currentColor}
   .sound-toggle .off{display:none}
   .sound-toggle[data-on="false"] .on{display:none}
   .sound-toggle[data-on="false"] .off{display:inline}
-  .sound-toggle[data-on="true"]{border-color:rgba(88,101,242,.55);color:#c3c8ff}
-  @media(max-width:520px){.sound-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
-
-  @media (hover:none){.cursor-glow,.cursor-core,.trail-dot{display:none}}
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    .cursor-glow,.cursor-core,.trail-dot,#stars,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}
-  }
+  .to-top{position:fixed;right:20px;bottom:64px;z-index:60;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);box-shadow:3px 3px 0 var(--line);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+  .to-top svg{width:15px;height:15px;fill:currentColor}
+  @media (hover:none){.trail-dot{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}}
+  @media(max-width:520px){.sound-toggle{right:12px;bottom:12px}.to-top{right:12px;bottom:56px}}
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
-<div class="bg-fx" aria-hidden="true">
-  <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-  <canvas id="stars"></canvas>
-  <div class="bg-grid" id="bgGrid"></div>
-  <div class="bg-bloom"></div>
-  <div class="bg-sheen"></div>
-</div>
 <div class="cursor-glow" id="glow"></div>
 <div class="cursor-core" id="core"></div>
 
 <button class="sound-toggle" id="soundToggle" type="button" data-on="false" aria-pressed="false" aria-label="Toggle sound effects">
   <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12Zm0-9.4v2.06a7 7 0 0 1 0 13.68v2.06a9 9 0 0 0 0-17.8Z"/></svg>
   <svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm18.4 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4L21.4 12Z"/></svg>
-  <span id="soundLabel">Sound off</span>
+  <span id="soundLabel">sound off</span>
 </button>
-
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
 </button>
 
-<!-- NAV -->
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">O</span> OpenSource Hub</a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#community">Community</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top"><span class="logo-mark">O</span> opensource&nbsp;hub</a>
+    <nav class="nav">
+      <a href="#features">What's inside</a>
       <a href="#projects">Projects</a>
+      <a href="#channels">Channels</a>
       <a href="#rules">Rules</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-cta">
-      <span class="online"><span class="dot"></span> Online now</span>
-      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-        Join Server
-      </a>
+    <div class="cta">
+      <span class="status"><i></i> online</span>
+      <a class="btn btn-solid btn-sm" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Join</a>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <span class="pill"><span class="dot"></span> <b>Open source</b> · free · community built</span>
-      <h1>Open source projects,<br><span class="grad">built in the open.</span></h1>
-      <p class="lead">OpenSource Hub is a Discord for people who read the source. Source drops, releases, security research and setup help — from people who actually answer when you're stuck on a build.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-          Join OpenSource Hub
-        </a>
-        <a class="btn btn-ghost btn-lg" href="#rules">Read the rules</a>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="kicker"><b>OSS</b> a discord for people who read the source</span>
+        <h1>Read the<br>source.<br><em>Ship it.</em></h1>
+        <p class="hero-sub">OpenSource Hub is where developers post repositories, break each other's builds, argue about licenses and push fixes back upstream. Releases, source drops, security research and real support &mdash; no paywalls, no gatekeeping.</p>
+        <div class="hero-actions">
+          <a class="btn btn-acid" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+            Join the server
+          </a>
+          <a class="btn" href="#rules">Read the rules</a>
+        </div>
+        <div class="hero-notes"><span>no application</span><span>free to join</span><span>source available</span></div>
       </div>
-      <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> No application needed</span>
-        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Source available</span>
-        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Free to join</span>
-      </div>
-    </div>
 
-    <div class="term" aria-hidden="true">
-      <div class="term-top">
-        <div class="term-dots"><i></i><i></i><i></i></div>
-        <span class="term-title">opensource-hub — bash</span>
-      </div>
-      <div class="term-body" id="termBody">
-        <span class="l"><span class="p">➜</span> <span class="k">opensource-hub</span> <span class="m">git:(</span><span class="ty">main</span><span class="m">)</span> <span class="c">hub status</span></span>
-        <span class="l"><span class="m"># fetching community…</span></span>
-        <span class="l"><span class="ok">✔</span> <span class="c">members</span>      <span class="ty">active</span></span>
-        <span class="l"><span class="ok">✔</span> <span class="c">releases</span>     <span class="ty">shipping</span></span>
-        <span class="l"><span class="ok">✔</span> <span class="c">support</span>      <span class="ty">answering</span></span>
-        <span class="l"><span class="ok">✔</span> <span class="c">security</span>     <span class="ty">researching</span></span>
-        <span class="l"><span class="p">➜</span> <span class="k">opensource-hub</span> <span class="m">git:(</span><span class="ty">main</span><span class="m">)</span> <span class="c">join</span> <span class="term-cursor"></span></span>
-      </div>
-      <div class="term-foot"><span><b>●</b> connected</span><span>discord.gg/7fnZtvxn6j</span></div>
+      <aside class="hero-right">
+        <div class="spec-row"><span class="spec-k">Platform</span><span class="spec-v">Discord</span></div>
+        <div class="spec-row"><span class="spec-k">Access</span><span class="spec-v">Open invite</span></div>
+        <div class="spec-row"><span class="spec-k">Releases</span><span class="spec-v">Weekly</span></div>
+        <div class="spec-row"><span class="spec-k">Support</span><span class="spec-v">24 / 7</span></div>
+        <div class="spec-row"><span class="spec-k">Paywalls</span><span class="spec-v">None</span></div>
+        <div class="spec-row"><span class="spec-k">Rules</span><span class="spec-v">12 &middot; enforced</span></div>
+        <div class="ticket">
+          <div class="t-k">Invite code</div>
+          <div class="t-v">7fnZtvxn6j</div>
+          <div class="t-b">discord.gg/7fnZtvxn6j</div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- STRIP -->
-<div class="strip" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(13,15,23,.45)">
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;flex-wrap:wrap">
-    <p style="margin:0;font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.16em;font-weight:600">For people who</p>
-    <div style="display:flex;gap:clamp(18px,4vw,46px);flex-wrap:wrap;align-items:center">
-      <span class="mono" style="font-size:14px;color:var(--ink-3)">read</span>
-      <span class="mono" style="font-size:14px;color:var(--ink-3)">build</span>
-      <span class="mono" style="font-size:14px;color:var(--ink-3)">fork</span>
-      <span class="mono" style="font-size:14px;color:var(--ink-3)">review</span>
-      <span class="mono" style="font-size:14px;color:var(--ink-3)">ship</span>
-    </div>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>read the source</span><span>pull requests welcome</span><span>security research</span><span>licenses respected</span><span>no paywalls</span><span>fork it</span><span>releases every week</span><span>open by default</span>
+    <span>read the source</span><span>pull requests welcome</span><span>security research</span><span>licenses respected</span><span>no paywalls</span><span>fork it</span><span>releases every week</span><span>open by default</span>
   </div>
 </div>
 
-<!-- FEATURES -->
 <section id="features">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">What's inside</div>
-      <h2>Everything the repo can't give you</h2>
-      <p>Source lives on GitHub. The Discord is where it gets tested, broken, fixed and discussed.</p>
+    <div class="sec-top reveal">
+      <div><span class="num">01 / what's inside</span><h2>Everything the repo<br>can't give you</h2></div>
+      <p class="aside">Source lives on GitHub. The Discord is where it gets tested, broken, fixed and discussed.</p>
     </div>
-    <div class="cards reveal">
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg></div>
-        <h3>Releases &amp; source drops</h3>
-        <p>New builds posted the moment they land, with the changelog and the source right beside them.</p>
-      </article>
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 9L2 16l10 5 10-5-10-5Z"/></svg></div>
-        <h3>Setup &amp; support</h3>
-        <p>Stuck on a build, a dependency or a config? Post it in #support and someone who hit the same wall answers.</p>
-      </article>
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-1 15-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg></div>
-        <h3>Security research</h3>
-        <p>Malware analysis and reverse engineering welcome — samples stay labelled and inside isolated environments.</p>
-      </article>
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4Z"/></svg></div>
-        <h3>Open source, for real</h3>
-        <p>Every project is readable and forkable. Pull requests, issues and ideas from the community are welcome.</p>
-      </article>
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></div>
-        <h3>Moderated, not gatekept</h3>
-        <p>Clear rules and active mods. Ask questions, share fixes, disagree about code — just don't be a problem.</p>
-      </article>
-      <article class="card"><span class="glare"></span>
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Zm1 5v4.59l3.2 3.2 1.42-1.42L14 10.6V8h-1Z"/></svg></div>
-        <h3>Early and building</h3>
-        <p>A young hub with momentum. Get in early and help decide what gets built and released next.</p>
-      </article>
+    <div class="ledger reveal">
+      <div class="entry"><span class="idx">01</span><h3>Releases &amp; source drops</h3><p>New builds posted the moment they land, with the changelog and the source right beside them &mdash; no hunting through old threads.</p></div>
+      <div class="entry"><span class="idx">02</span><h3>Setup &amp; support</h3><p>Stuck on a build, a dependency or a config? Post it in #support and someone who hit the same wall answers.</p></div>
+      <div class="entry"><span class="idx">03</span><h3>Security research</h3><p>Malware analysis and reverse engineering are welcome &mdash; samples stay clearly labelled and inside isolated environments.</p></div>
+      <div class="entry"><span class="idx">04</span><h3>Open source, for real</h3><p>Every project is readable and forkable. Pull requests, issues and ideas from the community are the whole point.</p></div>
+      <div class="entry"><span class="idx">05</span><h3>Moderated, not gatekept</h3><p>Clear rules and active mods. Ask questions, share fixes, disagree about code &mdash; just don't be a problem.</p></div>
+      <div class="entry"><span class="idx">06</span><h3>Early and building</h3><p>A young hub with momentum. Get in early and help decide what gets built and released next.</p></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" style="border-top:1px solid var(--line-soft)">
+<section id="projects" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Projects</div>
-      <h2>What people are shipping</h2>
-      <p>A taste of the repositories that pass through the hub. Add yours in #source-drops.</p>
+    <div class="sec-top reveal">
+      <div><span class="num">02 / projects</span><h2>What people<br>are shipping</h2></div>
+      <p class="aside">A sample of the repositories that pass through the hub. Add yours in #source-drops.</p>
     </div>
-    <div class="proj-grid reveal">
-      <article class="proj">
-        <div class="proj-top"><span class="proj-dot" style="background:#8b5cf6;color:#8b5cf6"></span><span class="proj-name">hub-cli</span></div>
+    <div class="projects reveal">
+      <article class="pcard">
+        <div class="p-head"><span class="p-name">hub-cli</span><span class="p-ver">v2.4.1</span></div>
         <p>Command-line companion for browsing releases and pulling source drops without opening a browser.</p>
-        <div class="proj-tags"><span>Rust</span><span>CLI</span></div>
-        <div class="proj-foot">
-          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v2.4.1</i>
-          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> MIT</i>
-        </div>
+        <div class="p-tags"><span>Rust</span><span>CLI</span><span>MIT</span></div>
       </article>
-      <article class="proj">
-        <div class="proj-top"><span class="proj-dot" style="background:#22d3ee;color:#22d3ee"></span><span class="proj-name">glass-ui</span></div>
-        <p>Blurred glass interface toolkit — widgets, panels and a theme engine you can drop into any client.</p>
-        <div class="proj-tags"><span>Java</span><span>UI</span><span>Fabric</span></div>
-        <div class="proj-foot">
-          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v1.8.0</i>
-          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> GPL-3.0</i>
-        </div>
+      <article class="pcard">
+        <div class="p-head"><span class="p-name">glass-ui</span><span class="p-ver">v1.8.0</span></div>
+        <p>Blurred glass interface toolkit &mdash; widgets, panels and a theme engine you can drop into any client.</p>
+        <div class="p-tags"><span>Java</span><span>UI</span><span>GPL-3.0</span></div>
       </article>
-      <article class="proj">
-        <div class="proj-top"><span class="proj-dot" style="background:#43b581;color:#43b581"></span><span class="proj-name">sample-scan</span></div>
+      <article class="pcard">
+        <div class="p-head"><span class="p-name">sample-scan</span><span class="p-ver">v0.9.3</span></div>
         <p>Static analyser that flags suspicious binaries in a sandbox and prints a readable report.</p>
-        <div class="proj-tags"><span>Python</span><span>Security</span></div>
-        <div class="proj-foot">
-          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v0.9.3</i>
-          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> Apache-2.0</i>
-        </div>
+        <div class="p-tags"><span>Python</span><span>Security</span><span>Apache-2.0</span></div>
       </article>
     </div>
-    <div class="banner reveal" style="margin-top:22px">
-      <div>
-        <h3>Have a repository worth sharing?</h3>
-        <p>Post it in <span class="mono" style="color:var(--ink)">#source-drops</span> with the original repo and its license — rule 3.</p>
-      </div>
-      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Share your project</a>
-    </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marquee">
-    <span>open source</span><span>pull requests welcome</span><span>read the source</span><span>security research</span><span>releases every week</span><span>fork it</span><span>licenses respected</span><span>no paywalls</span>
-    <span>open source</span><span>pull requests welcome</span><span>read the source</span><span>security research</span><span>releases every week</span><span>fork it</span><span>licenses respected</span><span>no paywalls</span>
-  </div>
-</div>
-
-<!-- STATS -->
-<div class="stats-band">
-  <div class="wrap stats reveal">
-    <div class="stat"><b>Open</b><span>Source</span></div>
-    <div class="stat"><b>Free</b><span>To join</span></div>
-    <div class="stat"><b>24/7</b><span>Support</span></div>
-    <div class="stat"><b>0</b><span>Paywalls</span></div>
-  </div>
-</div>
-
-<!-- COMMUNITY -->
-<section id="community">
-  <div class="wrap split reveal">
-    <div>
-      <div class="eyebrow">Inside the server</div>
-      <h2>Channels built around the projects</h2>
-      <p class="lead">Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
-      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Take a look inside</a>
-    </div>
-    <div class="panel-visual"><span class="glare"></span>
-      <div class="head"><h4>OpenSource Hub</h4><span>Projects</span></div>
-      <div class="chan active"><span class="hash">#</span> general</div>
-      <div class="chan"><span class="hash">#</span> releases</div>
-      <div class="chan"><span class="hash">#</span> source-drops <b class="new">NEW</b></div>
-      <div class="chan"><span class="hash">#</span> support</div>
-      <div class="chan"><span class="hash">#</span> requests</div>
-      <div class="chan"><span class="hash">#</span> dev-talk</div>
-      <div class="chan"><span class="hash">#</span> off-topic</div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK / live feed -->
-<section id="stack" style="border-top:1px solid var(--line-soft)">
-  <div class="wrap split reveal">
-    <div class="panel-visual" aria-hidden="true"><span class="glare"></span>
-      <div class="head"><h4>#general</h4><span>live</span></div>
-      <div class="pv-body">
-        <div class="msg">
-          <div class="avatar a1">A</div>
-          <div>
-            <div class="who"><b>alex</b><span class="tag">ADMIN</span><em>today at 14:02</em></div>
-            <p>new release is up in #releases — changelog and source in the thread</p>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="avatar a2">M</div>
-          <div>
-            <div class="who"><b>mira</b><em>today at 14:05</em></div>
-            <p>anyone got the build working on the latest update? posted my config in #support</p>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="avatar a3">J</div>
-          <div>
-            <div class="who"><b>jonas</b><em>today at 14:07</em></div>
-            <p>pushed a fix for the crash on startup — pull the latest from #source-drops</p>
-          </div>
-        </div>
-      </div>
-      <div class="pv-input">Message #general…</div>
-    </div>
-    <div>
-      <div class="eyebrow">How it works</div>
-      <h2>Read the source. Break the build. Fix it together.</h2>
-      <p class="lead">Everything here starts from a repository: someone posts it, someone else reproduces it, and the thread becomes the changelog.</p>
-      <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px;margin-bottom:10px"><span class="mono" style="color:var(--brand-2)">01</span> Post the repo &amp; license</div>
-      <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px;margin-bottom:10px"><span class="mono" style="color:var(--brand-2)">02</span> Discuss, test, report</div>
-      <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px"><span class="mono" style="color:var(--brand-2)">03</span> Ship it in #releases</div>
-    </div>
-  </div>
-</section>
-
-<!-- GET STARTED -->
-<section id="start">
+<section id="channels">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Get started</div>
-      <h2>In, in three steps</h2>
-      <p>No application, no interview, no waitlist.</p>
+    <div class="sec-top reveal">
+      <div><span class="num">03 / channels</span><h2>Built around<br>the projects</h2></div>
+      <p class="aside">Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
+    </div>
+    <div class="chan-list reveal">
+      <div class="chan"><span class="h">#</span> general</div>
+      <div class="chan"><span class="h">#</span> releases <span class="badge">feed</span></div>
+      <div class="chan"><span class="h">#</span> source-drops <span class="badge">new</span></div>
+      <div class="chan"><span class="h">#</span> support</div>
+      <div class="chan"><span class="h">#</span> requests</div>
+      <div class="chan"><span class="h">#</span> dev-talk</div>
+      <div class="chan"><span class="h">#</span> security</div>
+      <div class="chan"><span class="h">#</span> off-topic</div>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="border-top:1px solid var(--line);background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <div><span class="num">04 / get started</span><h2>In, in three steps</h2></div>
+      <p class="aside">No application, no interview, no waitlist.</p>
     </div>
     <div class="steps reveal">
-      <div class="step">
-        <div class="n">1</div>
-        <h3>Click the invite</h3>
-        <p>One click, a free Discord account, and you're inside the server.</p>
-      </div>
-      <div class="step">
-        <div class="n">2</div>
-        <h3>Pick your channels</h3>
-        <p>Follow releases and source drops, mute what you don't need.</p>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <h3>Say hello</h3>
-        <p>Ask a question in #support or drop your repo in #source-drops.</p>
-      </div>
+      <div class="step"><span class="big">1</span><h3>Click the invite</h3><p>One click, a free Discord account, and you're inside the server.</p></div>
+      <div class="step"><span class="big">2</span><h3>Pick your channels</h3><p>Follow releases and source drops, mute everything you don't need.</p></div>
+      <div class="step"><span class="big">3</span><h3>Say hello</h3><p>Ask in #support or drop your repository in #source-drops.</p></div>
     </div>
   </div>
 </section>
 
-<!-- RULES -->
-<section id="rules" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+<section id="rules">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Server rules</div>
-      <h2>Read these before you post</h2>
-      <p>Keeping OpenSource Hub professional, safe and friendly for everyone.</p>
+    <div class="sec-top reveal">
+      <div><span class="num">05 / rules</span><h2>Read these<br>before you post</h2></div>
+      <p class="aside">Keeping OpenSource Hub professional, safe and friendly for everyone.</p>
     </div>
     <div class="rules-wrap">
       <p class="rules-intro">Welcome to OpenSource Hub! Please read and follow all rules to keep this community professional, safe and friendly.</p>
@@ -886,71 +476,61 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
+<section id="faq" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">FAQ</div>
-      <h2>Questions, answered</h2>
+    <div class="sec-top reveal">
+      <div><span class="num">06 / faq</span><h2>Questions,<br>answered</h2></div>
     </div>
     <div class="faq reveal">
-      <details open>
-        <summary>Do I need an account to join?</summary>
-        <p>Yes — a free Discord account is all you need. No application, no interview, no waitlist. Click the invite and you're in.</p>
-      </details>
-      <details>
-        <summary>Is it really free?</summary>
-        <p>Yes. Joining is free, the source is free to read and fork, and nothing is locked behind a paywall.</p>
-      </details>
-      <details>
-        <summary>What if I'm new to Discord?</summary>
-        <p>That's fine. Ask in #support or #general — the community is friendly to newcomers and happy to walk you through setup.</p>
-      </details>
-      <details>
-        <summary>Can I share my own project?</summary>
-        <p>Please do. Post it in the right channel with the original repository and its license, as rule 3 asks.</p>
-      </details>
-      <details>
-        <summary>Can I invite my friends?</summary>
-        <p>Yes — everyone is welcome as long as they follow the same rules.</p>
-      </details>
+      <details open><summary>Do I need an account to join?</summary><p>Yes &mdash; a free Discord account is all you need. No application, no interview, no waitlist. Click the invite and you're in.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. Joining is free, the source is free to read and fork, and nothing is locked behind a paywall.</p></details>
+      <details><summary>What if I'm new to Discord?</summary><p>That's fine. Ask in #support or #general &mdash; the community is friendly to newcomers and happy to walk you through setup.</p></details>
+      <details><summary>Can I share my own project?</summary><p>Please do. Post it in the right channel with the original repository and its license, as rule 3 asks.</p></details>
+      <details><summary>Can I invite my friends?</summary><p>Yes &mdash; everyone is welcome as long as they follow the same rules.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta-band">
   <div class="wrap">
-    <div class="cta-card reveal">
-      <h2>Grab the source. Join the hub.</h2>
-      <p>One click and you're in. Releases, source and support all live behind this invite.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
-          Join OpenSource Hub
-        </a>
-        <button class="btn btn-ghost btn-lg" id="copy" type="button">Copy invite link</button>
+    <div class="cta-grid">
+      <div>
+        <h2>Grab the source.<br><em>Join the hub.</em></h2>
+        <p>One click and you're in. Releases, source and support all live behind this invite.</p>
+        <div class="cta-actions">
+          <a class="btn btn-solid" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+            Join OpenSource Hub
+          </a>
+          <button class="btn" id="copy" type="button">Copy invite</button>
+        </div>
+        <div class="copy-line">or paste <code id="link">discord.gg/7fnZtvxn6j</code></div>
       </div>
-      <div class="linkline">or paste <code id="link">discord.gg/7fnZtvxn6j</code> in your browser</div>
+      <div class="cta-side">
+        <div class="row"><span class="k">Invite</span><span>7fnZtvxn6j</span></div>
+        <div class="row"><span class="k">Platform</span><span>Discord</span></div>
+        <div class="row"><span class="k">Cost</span><span>Free</span></div>
+        <div class="row"><span class="k">Rules</span><span>12</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="#top"><span class="brand-mark">O</span> OpenSource Hub</a>
+        <a class="logo" href="#top"><span class="logo-mark">O</span> opensource&nbsp;hub</a>
         <p>An open source community Discord for developers and tinkerers. Source drops, releases and support, built by members.</p>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
           <h5>Server</h5>
-          <a href="#features">Features</a>
-          <a href="#community">Channels</a>
+          <a href="#features">What's inside</a>
+          <a href="#projects">Projects</a>
+          <a href="#channels">Channels</a>
           <a href="#rules">Rules</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -962,13 +542,14 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year"></span> OpenSource Hub. Not affiliated with Discord Inc.</span>
-      <span class="mono">open source, open doors</span>
+      <span>&copy; <span id="year"></span> OpenSource Hub &mdash; not affiliated with Discord Inc.</span>
+      <span>open source, open doors</span>
     </div>
   </div>
 </footer>
 
 <script>
+
 
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1431,6 +1012,7 @@
     } else run();
   });
 })();
+
 
 </script>
 </body>
