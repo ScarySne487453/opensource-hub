@@ -337,16 +337,38 @@
   @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
   .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(179,146,92,.55);animation:ringOut .8s ease-out forwards}
   @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.7}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  /* ---- cursor spotlight: three stacked layers, one gold hue ---- */
   .cursor-glow{
-    position:fixed;width:520px;height:520px;left:0;top:0;z-index:1;pointer-events:none;border-radius:50%;
-    background:radial-gradient(circle,rgba(179,146,92,.11),rgba(221,216,206,.04) 45%,transparent 68%);
-    transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;filter:blur(10px);
+    position:fixed;width:640px;height:640px;left:0;top:0;z-index:1;pointer-events:none;border-radius:50%;
+    background:
+      radial-gradient(circle,rgba(211,185,138,.20) 0%,rgba(179,146,92,.10) 26%,rgba(179,146,92,.035) 46%,transparent 68%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .5s ease;filter:blur(24px);
+    mix-blend-mode:screen;will-change:transform;
   }
   body.has-pointer .cursor-glow{opacity:1}
-  .cursor-core{position:fixed;width:7px;height:7px;left:0;top:0;z-index:9997;pointer-events:none;border-radius:50%;background:var(--greige);box-shadow:0 0 14px rgba(211,185,138,.95);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
-  body.has-pointer .cursor-core{opacity:.9}
-  .trail-dot{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:1;animation:trailFade .85s ease-out forwards}
-  @keyframes trailFade{0%{transform:translate(-50%,-50%) scale(1);opacity:.7}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
+  .cursor-halo{
+    position:fixed;width:220px;height:220px;left:0;top:0;z-index:2;pointer-events:none;border-radius:50%;
+    background:radial-gradient(circle,rgba(211,185,138,.30) 0%,rgba(179,146,92,.12) 42%,transparent 70%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .35s ease;filter:blur(10px);
+    mix-blend-mode:screen;will-change:transform;
+  }
+  body.has-pointer .cursor-halo{opacity:1}
+  .cursor-core{
+    position:fixed;width:9px;height:9px;left:0;top:0;z-index:9997;pointer-events:none;border-radius:50%;
+    background:var(--greige);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s,width .2s,height .2s;
+    box-shadow:0 0 6px 1px rgba(211,185,138,.95),0 0 22px 6px rgba(179,146,92,.55),0 0 54px 16px rgba(179,146,92,.22);
+  }
+  body.has-pointer .cursor-core{opacity:1}
+  body.cursor-hot .cursor-core{width:14px;height:14px}
+  body.cursor-hot .cursor-glow{filter:blur(20px)}
+  .trail-dot{
+    position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:3;
+    mix-blend-mode:screen;animation:trailFade .9s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes trailFade{
+    0%{transform:translate(-50%,-50%) scale(1.15);opacity:.85}
+    100%{transform:translate(-50%,-50%) scale(.1);opacity:0}
+  }
   .click-spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9999;animation:sparkOut .65s ease-out forwards}
   @keyframes sparkOut{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
   .sound-toggle{
@@ -362,11 +384,11 @@
   .sound-toggle[data-on="false"] .on{display:none}
   .sound-toggle[data-on="false"] .off{display:inline}
   @media(max-width:520px){.sound-toggle{right:12px;bottom:12px}}
-  @media (hover:none){.trail-dot,.cursor-glow,.cursor-core{display:none}}
+  @media (hover:none){.trail-dot,.cursor-glow,.cursor-halo,.cursor-core{display:none}}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
-    .trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark{display:none}
+    .trail-dot,.progress,.beat-ring,.beat-core,.hover-ring,.click-spark,.cursor-glow,.cursor-halo,.cursor-core{display:none}
   }
 </style>
 </head>
@@ -381,6 +403,7 @@
   <div class="bg-sheen"></div>
 </div>
 <div class="cursor-glow" id="glow"></div>
+<div class="cursor-halo" id="halo"></div>
 <div class="cursor-core" id="core"></div>
 
 <button class="sound-toggle" id="soundToggle" type="button" data-on="false" aria-pressed="false" aria-label="Toggle sound effects">
@@ -776,20 +799,57 @@
     setTimeout(() => { btn.textContent = old; if (label) label.textContent = 'discord.gg/7fnZtvxn6j'; }, 1800);
   });
 
-  /* ---------- cursor spotlight ---------- */
+  /* ---------- cursor spotlight: glow (slow) + halo (medium) + core (instant) ---------- */
   const glow = document.getElementById('glow');
-  let gx = window.innerWidth / 2, gy = window.innerHeight / 2, cx = gx, cy = gy;
+  const halo = document.getElementById('halo');
+  const coreEl = document.getElementById('core');
+  let gx = window.innerWidth / 2, gy = window.innerHeight / 2;
+  let ax = gx, ay = gy;            // glow lags a lot
+  let bx = gx, by = gy;            // halo lags a little
   if (fine && !reduce) {
     document.body.classList.add('has-pointer');
     window.addEventListener('pointermove', e => {
       gx = e.clientX; gy = e.clientY;
+      if (coreEl) coreEl.style.transform = `translate3d(${gx}px,${gy}px,0) translate(-50%,-50%)`;
     }, { passive: true });
     (function loop() {
-      cx += (gx - cx) * 0.12;
-      cy += (gy - cy) * 0.12;
-      glow.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+      ax += (gx - ax) * 0.075;
+      ay += (gy - ay) * 0.075;
+      bx += (gx - bx) * 0.20;
+      by += (gy - by) * 0.20;
+      if (glow) glow.style.transform = `translate3d(${ax}px,${ay}px,0) translate(-50%,-50%)`;
+      if (halo) halo.style.transform = `translate3d(${bx}px,${by}px,0) translate(-50%,-50%)`;
       requestAnimationFrame(loop);
     })();
+
+    /* the glow swells when the pointer is over something you can click */
+    const hot = '.btn, .card, .chan, .strip-items span, .nav-links a, details summary, .brand';
+    document.addEventListener('pointerover', e => {
+      document.body.classList.toggle('cursor-hot', !!(e.target.closest && e.target.closest(hot)));
+    }, { passive: true });
+
+    /* colour trail — gold only, sized by how fast you move */
+    let lastT = 0, lastX = gx, lastY = gy;
+    const TRAIL = ['#d3b98a', '#b3925c', '#ddd8ce'];
+    document.addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (now - lastT < 26) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      const speed = Math.min(1, Math.hypot(dx, dy) / 26);
+      lastT = now; lastX = e.clientX; lastY = e.clientY;
+      if (speed < 0.12) return;
+      const d = document.createElement('span');
+      d.className = 'trail-dot';
+      const size = 3 + speed * 7;
+      d.style.width = d.style.height = size + 'px';
+      d.style.left = e.clientX + 'px';
+      d.style.top = e.clientY + 'px';
+      const c = TRAIL[Math.floor(Math.random() * TRAIL.length)];
+      d.style.background = c;
+      d.style.boxShadow = `0 0 ${6 + speed * 14}px ${c}`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
+    }, { passive: true });
   }
 
   /* ---------- magnetic tilt + glare for cards ---------- */
