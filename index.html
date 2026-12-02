@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSource Hub — Open Source Projects &amp; Builds</title>
+<meta name="description" content="OpenSource Hub is a community Discord server for open source projects — releases, source drops, setup help and discussion.">
+<meta property="og:title" content="OpenSource Hub — Open Source Projects &amp; Builds">
+<meta property="og:description" content="Open source projects, releases and support. Join us on Discord.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0e15">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235865f2'/><text x='50' y='72' font-size='58' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0c12;
+    --bg-2:#101219;
+    --panel:#151823;
+    --panel-2:#1b1f2c;
+    --line:#262b3b;
+    --line-soft:#1e2230;
+    --ink:#eef0f7;
+    --ink-2:#a7adc2;
+    --ink-3:#6e758c;
+    --brand:#5865f2;
+    --brand-2:#7c5cf5;
+    --pink:#eb459e;
+    --green:#43b581;
+    --radius:16px;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .btn svg{width:19px;height:19px;fill:currentColor;flex:none}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 28px -12px rgba(88,101,242,.9)}
+  .btn-primary:hover{background:#6874f5;transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(88,101,242,1)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--panel-2);border-color:#333a4f;transform:translateY(-2px)}
+  .btn-lg{padding:17px 30px;font-size:16px;border-radius:13px}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,12,18,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:24px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:11px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2) 60%,var(--pink));
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{
+    text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500;
+    padding:9px 14px;border-radius:9px;transition:color .15s,background .15s;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--panel)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:14px;border-radius:10px}
+  .online{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2)}
+  .online .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(67,181,129,.16)}
+  @media(max-width:900px){.nav-links{display:none}}
+  @media(max-width:560px){.online{display:none}.nav-cta .btn{padding:9px 14px}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px);border-bottom:1px solid var(--line-soft)}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(700px 380px at 18% 0%,rgba(88,101,242,.22),transparent 70%),
+      radial-gradient(600px 340px at 88% 12%,rgba(235,69,158,.14),transparent 70%),
+      radial-gradient(500px 300px at 50% 100%,rgba(124,92,245,.10),transparent 70%);
+  }
+  .hero-grid{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent);
+  }
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--ink-2);
+    background:rgba(88,101,242,.10);border:1px solid rgba(88,101,242,.32);
+    padding:6px 13px 6px 8px;border-radius:999px;margin-bottom:24px;
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:4px}
+  .pill b{color:var(--ink);font-weight:600}
+  .hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:700;margin-bottom:20px}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,1.9vw,18.5px);color:var(--ink-2);max-width:520px;margin:0 0 32px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13.5px;color:var(--ink-3)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:15px;height:15px;fill:var(--green);flex:none}
+
+  /* hero card / server preview */
+  .preview{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .pv-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:#12141d}
+  .pv-dots{display:flex;gap:6px}
+  .pv-dots i{width:9px;height:9px;border-radius:50%;background:#2c3143;display:block}
+  .pv-title{font-size:12px;color:var(--ink-3);margin-left:4px;font-weight:500}
+  .pv-body{padding:18px 16px 8px;display:flex;flex-direction:column;gap:14px}
+  .msg{display:flex;gap:11px}
+  .avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif}
+  .a1{background:linear-gradient(140deg,#5865f2,#7c5cf5)}
+  .a2{background:linear-gradient(140deg,#eb459e,#f58a5c)}
+  .a3{background:linear-gradient(140deg,#22c1a8,#43b581)}
+  .msg .who{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .msg .who b{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .msg .who em{font-size:10.5px;color:var(--ink-3);font-style:normal}
+  .msg p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .msg .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--brand);color:#fff;letter-spacing:.02em}
+  .pv-input{
+    margin:6px 16px 16px;padding:11px 14px;border-radius:10px;
+    background:#0e1017;border:1px solid var(--line-soft);color:var(--ink-3);font-size:13px;
+  }
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr}
+    .preview{order:-1;max-width:520px;margin:0 auto;width:100%}
+    .hero p.lead{max-width:none}
+  }
+
+  /* ---------- LOGO STRIP ---------- */
+  .strip{border-bottom:1px solid var(--line-soft);background:var(--bg-2)}
+  .strip-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;flex-wrap:wrap}
+  .strip p{margin:0;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+  .strip-items{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;align-items:center}
+  .strip-items span{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--ink-3);opacity:.85}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(56px,7vw,96px) 0}
+  .sec-head{max-width:620px;margin:0 auto clamp(36px,4vw,52px);text-align:center}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:14px}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:16.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:26px;transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:#333a52;background:var(--panel-2)}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(88,101,242,.13);border:1px solid rgba(88,101,242,.28);
+  }
+  .card .ico svg{width:22px;height:22px;fill:var(--brand)}
+  .card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+  .card p{margin:0;color:var(--ink-2);font-size:14.5px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- STATS ---------- */
+  .stats-band{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(40px,5vw,60px) 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,#b9bdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+  @media(max-width:700px){.stats{grid-template-columns:1fr 1fr;gap:30px 20px}}
+
+  /* ---------- RULES / SPLIT ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .split h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-bottom:16px}
+  .split p{color:var(--ink-2);font-size:16px;margin:0 0 22px}
+  .rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .rules li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+  .rules svg{width:19px;height:19px;fill:var(--green);flex:none;margin-top:3px}
+  .panel-visual{
+    border-radius:18px;border:1px solid var(--line);overflow:hidden;
+    background:linear-gradient(160deg,#171b27,#101219);
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+  .panel-visual .head{padding:18px 22px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between}
+  .panel-visual .head h4{font-size:15px;font-weight:600}
+  .panel-visual .head span{font-size:12px;color:var(--ink-3)}
+  .chan{display:flex;align-items:center;gap:12px;padding:13px 22px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line-soft)}
+  .chan:last-child{border-bottom:0}
+  .chan .hash{color:var(--ink-3);font-weight:700}
+  .chan b{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(88,101,242,.16);color:#aab0ff}
+  .chan.active{background:rgba(88,101,242,.07);color:var(--ink)}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  details{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:13px;
+    padding:0 20px;transition:border-color .18s ease,background .18s ease;
+  }
+  details[open]{background:var(--panel-2);border-color:#333a52}
+  details summary{
+    cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:15.5px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-size:20px;color:var(--ink-3);font-weight:400;transition:transform .2s ease}
+  details[open] summary::after{content:"–"}
+  details p{margin:0;padding:0 0 20px;color:var(--ink-2);font-size:14.8px;max-width:92%}
+
+  /* ---------- CTA ---------- */
+  .cta-band{position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) 0}
+  .cta-band::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(600px 300px at 25% 20%,rgba(88,101,242,.28),transparent 70%),
+      radial-gradient(560px 300px at 80% 80%,rgba(235,69,158,.18),transparent 70%);
+  }
+  .cta-card{
+    position:relative;z-index:1;text-align:center;
+    background:linear-gradient(160deg,rgba(88,101,242,.16),rgba(124,92,245,.07) 50%,rgba(235,69,158,.10));
+    border:1px solid rgba(255,255,255,.10);border-radius:22px;
+    padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .cta-card h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:14px}
+  .cta-card p{color:var(--ink-2);font-size:16.5px;margin:0 auto 30px;max-width:520px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .linkline{margin-top:22px;font-size:13px;color:var(--ink-3)}
+  .linkline code{font-family:ui-monospace,Menlo,monospace;color:var(--ink-2);background:rgba(255,255,255,.05);padding:3px 8px;border-radius:6px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line-soft);background:var(--bg-2);padding:48px 0 32px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+  .foot-brand{max-width:300px}
+  .foot-brand p{color:var(--ink-3);font-size:14px;margin:14px 0 0}
+  .foot-cols{display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap}
+  .foot-col h5{margin:0 0 14px;font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
+  .foot-col a{display:block;text-decoration:none;color:var(--ink-2);font-size:14px;padding:5px 0;transition:color .15s}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{border-top:1px solid var(--line-soft);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">O</span>
+      OpenSource Hub
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#community">Community</a>
+      <a href="#rules">Rules</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="online"><span class="dot"></span> Online now</span>
+      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+        Join Server
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="top">
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="pill"><span class="dot"></span> Open source · free · community built</span>
+      <h1>Open source projects,<br><span class="grad">built in the open.</span></h1>
+      <p class="lead">OpenSource Hub is a Discord for open source software — source drops, releases, setup help and people who actually answer when you're stuck on a build.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+          Join OpenSource Hub
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#features">See what's inside</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> No application needed</span>
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Source available</span>
+        <span><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Free to join</span>
+      </div>
+    </div>
+
+    <div class="preview" aria-hidden="true"><span class="glare"></span>
+      <div class="pv-top">
+        <div class="pv-dots"><i></i><i></i><i></i></div>
+        <span class="pv-title"># general — OpenSource Hub</span>
+      </div>
+      <div class="pv-body">
+        <div class="msg">
+          <div class="avatar a1">A</div>
+          <div>
+            <div class="who"><b>alex</b><span class="tag">ADMIN</span><em>today at 14:02</em></div>
+            <p>new release is up in #releases — changelog and source in the thread</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar a2">M</div>
+          <div>
+            <div class="who"><b>mira</b><em>today at 14:05</em></div>
+            <p>anyone got the build working on the latest update? posted my config in #support</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar a3">J</div>
+          <div>
+            <div class="who"><b>jonas</b><em>today at 14:07</em></div>
+            <p>pushed a fix for the crash on startup — pull the latest from #source-drops</p>
+          </div>
+        </div>
+      </div>
+      <div class="pv-input">Message #general…</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <p>For people who</p>
+    <div class="strip-items">
+      <span>Read</span><span>Build</span><span>Fork</span><span>Contribute</span><span>Ship</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What's inside</div>
+      <h2>Everything the repo can't give you</h2>
+      <p>Source is on GitHub — the Discord is where it gets tested, fixed and discussed.</p>
+    </div>
+    <div class="cards reveal">
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg></div>
+        <h3>Releases &amp; source drops</h3>
+        <p>New builds posted the moment they land, with the changelog and the source right beside them.</p>
+      </article>
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 9L2 16l10 5 10-5-10-5Z"/></svg></div>
+        <h3>Setup &amp; support</h3>
+        <p>Stuck on a build, a dependency or a config? Post it in #support and someone who has hit the same wall answers.</p>
+      </article>
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9H1l11-9 11 9h-3Zm-4 7v-6H8v6h8Z"/></svg></div>
+        <h3>Open source, for real</h3>
+        <p>Every project is readable and forkable. Pull requests, issues and ideas from the community are welcome.</p>
+      </article>
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg></div>
+        <h3>Moderated, not gatekept</h3>
+        <p>Clear rules and active mods. Ask questions, share fixes, disagree about code — just don't be a problem.</p>
+      </article>
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H5v12h14V9h-2V6a5 5 0 0 0-5-5Zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3Z"/></svg></div>
+        <h3>Pick your pings</h3>
+        <p>Role up for the projects you follow so you only get pinged for releases you actually care about.</p>
+      </article>
+      <article class="card"><span class="glare"></span>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Zm1 5v4.59l3.2 3.2 1.42-1.42L14 10.6V8h-1Z"/></svg></div>
+        <h3>Early and building</h3>
+        <p>A young hub with momentum. Get in early and help decide what gets built and released next.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="wrap stats">
+    <div class="stat"><b>Open</b><span>Source</span></div>
+    <div class="stat"><b>Free</b><span>To join</span></div>
+    <div class="stat"><b>24/7</b><span>Support</span></div>
+    <div class="stat"><b>0</b><span>Paywalls</span></div>
+  </div>
+</div>
+
+<!-- COMMUNITY / SPLIT -->
+<section id="community">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Inside the server</div>
+      <h2>Channels built around the projects</h2>
+      <p>Releases, source, support and off-topic each get their own space. Follow what you use, mute the rest.</p>
+      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Take a look inside</a>
+    </div>
+    <div class="panel-visual"><span class="glare"></span>
+      <div class="head"><h4>OpenSource Hub</h4><span>Projects</span></div>
+      <div class="chan active"><span class="hash">#</span> general</div>
+      <div class="chan"><span class="hash">#</span> releases</div>
+      <div class="chan"><span class="hash">#</span> source-drops <b>NEW</b></div>
+      <div class="chan"><span class="hash">#</span> support</div>
+      <div class="chan"><span class="hash">#</span> requests</div>
+      <div class="chan"><span class="hash">#</span> dev-talk</div>
+      <div class="chan"><span class="hash">#</span> off-topic</div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules" style="background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+  <div class="wrap split">
+    <div class="panel-visual"><span class="glare"></span>
+      <div class="head"><h4>Server rules</h4><span>Keep it simple</span></div>
+      <div class="chan"><span class="hash">01</span> Be decent to each other</div>
+      <div class="chan"><span class="hash">02</span> No spam, no self-promo without asking</div>
+      <div class="chan"><span class="hash">03</span> Keep it SFW in public channels</div>
+      <div class="chan"><span class="hash">04</span> Respect the mods' calls</div>
+      <div class="chan"><span class="hash">05</span> Have fun — that's the point</div>
+    </div>
+    <div>
+      <div class="eyebrow">House rules</div>
+      <h2>Five rules. That's it.</h2>
+      <p>We keep the bar where it should be: be a decent human and you'll fit right in.</p>
+      <ul class="rules">
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Everyone gets a fair chance to speak</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Reports are read by a real person</li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> No tolerance for harassment or hate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Do I need an account to join?</summary>
+        <p>Yes — a free Discord account is all you need. No application, no interview, no waitlist. Click the invite and you're in.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. Joining is free, the source is free to read and fork, and nothing is locked behind a paywall.</p>
+      </details>
+      <details>
+        <summary>What if I'm new to Discord?</summary>
+        <p>That's fine. Ask in #support or #general — the community is friendly to newcomers and happy to walk you through setup.</p>
+      </details>
+      <details>
+        <summary>Can I invite my friends?</summary>
+        <p>Please do. Everyone is welcome as long as they follow the same five rules.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2>Grab the source. Join the hub.</h2>
+      <p>One click and you're in. Releases, source and support all live behind this invite.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.846-.59 1.232a18.27 18.27 0 0 0-5.487 0A12.6 12.6 0 0 0 9.2 3a19.74 19.74 0 0 0-4.433 1.372C1.86 8.578 1.1 12.68 1.48 16.725a19.9 19.9 0 0 0 5.993 3.03c.47-.64.888-1.32 1.246-2.03-.686-.26-1.343-.58-1.964-.955.165-.12.326-.246.482-.376a14.2 14.2 0 0 0 12.126 0c.158.13.319.255.482.376-.623.376-1.282.696-1.968.957.359.71.776 1.39 1.246 2.028a19.86 19.86 0 0 0 5.996-3.03c.446-4.69-.76-8.756-3.802-12.356ZM8.02 14.28c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.42 2.157-2.42 1.21 0 2.176 1.096 2.156 2.42 0 1.334-.955 2.42-2.156 2.42Zm7.96 0c-1.183 0-2.156-1.086-2.156-2.42 0-1.332.955-2.42 2.156-2.42 1.21 0 2.176 1.096 2.157 2.42 0 1.334-.947 2.42-2.157 2.42Z"/></svg>
+          Join OpenSource Hub
+        </a>
+        <button class="btn btn-ghost btn-lg" id="copy" type="button">Copy invite link</button>
+      </div>
+      <div class="linkline">or paste <code id="link">discord.gg/7fnZtvxn6j</code> in your browser</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="brand-mark">O</span> OpenSource Hub</a>
+        <p>An open source community Discord for developers and tinkerers. Source drops, releases and support, built by members.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Server</h5>
+          <a href="#features">Features</a>
+          <a href="#community">Channels</a>
+          <a href="#rules">Rules</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h5>Join</h5>
+          <a href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Discord invite</a>
+          <a href="https://github.com/Biohazard-Client/discord-invite" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> OpenSource Hub. Not affiliated with Discord Inc.</span>
+      <span>Open source, open doors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- copy invite ---------- */
+  const LINK = 'https://discord.gg/7fnZtvxn6j';
+  const btn = document.getElementById('copy');
+  const label = document.getElementById('link');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(LINK); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = LINK; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    label.textContent = LINK.replace('https://','');
+    setTimeout(() => { btn.textContent = old; label.textContent = 'discord.gg/7fnZtvxn6j'; }, 1800);
+  });
+
+  /* ---------- cursor spotlight ---------- */
+  const glow = document.getElementById('glow');
+  let gx = window.innerWidth / 2, gy = window.innerHeight / 2, cx = gx, cy = gy;
+  if (fine && !reduce) {
+    document.body.classList.add('has-pointer');
+    window.addEventListener('pointermove', e => {
+      gx = e.clientX; gy = e.clientY;
+    }, { passive: true });
+    (function loop() {
+      cx += (gx - cx) * 0.12;
+      cy += (gy - cy) * 0.12;
+      glow.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- magnetic tilt + glare for cards ---------- */
+  const tiltables = document.querySelectorAll('.card, .preview, .panel-visual');
+  if (fine && !reduce) {
+    tiltables.forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (px * 100) + '%');
+        el.style.setProperty('--my', (py * 100) + '%');
+        const max = el.classList.contains('card') ? 7 : 4;
+        const rx = (0.5 - py) * max;
+        const ry = (px - 0.5) * max;
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+        el.style.setProperty('--mx', '50%');
+        el.style.setProperty('--my', '50%');
+      });
+    });
+  }
+
+  /* ---------- click ripple on buttons + click sparkles ---------- */
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('click', e => {
+      if (reduce) return;
+      const r = b.getBoundingClientRect();
+      const d = Math.max(r.width, r.height);
+      const rip = document.createElement('span');
+      rip.className = 'ripple';
+      rip.style.width = rip.style.height = d + 'px';
+      rip.style.left = (e.clientX - r.left - d / 2) + 'px';
+      rip.style.top = (e.clientY - r.top - d / 2) + 'px';
+      b.appendChild(rip);
+      setTimeout(() => rip.remove(), 620);
+    });
+  });
+
+  if (fine && !reduce) {
+    const colors = ['#5865f2', '#7c5cf5', '#eb459e', '#43b581', '#ffffff'];
+    document.addEventListener('pointerdown', e => {
+      for (let i = 0; i < 8; i++) {
+        const sp = document.createElement('i');
+        sp.className = 'click-spark';
+        const ang = (Math.PI * 2 * i) / 8 + Math.random() * 0.5;
+        const dist = 26 + Math.random() * 34;
+        sp.style.left = e.clientX + 'px';
+        sp.style.top = e.clientY + 'px';
+        sp.style.background = colors[i % colors.length];
+        sp.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        sp.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+        sp.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 720);
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- scroll progress ---------- */
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- count-up stats ---------- */
+  document.querySelectorAll('.stat b').forEach(el => {
+    const raw = el.textContent.trim();
+    const m = raw.match(/^([\d.,]+)(.*)$/);
+    if (!m || reduce) return;
+    const target = parseFloat(m[1].replace(/,/g, ''));
+    const suffix = m[2];
+    const decimals = (m[1].split('.')[1] || '').length;
+    let done = false;
+    const run = () => {
+      if (done) return; done = true;
+      const t0 = performance.now(), dur = 1100;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = raw;
+      };
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(); io2.disconnect(); } }), { threshold: .6 });
+      io2.observe(el);
+    } else run();
+  });
+})();
+</script>
+</body>
+</html>
