@@ -63,7 +63,8 @@
   /* ---------- NAV ---------- */
   header.nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(11,12,18,.82);
+    border-bottom-color:rgba(38,43,59,.55);
+    background:linear-gradient(180deg,rgba(11,12,18,.72),rgba(11,12,18,.35));
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line-soft);
   }
@@ -90,20 +91,12 @@
   @media(max-width:560px){.online{display:none}.nav-cta .btn{padding:9px 14px}}
 
   /* ---------- HERO ---------- */
-  .hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px);border-bottom:1px solid var(--line-soft)}
+  .hero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px);border-bottom:1px solid var(--line-soft)}
   .hero::before{
-    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.75;
     background:
-      radial-gradient(700px 380px at 18% 0%,rgba(88,101,242,.22),transparent 70%),
-      radial-gradient(600px 340px at 88% 12%,rgba(235,69,158,.14),transparent 70%),
-      radial-gradient(500px 300px at 50% 100%,rgba(124,92,245,.10),transparent 70%);
-  }
-  .hero-grid{
-    position:absolute;inset:0;z-index:0;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent);
-    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent);
+      radial-gradient(900px 480px at 14% -6%,rgba(88,101,242,.20),transparent 72%),
+      radial-gradient(760px 420px at 90% 8%,rgba(235,69,158,.13),transparent 72%);
   }
   .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
   .pill{
@@ -153,7 +146,7 @@
   }
 
   /* ---------- LOGO STRIP ---------- */
-  .strip{border-bottom:1px solid var(--line-soft);background:var(--bg-2)}
+  .strip{border-bottom:1px solid var(--line-soft);background:rgba(16,18,25,.35)}
   .strip-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;flex-wrap:wrap}
   .strip p{margin:0;font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
   .strip-items{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;align-items:center}
@@ -183,7 +176,7 @@
   @media(max-width:640px){.cards{grid-template-columns:1fr}}
 
   /* ---------- STATS ---------- */
-  .stats-band{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(40px,5vw,60px) 0}
+  .stats-band{background:rgba(16,18,25,.35);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(40px,5vw,60px) 0;backdrop-filter:blur(2px)}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
   .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,#b9bdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat span{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
@@ -249,7 +242,7 @@
   .linkline code{font-family:ui-monospace,Menlo,monospace;color:var(--ink-2);background:rgba(255,255,255,.05);padding:3px 8px;border-radius:6px}
 
   /* ---------- FOOTER ---------- */
-  footer{border-top:1px solid var(--line-soft);background:var(--bg-2);padding:48px 0 32px}
+  footer{border-top:1px solid var(--line-soft);background:rgba(16,18,25,.45);padding:48px 0 32px;backdrop-filter:blur(2px)}
   .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
   .foot-brand{max-width:300px}
   .foot-brand p{color:var(--ink-3);font-size:14px;margin:14px 0 0}
@@ -263,7 +256,7 @@
   .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 
   /* slow drifting aurora blobs */
-  .aurora{position:absolute;inset:-25%;filter:blur(90px);opacity:.55}
+  .aurora{position:absolute;inset:-25%;filter:blur(100px);opacity:.7}
   .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:blobDrift 26s ease-in-out infinite}
   .aurora .a1{width:52vmax;height:52vmax;top:-12%;left:-8%;background:radial-gradient(circle at 40% 40%,rgba(88,101,242,.55),transparent 68%)}
   .aurora .a2{width:46vmax;height:46vmax;bottom:-18%;right:-10%;background:radial-gradient(circle at 60% 40%,rgba(235,69,158,.38),transparent 68%);animation-delay:-9s}
@@ -276,14 +269,24 @@
 
   /* parallax grid that shifts with the mouse + scroll */
   .bg-grid{
-    position:absolute;inset:-10%;
-    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 78%);
-    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 78%);
+    position:absolute;inset:-15%;
+    background-image:
+      linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:96px 96px;
+    mask-image:radial-gradient(ellipse 95% 90% at 50% 40%,#000 35%,transparent 88%);
+    -webkit-mask-image:radial-gradient(ellipse 95% 90% at 50% 40%,#000 35%,transparent 88%);
     transform:translate3d(var(--px,0px),var(--py,0px),0);
-    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
     will-change:transform;
+  }
+  /* soft light bloom sitting over the grid, like the screenshot */
+  .bg-bloom{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(55% 45% at 12% 8%,rgba(96,110,255,.30),transparent 72%),
+      radial-gradient(50% 45% at 92% 18%,rgba(232,90,190,.20),transparent 74%),
+      radial-gradient(60% 50% at 50% 105%,rgba(88,101,242,.16),transparent 76%);
   }
 
   /* starfield canvas */
@@ -360,6 +363,7 @@
   <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
   <canvas id="stars"></canvas>
   <div class="bg-grid" id="bgGrid"></div>
+  <div class="bg-bloom"></div>
   <div class="bg-sheen"></div>
 </div>
 <div class="cursor-glow" id="glow"></div>
@@ -391,7 +395,6 @@
 <!-- HERO -->
 <main id="top">
 <section class="hero">
-  <div class="hero-grid"></div>
   <div class="wrap hero-inner">
     <div>
       <span class="pill"><span class="dot"></span> Open source · free · community built</span>
@@ -530,7 +533,7 @@
 </section>
 
 <!-- RULES -->
-<section id="rules" style="background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+<section id="rules" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
   <div class="wrap split">
     <div class="panel-visual"><span class="glare"></span>
       <div class="head"><h4>Server rules</h4><span>Keep it simple</span></div>
