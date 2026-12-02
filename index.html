@@ -335,6 +335,14 @@
   @keyframes beatOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
   .beat-core{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;background:var(--gold-lt);animation:beatCore .45s ease-out forwards}
   @keyframes beatCore{0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+  .btn{position:relative;overflow:hidden}
+  .ripple{
+    position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(14,19,25,.28),rgba(14,19,25,0) 70%);
+    transform:scale(0);animation:ripOut .62s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .btn-ghost .ripple,.btn-primary .ripple{background:radial-gradient(circle,rgba(221,216,206,.22),rgba(221,216,206,0) 70%)}
+  @keyframes ripOut{to{transform:scale(1);opacity:0}}
   .hover-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:1;border:1px solid rgba(179,146,92,.55);animation:ringOut .8s ease-out forwards}
   @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.2);opacity:.7}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
   /* ---- cursor spotlight: three stacked layers, one gold hue ---- */
@@ -406,10 +414,10 @@
 <div class="cursor-halo" id="halo"></div>
 <div class="cursor-core" id="core"></div>
 
-<button class="sound-toggle" id="soundToggle" type="button" data-on="false" aria-pressed="false" aria-label="Toggle sound effects">
+<button class="sound-toggle" id="soundToggle" type="button" data-on="true" aria-pressed="true" aria-label="Toggle sound effects">
   <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12Zm0-9.4v2.06a7 7 0 0 1 0 13.68v2.06a9 9 0 0 0 0-17.8Z"/></svg>
   <svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm18.4 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4L21.4 12Z"/></svg>
-  <span id="soundLabel">Sound off</span>
+  <span id="soundLabel">Sound on</span>
 </button>
 
 <header class="nav">
@@ -1055,20 +1063,25 @@
     });
   }
 
-  /* ---------- faint colour trail behind the cursor ---------- */
+  /* ---------- gold colour trail behind the cursor (palette only) ---------- */
   if (fine && !reduce) {
-    let last = 0;
+    let last = 0, lastX = 0, lastY = 0;
+    const TRAIL = ['#d3b98a', '#b3925c', '#ddd8ce'];
     window.addEventListener('pointermove', e => {
       const now = performance.now();
       if (now - last < 28) return;      // throttle
-      last = now;
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      last = now; lastX = e.clientX; lastY = e.clientY;
+      if (dist < 3) return;
       const d = document.createElement('i');
       d.className = 'trail-dot';
-      d.style.left = e.clientX + (Math.random() * 10 - 5) + 'px';
-      d.style.top = e.clientY + (Math.random() * 10 - 5) + 'px';
-      const hue = 232 + Math.random() * 90;
-      d.style.background = `hsl(${hue},90%,70%)`;
-      d.style.boxShadow = `0 0 8px hsla(${hue},90%,65%,.9)`;
+      d.style.left = e.clientX + 'px';
+      d.style.top = e.clientY + 'px';
+      const c = TRAIL[Math.floor(Math.random() * TRAIL.length)];
+      const size = 3 + Math.min(7, dist / 4);
+      d.style.width = d.style.height = size + 'px';
+      d.style.background = c;
+      d.style.boxShadow = `0 0 ${6 + size}px ${c}`;
       document.body.appendChild(d);
       setTimeout(() => d.remove(), 900);
     }, { passive: true });
@@ -1146,6 +1159,7 @@
   })();
 
   const setSound = (on) => {
+    if (!soundBtn) return;
     soundBtn.dataset.on = on ? 'true' : 'false';
     soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     soundLabel.textContent = on ? 'Sound on' : 'Sound off';
