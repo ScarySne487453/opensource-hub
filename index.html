@@ -373,6 +373,39 @@
   .sound-toggle[data-on="false"] .off{display:inline}
   .sound-toggle[data-on="true"]{border-color:rgba(88,101,242,.55);color:#c3c8ff}
   @media(max-width:520px){.sound-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
+
+  /* ---------- click beat: a visual-only pulse on every click ---------- */
+  .beat-ring{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    border:2px solid rgba(139,145,255,.9);
+    box-shadow:0 0 22px rgba(124,92,245,.75),inset 0 0 18px rgba(124,92,245,.35);
+    animation:beatOut .65s cubic-bezier(.16,.84,.3,1) forwards;
+  }
+  @keyframes beatOut{
+    0%{transform:translate(-50%,-50%) scale(.15);opacity:1;border-width:3px}
+    70%{opacity:.55}
+    100%{transform:translate(-50%,-50%) scale(1);opacity:0;border-width:.5px}
+  }
+  .beat-core{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(139,145,255,.55) 40%,transparent 70%);
+    animation:beatCore .45s ease-out forwards;
+  }
+  @keyframes beatCore{
+    0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}
+    100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}
+  }
+  /* the whole page gives a tiny pulse, like a heartbeat */
+  .page-beat{animation:pageBeat .32s ease-out}
+  @keyframes pageBeat{
+    0%{filter:brightness(1)}
+    35%{filter:brightness(1.06) saturate(1.08)}
+    100%{filter:brightness(1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .beat-ring,.beat-core{display:none}
+    .page-beat{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -755,6 +788,48 @@
         setTimeout(() => sp.remove(), 720);
       }
     }, { passive: true });
+  }
+
+  /* ---------- click beat (visual only) ---------- */
+  if (!reduce) {
+    let lastBeat = 0;
+    const fireBeat = (x, y) => {
+      const now = performance.now();
+      if (now - lastBeat < 60) return;         // no stacking on rapid clicks
+      lastBeat = now;
+
+      const ring = document.createElement('span');
+      ring.className = 'beat-ring';
+      const size = 90 + Math.random() * 30;
+      ring.style.width = ring.style.height = size + 'px';
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 700);
+
+      const core = document.createElement('span');
+      core.className = 'beat-core';
+      core.style.width = core.style.height = '34px';
+      core.style.left = x + 'px';
+      core.style.top = y + 'px';
+      document.body.appendChild(core);
+      setTimeout(() => core.remove(), 500);
+
+      // tiny page pulse
+      document.body.classList.remove('page-beat');
+      void document.body.offsetWidth;
+      document.body.classList.add('page-beat');
+      setTimeout(() => document.body.classList.remove('page-beat'), 340);
+    };
+
+    document.addEventListener('pointerdown', e => fireBeat(e.clientX, e.clientY), { passive: true });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const el = document.activeElement;
+        const r = el ? el.getBoundingClientRect() : null;
+        fireBeat(r ? r.left + r.width / 2 : innerWidth / 2, r ? r.top + r.height / 2 : innerHeight / 2);
+      }
+    });
   }
 
   /* ---------- scroll progress ---------- */
