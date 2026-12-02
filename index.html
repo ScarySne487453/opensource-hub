@@ -372,6 +372,87 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
+
+  /* ============ PROJECTS ============ */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{
+    display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,rgba(22,26,38,.92),rgba(15,17,26,.92));
+    border:1px solid var(--line-soft);border-radius:16px;padding:20px;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;
+  }
+  .proj:hover{transform:translateY(-4px);border-color:#3a4160;box-shadow:0 26px 54px -30px rgba(88,101,242,.9)}
+  .proj-top{display:flex;align-items:center;gap:10px}
+  .proj-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+  .proj-name{font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .proj p{margin:0;font-size:13.8px;color:var(--ink-2);flex:1}
+  .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .proj-tags span{font-size:11px;font-weight:600;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(88,101,242,.13);border:1px solid rgba(88,101,242,.25);color:#b3b8ff}
+  .proj-foot{display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--ink-3);font-family:'JetBrains Mono',monospace;border-top:1px solid var(--line-soft);padding-top:12px}
+  .proj-foot i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+  .proj-foot svg{width:12px;height:12px;fill:currentColor}
+  @media(max-width:960px){.proj-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
+
+  /* ============ MARQUEE ============ */
+  .marquee{overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(13,15,23,.5);padding:14px 0;position:relative}
+  .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+  .marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:marqueeScroll 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-3);
+    padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;
+  }
+  .marquee-track span::after{content:"◆";font-size:7px;color:var(--brand-2);opacity:.8}
+  @keyframes marqueeScroll{to{transform:translateX(-50%)}}
+
+  /* ============ GET STARTED ============ */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+  .steps::before{
+    content:"";position:absolute;top:34px;left:12%;right:12%;height:1px;z-index:0;
+    background:linear-gradient(90deg,transparent,rgba(139,92,246,.5),rgba(235,69,158,.4),transparent);
+  }
+  .step{position:relative;z-index:1;text-align:center;padding:0 12px}
+  .step .n{
+    width:46px;height:46px;border-radius:14px;margin:0 auto 16px;display:grid;place-items:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#fff;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 14px 30px -14px rgba(139,92,246,1),inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .step:hover .n{transform:translateY(-4px) scale(1.07)}
+  .step h3{font-size:17px;font-weight:600;margin-bottom:8px}
+  .step p{margin:0;font-size:14.3px;color:var(--ink-2)}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}}
+
+  /* ============ BANNER ============ */
+  .banner{
+    position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.09);
+    padding:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+    background:linear-gradient(120deg,rgba(88,101,242,.20),rgba(139,92,246,.10) 45%,rgba(235,69,158,.14));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .banner h3{font-size:clamp(20px,2.6vw,28px);font-weight:700;margin-bottom:8px}
+  .banner p{margin:0;color:var(--ink-2);font-size:15px;max-width:520px}
+  .banner .btn{flex:none}
+
+  /* back to top */
+  .to-top{
+    position:fixed;right:20px;bottom:74px;z-index:60;width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;cursor:pointer;
+    background:rgba(18,20,30,.9);border:1px solid var(--line);color:var(--ink-2);
+    backdrop-filter:blur(12px);box-shadow:0 14px 34px -18px rgba(0,0,0,1);
+    opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .25s,transform .25s,color .2s,border-color .2s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+  .to-top:hover{color:#fff;border-color:#3a4160}
+  .to-top svg{width:18px;height:18px;fill:currentColor}
+  @media(max-width:520px){.to-top{right:12px;bottom:66px}}
+
   /* sound toggle */
   .sound-toggle{
     position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:9px;
@@ -414,6 +495,10 @@
   <span id="soundLabel">Sound off</span>
 </button>
 
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
 <!-- NAV -->
 <header class="nav">
   <div class="wrap nav-inner">
@@ -421,7 +506,7 @@
     <nav class="nav-links">
       <a href="#features">Features</a>
       <a href="#community">Community</a>
-      <a href="#stack">Stack</a>
+      <a href="#projects">Projects</a>
       <a href="#rules">Rules</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -534,6 +619,61 @@
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects" style="border-top:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Projects</div>
+      <h2>What people are shipping</h2>
+      <p>A taste of the repositories that pass through the hub. Add yours in #source-drops.</p>
+    </div>
+    <div class="proj-grid reveal">
+      <article class="proj">
+        <div class="proj-top"><span class="proj-dot" style="background:#8b5cf6;color:#8b5cf6"></span><span class="proj-name">hub-cli</span></div>
+        <p>Command-line companion for browsing releases and pulling source drops without opening a browser.</p>
+        <div class="proj-tags"><span>Rust</span><span>CLI</span></div>
+        <div class="proj-foot">
+          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v2.4.1</i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> MIT</i>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><span class="proj-dot" style="background:#22d3ee;color:#22d3ee"></span><span class="proj-name">glass-ui</span></div>
+        <p>Blurred glass interface toolkit — widgets, panels and a theme engine you can drop into any client.</p>
+        <div class="proj-tags"><span>Java</span><span>UI</span><span>Fabric</span></div>
+        <div class="proj-foot">
+          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v1.8.0</i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> GPL-3.0</i>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><span class="proj-dot" style="background:#43b581;color:#43b581"></span><span class="proj-name">sample-scan</span></div>
+        <p>Static analyser that flags suspicious binaries in a sandbox and prints a readable report.</p>
+        <div class="proj-tags"><span>Python</span><span>Security</span></div>
+        <div class="proj-foot">
+          <i><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/></svg> v0.9.3</i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg> Apache-2.0</i>
+        </div>
+      </article>
+    </div>
+    <div class="banner reveal" style="margin-top:22px">
+      <div>
+        <h3>Have a repository worth sharing?</h3>
+        <p>Post it in <span class="mono" style="color:var(--ink)">#source-drops</span> with the original repo and its license — rule 3.</p>
+      </div>
+      <a class="btn btn-primary" href="https://discord.gg/7fnZtvxn6j" target="_blank" rel="noopener noreferrer">Share your project</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>open source</span><span>pull requests welcome</span><span>read the source</span><span>security research</span><span>releases every week</span><span>fork it</span><span>licenses respected</span><span>no paywalls</span>
+    <span>open source</span><span>pull requests welcome</span><span>read the source</span><span>security research</span><span>releases every week</span><span>fork it</span><span>licenses respected</span><span>no paywalls</span>
+  </div>
+</div>
+
 <!-- STATS -->
 <div class="stats-band">
   <div class="wrap stats reveal">
@@ -603,6 +743,34 @@
       <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px;margin-bottom:10px"><span class="mono" style="color:var(--brand-2)">01</span> Post the repo &amp; license</div>
       <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px;margin-bottom:10px"><span class="mono" style="color:var(--brand-2)">02</span> Discuss, test, report</div>
       <div class="chan" style="border:1px solid var(--line-soft);border-radius:12px"><span class="mono" style="color:var(--brand-2)">03</span> Ship it in #releases</div>
+    </div>
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Get started</div>
+      <h2>In, in three steps</h2>
+      <p>No application, no interview, no waitlist.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Click the invite</h3>
+        <p>One click, a free Discord account, and you're inside the server.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Pick your channels</h3>
+        <p>Follow releases and source drops, mute what you don't need.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Say hello</h3>
+        <p>Ask a question in #support or drop your repo in #source-drops.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -945,6 +1113,16 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+
+  /* ---------- back to top ---------- */
+  const toTop = document.getElementById('toTop');
+  if (toTop) {
+    const toggleTop = () => toTop.classList.toggle('show', window.scrollY > 600);
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  }
 
   /* ---------- reveal on scroll ---------- */
   const items = document.querySelectorAll('.reveal');
