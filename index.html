@@ -1018,7 +1018,7 @@
     return {
       get on() { return on; },
       enable() { on = true; init(); resume(); this.hover(); },
-      disable() { on = false; if (ctx) ctx.suspend(); },
+      disable() { on = false; },
       prime()      { init(); resume(); },
       hover()      { tone(760, 0.09, 'sine', 0.22, 980); },
       click()      { tone(420, 0.14, 'triangle', 0.55, 660); tone(880, 0.16, 'sine', 0.28, 1180, 0.03); },
@@ -1036,7 +1036,13 @@
     try { localStorage.setItem(SKEY, on ? '1' : '0'); } catch {}
     if (on) Sound.enable(); else Sound.disable();
   };
-  soundBtn.addEventListener('click', () => setSound(soundBtn.dataset.on !== 'true'));
+  soundBtn.addEventListener('click', () => {
+    setSound(soundBtn.dataset.on !== 'true');
+    if (soundBtn.dataset.on === 'true') {
+      Sound.enable();          // resume the context and confirm audibly
+      setTimeout(() => Sound.success(), 40);
+    }
+  });
 
   // Browsers only allow audio after a real user gesture. Unlock the audio
   // context on the very first interaction, whatever it is.
