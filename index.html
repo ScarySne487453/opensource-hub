@@ -399,6 +399,42 @@
   @media (prefers-reduced-motion:reduce){
     .beat-ring,.beat-core{display:none}
   }
+
+  /* ---------- full server rules ---------- */
+  .rules-wrap{max-width:900px;margin:0 auto}
+  .rules-intro{
+    text-align:center;color:var(--ink-2);font-size:16px;max-width:640px;margin:0 auto 34px;
+  }
+  .rules-list{display:grid;gap:12px;counter-reset:rule}
+  .rule{
+    display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+    background:rgba(21,24,35,.72);border:1px solid var(--line-soft);border-radius:14px;
+    padding:18px 20px;position:relative;overflow:hidden;
+    transition:border-color .2s ease,background .2s ease,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;
+  }
+  .rule::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--brand),var(--brand-2),var(--pink));
+    opacity:0;transition:opacity .25s ease;
+  }
+  .rule:hover{border-color:#3a4160;background:rgba(27,31,44,.85);transform:translateX(4px);box-shadow:0 18px 40px -28px rgba(88,101,242,.9)}
+  .rule:hover::before{opacity:1}
+  .rule .num{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    font:700 13.5px/1 'Space Grotesk',sans-serif;color:#c3c8ff;
+    background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.30);
+    transition:background .2s,border-color .2s,color .2s,transform .25s;
+  }
+  .rule:hover .num{background:rgba(88,101,242,.28);border-color:rgba(124,92,245,.65);color:#fff;transform:scale(1.06)}
+  .rule h3{font-size:15.5px;font-weight:600;margin:0 0 5px;color:var(--ink)}
+  .rule p{margin:0;font-size:14.3px;color:var(--ink-2);line-height:1.55}
+  .rule.strict{border-color:rgba(235,69,158,.22)}
+  .rule.strict .num{background:rgba(235,69,158,.14);border-color:rgba(235,69,158,.32);color:#ffb3d8}
+  .rule.strict::before{background:linear-gradient(180deg,var(--pink),#ff8a5c)}
+  @media(max-width:560px){
+    .rule{grid-template-columns:1fr;gap:10px;padding:16px}
+    .rule .num{width:30px;height:30px;font-size:12.5px}
+  }
 </style>
 </head>
 <body>
@@ -585,24 +621,113 @@
 
 <!-- RULES -->
 <section id="rules" style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
-  <div class="wrap split">
-    <div class="panel-visual"><span class="glare"></span>
-      <div class="head"><h4>Server rules</h4><span>Keep it simple</span></div>
-      <div class="chan"><span class="hash">01</span> Be decent to each other</div>
-      <div class="chan"><span class="hash">02</span> No spam, no self-promo without asking</div>
-      <div class="chan"><span class="hash">03</span> Keep it SFW in public channels</div>
-      <div class="chan"><span class="hash">04</span> Respect the mods' calls</div>
-      <div class="chan"><span class="hash">05</span> Have fun — that's the point</div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Server rules</div>
+      <h2>Read these before you post</h2>
+      <p>Keeping OpenSource Hub professional, safe and friendly for everyone.</p>
     </div>
-    <div>
-      <div class="eyebrow">House rules</div>
-      <h2>Five rules. That's it.</h2>
-      <p>We keep the bar where it should be: be a decent human and you'll fit right in.</p>
-      <ul class="rules">
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Everyone gets a fair chance to speak</li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Reports are read by a real person</li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> No tolerance for harassment or hate</li>
-      </ul>
+
+    <div class="rules-wrap">
+      <p class="rules-intro">Welcome to OpenSource Hub! Please read and follow all rules to keep this community professional, safe and friendly.</p>
+
+      <div class="rules-list reveal">
+        <article class="rule">
+          <span class="num">01</span>
+          <div>
+            <h3>Respect Everyone</h3>
+            <p>Treat all members respectfully. Harassment, threats, discrimination and personal attacks are not allowed.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">02</span>
+          <div>
+            <h3>No Spam</h3>
+            <p>Do not spam messages, flood channels, abuse mentions or advertise without permission.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">03</span>
+          <div>
+            <h3>Open-Source Projects</h3>
+            <p>Share legitimate projects, source code, mods, tools and development resources. Include the original repository and license whenever possible.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">04</span>
+          <div>
+            <h3>Malware Research</h3>
+            <p>Malware analysis, reverse engineering and security research are welcome. However, distributing malware to harm others, stealing information, credential theft, ransomware and malicious attacks are strictly prohibited.</p>
+          </div>
+        </article>
+
+        <article class="rule strict">
+          <span class="num">05</span>
+          <div>
+            <h3>Dangerous Files</h3>
+            <p>Never upload or execute suspicious files on your personal computer. Potentially malicious samples must be clearly labeled and handled only in isolated research environments.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">06</span>
+          <div>
+            <h3>Game Hacks &amp; Modifications</h3>
+            <p>Discussion and analysis of game modifications, cheats and hacks are allowed as long as they do not involve malware, account theft, scams or other harmful activity.</p>
+          </div>
+        </article>
+
+        <article class="rule strict">
+          <span class="num">07</span>
+          <div>
+            <h3>No Stolen or Leaked Information</h3>
+            <p>Do not share stolen credentials, private information, confidential source code or unauthorized personal data.</p>
+          </div>
+        </article>
+
+        <article class="rule strict">
+          <span class="num">08</span>
+          <div>
+            <h3>No Scams or Phishing</h3>
+            <p>Fake downloads, malicious links, phishing attempts and fraudulent projects are forbidden.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">09</span>
+          <div>
+            <h3>Use the Correct Channels</h3>
+            <p>Post projects, questions, discussions and resources in their appropriate channels.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">10</span>
+          <div>
+            <h3>Follow Discord's Rules</h3>
+            <p>All members must follow Discord's Terms of Service and Community Guidelines.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">11</span>
+          <div>
+            <h3>Staff Decisions</h3>
+            <p>Follow moderator instructions. If you disagree with a moderation decision, contact staff privately and respectfully.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="num">12</span>
+          <div>
+            <h3>Have Fun &amp; Contribute</h3>
+            <p>Help others, share knowledge, improve projects and contribute to the open-source community.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
