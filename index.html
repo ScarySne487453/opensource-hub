@@ -1020,12 +1020,12 @@
       enable() { on = true; init(); resume(); this.hover(); },
       disable() { on = false; },
       prime()      { init(); resume(); },
-      hover()      { tone(760, 0.09, 'sine', 0.22, 980); },
-      click()      { tone(420, 0.14, 'triangle', 0.55, 660); tone(880, 0.16, 'sine', 0.28, 1180, 0.03); },
-      pop()        { tone(980, 0.12, 'sine', 0.40, 1420); },
-      copy()       { tone(784, 0.09, 'sine', 0.34); tone(1046, 0.12, 'sine', 0.30, null, 0.08); tone(1318, 0.16, 'sine', 0.24, null, 0.16); },
-      open()       { whoosh(0.20, 0.16, 700, 220); },
-      success()    { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, 'sine', 0.28, null, i * 0.07)); }
+      hover()      { tone(760, 0.10, 'sine', 0.55, 980); },
+      click()      { tone(420, 0.16, 'triangle', 0.90, 660); tone(880, 0.18, 'sine', 0.55, 1180, 0.03); },
+      pop()        { tone(980, 0.14, 'sine', 0.70, 1420); },
+      copy()       { tone(784, 0.10, 'sine', 0.75); tone(1046, 0.13, 'sine', 0.70, null, 0.09); tone(1318, 0.18, 'sine', 0.60, null, 0.18); },
+      open()       { whoosh(0.24, 0.55, 700, 220); },
+      success()    { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.18, 'sine', 0.70, null, i * 0.08)); }
     };
   })();
 
