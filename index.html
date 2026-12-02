@@ -92,7 +92,7 @@
   /* ---------- HERO ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px);border-bottom:1px solid var(--line-soft)}
   .hero::before{
-    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
     background:
       radial-gradient(700px 380px at 18% 0%,rgba(88,101,242,.22),transparent 70%),
       radial-gradient(600px 340px at 88% 12%,rgba(235,69,158,.14),transparent 70%),
@@ -258,12 +258,112 @@
   .foot-col a{display:block;text-decoration:none;color:var(--ink-2);font-size:14px;padding:5px 0;transition:color .15s}
   .foot-col a:hover{color:var(--ink)}
   .foot-bottom{border-top:1px solid var(--line-soft);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+
+  /* ================= LIVING BACKGROUND ================= */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+  /* slow drifting aurora blobs */
+  .aurora{position:absolute;inset:-25%;filter:blur(90px);opacity:.55}
+  .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:blobDrift 26s ease-in-out infinite}
+  .aurora .a1{width:52vmax;height:52vmax;top:-12%;left:-8%;background:radial-gradient(circle at 40% 40%,rgba(88,101,242,.55),transparent 68%)}
+  .aurora .a2{width:46vmax;height:46vmax;bottom:-18%;right:-10%;background:radial-gradient(circle at 60% 40%,rgba(235,69,158,.38),transparent 68%);animation-delay:-9s}
+  .aurora .a3{width:38vmax;height:38vmax;top:28%;left:52%;background:radial-gradient(circle at 50% 50%,rgba(34,193,168,.26),transparent 68%);animation-delay:-17s}
+  @keyframes blobDrift{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    33%{transform:translate3d(5vw,-4vh,0) scale(1.14)}
+    66%{transform:translate3d(-4vw,4vh,0) scale(.92)}
+  }
+
+  /* parallax grid that shifts with the mouse + scroll */
+  .bg-grid{
+    position:absolute;inset:-10%;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 78%);
+    transform:translate3d(var(--px,0px),var(--py,0px),0);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    will-change:transform;
+  }
+
+  /* starfield canvas */
+  #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+
+  /* moving scanline sheen */
+  .bg-sheen{
+    position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 40%,rgba(124,92,245,.07) 50%,transparent 60%);
+    background-size:300% 300%;
+    animation:sheenMove 14s linear infinite;
+  }
+  @keyframes sheenMove{to{background-position:300% 0}}
+
+  /* cursor-reactive glow — colour shifts as you move down the page */
+  .cursor-glow{
+    position:fixed;top:0;left:0;width:560px;height:560px;z-index:0;pointer-events:none;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(88,101,242,.20),rgba(124,92,245,.09) 42%,transparent 70%);
+    transform:translate3d(-50%,-50%,0);
+    opacity:0;transition:opacity .45s ease;
+    will-change:transform;
+    mix-blend-mode:screen;
+  }
+  body.has-pointer .cursor-glow{opacity:1}
+
+  /* second, tighter glow for a hot core */
+  .cursor-core{
+    position:fixed;top:0;left:0;width:120px;height:120px;z-index:0;pointer-events:none;
+    border-radius:50%;opacity:0;transition:opacity .4s ease;
+    background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%);
+    mix-blend-mode:screen;will-change:transform;
+  }
+  body.has-pointer .cursor-core{opacity:1}
+
+  /* ripple ring that expands wherever you hover a link/button/card */
+  .hover-ring{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:1;
+    border:1px solid rgba(139,145,255,.55);
+    animation:ringOut .8s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes ringOut{
+    0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}
+    100%{transform:translate(-50%,-50%) scale(1);opacity:0}
+  }
+
+  /* underline/dot trail under the cursor */
+  .trail-dot{
+    position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:0;
+    mix-blend-mode:screen;animation:trailFade .9s ease-out forwards;
+  }
+  @keyframes trailFade{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:.75}
+    100%{transform:translate(-50%,-50%) scale(.1);opacity:0}
+  }
+
+  /* sections sit above the background */
+  header.nav,main,footer{position:relative;z-index:2}
+
+  @media (hover:none){
+    .cursor-glow,.cursor-core,.trail-dot{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .aurora i,.bg-sheen{animation:none}
+    .bg-grid{transform:none!important}
+    .cursor-glow,.cursor-core,.trail-dot,#stars{display:none}
+  }
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
+<div class="bg-fx" aria-hidden="true">
+  <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <canvas id="stars"></canvas>
+  <div class="bg-grid" id="bgGrid"></div>
+  <div class="bg-sheen"></div>
+</div>
 <div class="cursor-glow" id="glow"></div>
+<div class="cursor-core" id="core"></div>
 
 <!-- NAV -->
 <header class="nav">
@@ -649,6 +749,110 @@
     items.forEach(el => io.observe(el));
   } else {
     items.forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- living background: starfield + parallax + colour shift ---------- */
+  const core = document.getElementById('core');
+  const gridEl = document.getElementById('bgGrid');
+  const canvas = document.getElementById('stars');
+
+  if (fine && !reduce && canvas) {
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], mx = 0, my = 0, tx = 0, ty = 0, hue = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = innerWidth * dpr;
+      H = canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(150, Math.round((innerWidth * innerHeight) / 14000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        z: Math.random() * 0.8 + 0.2,
+        r: Math.random() * 1.4 + 0.3,
+        tw: Math.random() * Math.PI * 2
+      }));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    window.addEventListener('pointermove', e => {
+      tx = (e.clientX / innerWidth - 0.5) * -18;
+      ty = (e.clientY / innerHeight - 0.5) * -18;
+      if (gridEl) {
+        gridEl.style.setProperty('--px', tx + 'px');
+        gridEl.style.setProperty('--py', ty + 'px');
+      }
+      // hue shift as the pointer travels down the page
+      const p = e.clientY / innerHeight;
+      const h = 232 + p * 90;               // blurple -> pink-ish
+      glow.style.background = `radial-gradient(circle, hsla(${h},85%,66%,.20), hsla(${h + 30},80%,60%,.09) 42%, transparent 70%)`;
+      core.style.background = `radial-gradient(circle, hsla(${h},100%,80%,.14), transparent 65%)`;
+    }, { passive: true });
+
+    const paint = (t) => {
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const st of stars) {
+        st.tw += 0.02;
+        const twinkle = 0.45 + Math.sin(st.tw) * 0.35;
+        const px = st.x + mx * st.z * 2.2;
+        const py = st.y + my * st.z * 2.2;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${170 + st.z * 60},${180 + st.z * 40},255,${twinkle * st.z})`;
+        ctx.arc(px, py, st.r * st.z * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(paint);
+    };
+    requestAnimationFrame(paint);
+  }
+
+  /* ---------- core glow follows the cursor tightly ---------- */
+  if (fine && !reduce) {
+    window.addEventListener('pointermove', e => {
+      core.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
+    }, { passive: true });
+  }
+
+  /* ---------- hover rings on interactive things ---------- */
+  if (fine && !reduce) {
+    const targets = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .msg, .stat, .foot-col a');
+    targets.forEach(el => {
+      el.addEventListener('pointerenter', e => {
+        const r = document.createElement('span');
+        r.className = 'hover-ring';
+        const size = el.classList.contains('card') ? 90 : 46;
+        r.style.width = r.style.height = size + 'px';
+        r.style.left = e.clientX + 'px';
+        r.style.top = e.clientY + 'px';
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 820);
+      });
+    });
+  }
+
+  /* ---------- faint colour trail behind the cursor ---------- */
+  if (fine && !reduce) {
+    let last = 0;
+    window.addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (now - last < 28) return;      // throttle
+      last = now;
+      const d = document.createElement('i');
+      d.className = 'trail-dot';
+      d.style.left = e.clientX + (Math.random() * 10 - 5) + 'px';
+      d.style.top = e.clientY + (Math.random() * 10 - 5) + 'px';
+      const hue = 232 + Math.random() * 90;
+      d.style.background = `hsl(${hue},90%,70%)`;
+      d.style.boxShadow = `0 0 8px hsla(${hue},90%,65%,.9)`;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 900);
+    }, { passive: true });
   }
 
   /* ---------- count-up stats ---------- */
