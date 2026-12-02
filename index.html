@@ -354,6 +354,25 @@
     .bg-grid{transform:none!important}
     .cursor-glow,.cursor-core,.trail-dot,#stars{display:none}
   }
+
+  /* ---------- sound toggle ---------- */
+  .sound-toggle{
+    position:fixed;right:20px;bottom:20px;z-index:60;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 16px;border-radius:999px;cursor:pointer;
+    font:600 13px/1 'Inter',sans-serif;color:var(--ink-2);
+    background:rgba(21,24,35,.86);border:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 14px 34px -18px rgba(0,0,0,.9);
+    transition:color .2s,border-color .2s,background .2s,transform .18s;
+  }
+  .sound-toggle:hover{color:#fff;border-color:#3a4160;background:rgba(27,31,44,.95);transform:translateY(-2px)}
+  .sound-toggle svg{width:17px;height:17px;fill:currentColor}
+  .sound-toggle .off{display:none}
+  .sound-toggle[data-on="false"] .on{display:none}
+  .sound-toggle[data-on="false"] .off{display:inline}
+  .sound-toggle[data-on="true"]{border-color:rgba(88,101,242,.55);color:#c3c8ff}
+  @media(max-width:520px){.sound-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -368,6 +387,12 @@
 </div>
 <div class="cursor-glow" id="glow"></div>
 <div class="cursor-core" id="core"></div>
+
+<button class="sound-toggle" id="soundToggle" type="button" data-on="false" aria-pressed="false" aria-label="Toggle sound effects">
+  <svg class="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12Zm0-9.4v2.06a7 7 0 0 1 0 13.68v2.06a9 9 0 0 0 0-17.8Z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3Zm18.4 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4L21.4 12Z"/></svg>
+  <span id="soundLabel">Sound off</span>
+</button>
 
 <!-- NAV -->
 <header class="nav">
@@ -856,6 +881,120 @@
       document.body.appendChild(d);
       setTimeout(() => d.remove(), 900);
     }, { passive: true });
+  }
+
+  /* ================= SOUND ================= */
+  const soundBtn = document.getElementById('soundToggle');
+  const soundLabel = document.getElementById('soundLabel');
+  const SKEY = 'osh-sound';
+
+  const Sound = (() => {
+    let ctx = null, master = null, on = false;
+    const init = () => {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.18;            // gentle overall level
+      master.connect(ctx.destination);
+      return ctx;
+    };
+    const resume = () => { if (ctx && ctx.state === 'suspended') ctx.resume(); };
+
+    // one soft sine/triangle blip
+    const tone = (freq, dur = 0.12, type = 'sine', vol = 0.5, glideTo = null, delay = 0) => {
+      if (!on || !init()) return;
+      resume();
+      const t = ctx.currentTime + delay;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.03);
+    };
+
+    // filtered noise "whoosh"
+    const whoosh = (dur = 0.22, vol = 0.22, from = 900, to = 260) => {
+      if (!on || !init()) return;
+      resume();
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+      bp.frequency.setValueAtTime(from, ctx.currentTime);
+      bp.frequency.exponentialRampToValueAtTime(to, ctx.currentTime + dur);
+      const g = ctx.createGain(); g.gain.value = vol;
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start();
+    };
+
+    return {
+      get on() { return on; },
+      enable() { on = true; init(); resume(); this.hover(); },
+      disable() { on = false; if (ctx) ctx.suspend(); },
+      hover()      { tone(660, 0.07, 'sine', 0.16, 880); },
+      click()      { tone(420, 0.10, 'triangle', 0.42, 660); tone(880, 0.13, 'sine', 0.18, 1180, 0.03); },
+      pop()        { tone(980, 0.09, 'sine', 0.30, 1420); },
+      copy()       { tone(784, 0.09, 'sine', 0.34); tone(1046, 0.12, 'sine', 0.30, null, 0.08); tone(1318, 0.16, 'sine', 0.24, null, 0.16); },
+      open()       { whoosh(0.20, 0.16, 700, 220); },
+      success()    { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, 'sine', 0.28, null, i * 0.07)); }
+    };
+  })();
+
+  const setSound = (on) => {
+    soundBtn.dataset.on = on ? 'true' : 'false';
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundLabel.textContent = on ? 'Sound on' : 'Sound off';
+    try { localStorage.setItem(SKEY, on ? '1' : '0'); } catch {}
+    if (on) Sound.enable(); else Sound.disable();
+  };
+  soundBtn.addEventListener('click', () => setSound(soundBtn.dataset.on !== 'true'));
+
+  // start muted (browsers block autoplay); remember the choice
+  let savedSound = false;
+  try { savedSound = localStorage.getItem(SKEY) === '1'; } catch {}
+  if (savedSound) setSound(true);
+
+  /* ---------- wire sounds to the page ---------- */
+  if (!reduce) {
+    // hover blips on interactive things (throttled so it never machine-guns)
+    let lastHover = 0;
+    const hoverables = document.querySelectorAll('.btn, .card, .nav-links a, .chan, details, .stat, .foot-col a, .brand, .sound-toggle');
+    hoverables.forEach(el => {
+      el.addEventListener('pointerenter', () => {
+        const now = performance.now();
+        if (now - lastHover < 90) return;
+        lastHover = now;
+        Sound.hover();
+      });
+    });
+
+    // clicks
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('pointerdown', () => Sound.click()));
+    document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => Sound.open()));
+
+    // copy button gets its own little chime
+    const copyBtn = document.getElementById('copy');
+    if (copyBtn) copyBtn.addEventListener('click', () => setTimeout(() => Sound.copy(), 60));
+
+    // channel rows: soft tick
+    document.querySelectorAll('.chan').forEach(c => c.addEventListener('pointerdown', () => Sound.pop()));
+
+    // a soft rise when a section scrolls into view
+    if ('IntersectionObserver' in window) {
+      const sio = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { Sound.pop(); sio.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('.sec-head').forEach(el => sio.observe(el));
+    }
   }
 
   /* ---------- count-up stats ---------- */
